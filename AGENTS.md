@@ -19,7 +19,8 @@ Read these files first, in order:
 3. `docs/agent/STACK-MAP.md` - how A2UI, AG-UI/CopilotKit, MCP Apps, LangGraph, and Playwright fit together.
 4. `docs/agent/VERIFICATION.md` - canonical checks before claiming something works.
 5. `docs/agent/ENGINEERING.md` - coding/documentation rules, heuristics, and pivot guidance.
-6. `SKILLS.md` - repeatable project workflows.
+6. `docs/agent/CODEX-SKILLS.md` - installed/optional Codex skill guidance.
+7. `WORKFLOWS.md` - repeatable project workflows.
 
 Do not rely on memory alone when any of those files can answer the question.
 

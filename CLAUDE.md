@@ -9,4 +9,4 @@ Milestone rule: after setup changes, architecture changes, successful demo check
 - `docs/agent/STATUS.md`
 - `docs/agent/ENVIRONMENT.md` when installed tools, dependencies, paths, env vars, or commands changed
 
-For repeatable workflows, read `SKILLS.md`.
+For repeatable workflows, read `WORKFLOWS.md`.

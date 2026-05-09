@@ -96,13 +96,11 @@ Use when adding Gemini calls or model-facing schemas.
 
 Rules:
 
-- Read `docs/agent/GEMINI.md`.
+- Read `docs/google/README.md`.
 - Default to `gemini-2.5-flash`.
 - Prefer structured outputs with small Zod schemas.
 - Validate any A2UI payload after model generation.
 - Do not install more Gemini packages unless the current SDKs fail a concrete need.
-
-Cached docs: `docs/google/`
 
 ## Demo Submission Prep
 

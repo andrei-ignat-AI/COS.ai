@@ -6,6 +6,7 @@ These sources informed the memory system and setup decisions.
 
 - OpenAI Codex agent loop and context loading: https://openai.com/index/unrolling-the-codex-agent-loop/
 - OpenAI AGENTS.md scope behavior: https://openai.com/pl-PL/index/introducing-codex/
+- OpenAI skills catalog: https://github.com/openai/skills
 - Claude memory docs: https://code.claude.com/docs/en/memory
 - Claude Code power user tips and verification guidance: https://support.claude.com/en/articles/14554000-claude-code-power-user-tips
 
@@ -31,3 +32,4 @@ These sources informed the memory system and setup decisions.
 - Gemini thinking: https://ai.google.dev/gemini-api/docs/thinking
 - Gemini rate limits: https://ai.google.dev/gemini-api/docs/rate-limits
 - Gemini troubleshooting: https://ai.google.dev/gemini-api/docs/troubleshooting
+- Gemma 4: https://deepmind.google/models/gemma/gemma-4/

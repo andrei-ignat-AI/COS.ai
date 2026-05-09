@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 11:15 Europe/Amsterdam.
+Last updated: 2026-05-09 11:26 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -11,12 +11,12 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - Use layered memory files: short `AGENTS.md` plus detailed `docs/agent/*` files.
 - Keep `AGENTS.md` as the authoritative cross-agent instruction file.
 - Keep `CLAUDE.md` as a thin compatibility shim.
-- Keep `SKILLS.md` as lightweight project workflows, not formal packaged skills.
+- Keep `WORKFLOWS.md` as lightweight project workflows, not formal packaged skills.
 - Main build path is `app/` with CopilotKit + A2UI + LangGraph.
 - `tools/mcp-app/` remains isolated for MCP Apps because it uses Zod 4 while the main app uses Zod 3.
 - Prefer collaborative agent behavior first; full autonomy is a stretch goal.
 - User coding guidance has been categorized into hard rules, documentation practice, heuristics, agentic mindset, and verification heuristics in `docs/agent/ENGINEERING.md`.
-- Gemini 2.5 Flash is the default target model; official Gemini docs are cached in `docs/google/`.
+- Gemini 2.5 Flash is the default target model; official Google/Gemini docs are centralized in `docs/google/`.
 - Gemini package inspection found no missing install for basic Gemini 2.5 Flash text generation, structured outputs, or function calling.
 
 ## Current Implementation State
@@ -30,9 +30,12 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - Reference repos are cloned in ignored `reference_cache/`.
 - A2UI validator exists at `app/scripts/validate-a2ui.mjs`.
 - Playwright DOM/ARIA audit utility exists at `app/scripts/ui-audit.mjs`.
-- Layered agent memory system exists: `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, and `docs/agent/*`.
+- Layered agent memory system exists: `AGENTS.md`, `CLAUDE.md`, `WORKFLOWS.md`, and `docs/agent/*`.
 - Code documentation home exists at `docs/code/`.
-- Gemini runbook exists at `docs/agent/GEMINI.md`.
+- Single canonical Google/Gemini note exists at `docs/google/README.md`.
+- `SKILLS.md` was renamed to `WORKFLOWS.md` to avoid confusion with formal Codex skills.
+- Stale scaffold-specific `app/CLAUDE.md` was replaced with a short pointer to root instructions.
+- Codex skill recommendations are documented in `docs/agent/CODEX-SKILLS.md`; `playwright` is installed at `/Users/_iggnat_/.codex/skills/playwright`.
 
 ## Last Passing Checks
 
@@ -47,6 +50,7 @@ Run at 2026-05-09 11:03 Europe/Amsterdam:
 - `cd app/agent && uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"` passed.
 - `cd app && PATH=/opt/homebrew/bin:$PATH node -e "import('@google/genai').then(() => console.log('google genai js import ok'))"` passed.
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run validate:a2ui -- ../reference_cache/A2UI/specification/v0_9/test/cases/contact_form_example.jsonl` passed.
+- `/Users/_iggnat_/.codex/skills/playwright/scripts/playwright_cli.sh --help` passed after setting executable permission on the installed wrapper.
 
 ## Next 3 Actions
 

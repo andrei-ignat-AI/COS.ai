@@ -65,7 +65,7 @@ Use only if the idea needs a ChatGPT/Claude/VS Code-style MCP widget or server i
 ## Model And Tool Choices
 
 - Use OpenAI if the scaffold expects `OPENAI_API_KEY` and speed matters.
-- Use Gemini/Google by default for the product model path when practical; target `gemini-2.5-flash` and read `docs/agent/GEMINI.md` first.
+- Use Gemini/Google by default for the product model path when practical; target `gemini-2.5-flash` and read `docs/google/README.md` first.
 - Use Anthropic if the Python agent path benefits from Claude reasoning and `ANTHROPIC_API_KEY` is available.
 - Use LangGraph when the interaction needs multi-step state, branching, or persistent agent flow.
 - Use Daytona only if the demo needs sandboxed code execution or external runtime environments.

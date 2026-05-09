@@ -1,6 +1,6 @@
 # Environment
 
-Last updated: 2026-05-09 11:15 Europe/Amsterdam.
+Last updated: 2026-05-09 11:26 Europe/Amsterdam.
 
 This file records what is installed, where it lives, why it exists, and how to use it together.
 
@@ -15,7 +15,7 @@ Important root files:
 - `.gitignore`: ignores caches, build output, virtualenvs, and heavyweight reference clones.
 - `AGENTS.md`: cross-agent instructions.
 - `CLAUDE.md`: Claude compatibility shim.
-- `SKILLS.md`: repeatable project workflows.
+- `WORKFLOWS.md`: repeatable project workflows.
 - `docs/code/`: implementation notes for components, scripts, and subsystems we write.
 
 Important caveats:
@@ -23,6 +23,27 @@ Important caveats:
 - Default shell may pick `/usr/local/bin/node` v22.20.0. Prefer `PATH=/opt/homebrew/bin:$PATH` for commands that use Node/npm.
 - Homebrew Node is `/opt/homebrew/bin/node` v24.9.0 with npm 11.6.0.
 - Project `.npmrc` files use local `.npm-cache` because the global npm cache in the home directory had permission/corruption errors.
+
+## Codex User Skills
+
+Path: `/Users/_iggnat_/.codex/skills/playwright`
+
+Installed:
+
+- `playwright`: curated OpenAI skill for terminal-driven browser automation with Playwright CLI.
+
+Verified: `/Users/_iggnat_/.codex/skills/playwright/scripts/playwright_cli.sh --help` passes after setting executable permission.
+
+Usage:
+
+```bash
+export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+export PWCLI="$CODEX_HOME/skills/playwright/scripts/playwright_cli.sh"
+"$PWCLI" open http://localhost:3000
+"$PWCLI" snapshot
+```
+
+Note: installed skills may require restarting Codex before they appear in the active skill list for a session.
 
 ## Main App
 
@@ -138,15 +159,16 @@ Saved docs:
 
 - `docs/hackathon/`: event pages and handbook.
 - `docs/protocols/`: A2UI, AG-UI, CopilotKit, generative UI PDFs/pages.
-- `docs/tools/`: Playwright MCP, LangChain, Daytona, Gemini/Gemma, Manufact docs.
-- `docs/google/`: official Gemini API docs for models, quickstart, API keys, text generation, structured output, function calling, thinking, rate limits, and troubleshooting.
+- `docs/tools/`: Playwright MCP, LangChain, Daytona, and Manufact docs.
+- `docs/google/README.md`: single canonical Google/Gemini project note.
+- `docs/google/*.html`: cached official Google/Gemini/Gemma docs for models, quickstart, API keys, text generation, structured output, function calling, thinking, rate limits, troubleshooting, and Gemma 4.
 
 Gemini defaults:
 
 - Preferred model for the product path: `gemini-2.5-flash`.
 - `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash`.
 - Use `GEMINI_API_KEY` first; keep `GOOGLE_API_KEY` available for libraries that expect it.
-- See `docs/agent/GEMINI.md` before implementing Gemini calls.
+- See `docs/google/README.md` before implementing Gemini calls.
 - No additional Gemini packages are currently needed; JS and Python Gemini SDK imports pass.
 
 Ignored reference clones:

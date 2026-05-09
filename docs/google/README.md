@@ -1,10 +1,12 @@
-# Gemini 2.5 Flash Runbook
+# Google And Gemini
+
+This is the single canonical Google/Gemini project note. Read this before implementing Gemini calls or model-facing schemas.
 
 Default target model: `gemini-2.5-flash`.
 
 Reason: official Google model docs describe Gemini 2.5 Flash as a strong price-performance model for low-latency, high-volume tasks that require reasoning. It supports function calling, structured outputs, thinking, search grounding, URL context, code execution, caching, batch API, and file search.
 
-## Local Packages Already Installed
+## Installed Packages
 
 JavaScript:
 
@@ -31,9 +33,9 @@ GOOGLE_API_KEY=
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-`GEMINI_API_KEY` is the canonical Google AI Studio key name in Google docs. `GOOGLE_API_KEY` is kept because several libraries also look for it.
+`GEMINI_API_KEY` is the canonical Google AI Studio key name in Google docs. `GOOGLE_API_KEY` stays available for libraries that expect it.
 
-## Recommended Pattern For This Project
+## Recommended Pattern
 
 - Prefer structured outputs for model-to-app contracts.
 - Use Zod schemas in TypeScript and convert them with `zod-to-json-schema`.
@@ -42,7 +44,9 @@ GEMINI_MODEL=gemini-2.5-flash
 - For A2UI generation, have Gemini produce a constrained intermediate object or A2UI message list, then validate with `npm run validate:a2ui`.
 - Use thinking only when it improves reliability. Keep latency in mind for live demos.
 
-## Cached Official Docs
+## Cached Official Sources
+
+These HTML files are cached official Google docs for local lookup:
 
 - `docs/google/gemini-models.html`
 - `docs/google/gemini-quickstart.html`
@@ -53,6 +57,7 @@ GEMINI_MODEL=gemini-2.5-flash
 - `docs/google/gemini-thinking.html`
 - `docs/google/gemini-rate-limits.html`
 - `docs/google/gemini-troubleshooting.html`
+- `docs/google/gemma-4.html`
 
 ## Current Assessment
 
