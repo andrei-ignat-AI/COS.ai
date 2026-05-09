@@ -25,7 +25,10 @@ Flow:
 
 Gemini boundary:
 
-- API route reads `GEMINI_API_KEY || GOOGLE_API_KEY`.
+- API route supports three auth modes:
+  - Vertex Express: `GOOGLE_GENAI_USE_VERTEXAI=true` plus `GOOGLE_API_KEY`.
+  - Full Vertex/ADC: `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT`, and optional `GOOGLE_CLOUD_LOCATION`.
+  - Gemini Developer API fallback: `GEMINI_API_KEY || GOOGLE_API_KEY` without Vertex mode.
 - Model defaults to `GEMINI_MODEL || gemini-2.5-flash`.
 - Gemini receives fake household feeds, user rules, and the allowlisted widget catalog.
 - Gemini may choose widget order, priority, size, title, copy, and reason.
@@ -71,7 +74,8 @@ Verification:
 
 Liabilities / future notes:
 
-- The current environment has no Gemini key configured, so local demo verification uses the visible fallback path. Add `GEMINI_API_KEY` or `GOOGLE_API_KEY` in `app/.env` to show Gemini-generated widget composition.
+- The current local `app/.env` uses Vertex Express mode and successfully returns Gemini-generated widget composition.
+- Keep the deterministic fallback path visible; it is still the safety net for bad keys, quota failures, invalid JSON, or schema failures.
 - The route proves generative UI by model-planned trusted composition, not by arbitrary generated markup.
 - A future LangGraph/CopilotKit chunk should call the same widget-plan boundary or emit the same trusted plan shape.
 - Do not add live email, ticket, calendar, car, or payment side effects before the demo path is locked.

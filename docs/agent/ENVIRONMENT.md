@@ -1,6 +1,6 @@
 # Environment
 
-Last updated: 2026-05-09 17:11 Europe/Amsterdam.
+Last updated: 2026-05-09 17:15 Europe/Amsterdam.
 
 This file records what is installed, where it lives, why it exists, and how to use it together.
 
@@ -187,10 +187,10 @@ Saved docs:
 Gemini defaults:
 
 - Preferred model for the product path: `gemini-2.5-flash`.
-- `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash`.
-- Use `GEMINI_API_KEY` first; keep `GOOGLE_API_KEY` available for libraries that expect it.
-- Local `app/.env` currently contains redacted `GEMINI_API_KEY`, `GOOGLE_API_KEY`, and `GEMINI_MODEL=gemini-2.5-flash`.
-- Current key is readable by the app, but Google returns `PERMISSION_DENIED` because `generativelanguage.googleapis.com` is disabled for the associated Google project. Enable the Gemini API for that project, then restart `npm run dev:ui` and retest `/api/cos/widget-plan`.
+- `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash`, `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, and `GOOGLE_CLOUD_LOCATION`.
+- Local `app/.env` currently uses Vertex Express mode: redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, and `GOOGLE_GENAI_USE_VERTEXAI=true`.
+- `POST /api/cos/widget-plan` supports Vertex Express API key auth, full Vertex project/location auth, and Gemini Developer API fallback.
+- Vertex Express has been verified locally: the planner returns `source: "gemini"` and `generatedBy: "vertex-express:gemini-2.5-flash"`.
 - See `docs/google/README.md` before implementing Gemini calls.
 - No additional Gemini packages are currently needed; JS and Python Gemini SDK imports pass.
 
@@ -217,7 +217,7 @@ These are local lookup/reference material and are intentionally not tracked.
 
 ## Last Verified Health
 
-Last checked: 2026-05-09 17:11 Europe/Amsterdam.
+Last checked: 2026-05-09 17:15 Europe/Amsterdam.
 
 - Main app build: passing.
 - Main app production audit: 0 vulnerabilities.

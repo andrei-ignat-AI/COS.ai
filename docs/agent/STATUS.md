@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 17:11 Europe/Amsterdam.
+Last updated: 2026-05-09 17:15 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -47,8 +47,8 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Root `/` is now a simpler COS.ai home screen with compact notification center and one CTA: `Simulate evening collision`.
 - `/evening` is the demo route with stages `collision -> resolver -> final`.
 - `POST /api/cos/widget-plan` is the minimal Gemini-backed widget planner boundary. It validates allowlisted structured output and falls back visibly when no key or invalid output exists.
-- The local environment now has redacted `GEMINI_API_KEY`, `GOOGLE_API_KEY`, and `GEMINI_MODEL=gemini-2.5-flash` in ignored `app/.env`.
-- Google currently rejects the key with `PERMISSION_DENIED` because the Gemini Generative Language API is disabled for the associated Google project. The app still falls back visibly.
+- The local environment now uses Vertex Express mode with redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, and `GOOGLE_GENAI_USE_VERTEXAI=true` in ignored `app/.env`.
+- `POST /api/cos/widget-plan` now returns a live Gemini plan through Vertex Express.
 - `npx tsc --noEmit` now passes after narrow type fixes in the existing A2UI renderer and bar chart scaffold files.
 
 ## Current Implementation State
@@ -87,7 +87,7 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - `app/src/components/cos/cos-evening-flow.tsx` contains the local state machine for `/evening`.
 - `app/src/lib/cos/dashboard-model.ts` maps deterministic feeds into serializable widget props for trusted React rendering.
 - `app/src/lib/cos/resolver-model.ts` maps deterministic feeds into resolver widget props, notification events, final-plan lines, fallback widget plans, and the Gemini planner prompt.
-- `app/src/app/api/cos/widget-plan/route.ts` calls Gemini structured output when a key exists and otherwise returns a safe fallback plan.
+- `app/src/app/api/cos/widget-plan/route.ts` calls Gemini structured output through Vertex Express, full Vertex project/location auth, or Developer API fallback. It returns a safe fallback plan on missing auth, failed calls, invalid JSON, or schema failure.
 - `app/src/app/evening/page.tsx` renders the new evening resolver route.
 - `docs/code/cos-wall-shell.md` documents the root shell component, decisions, verification, and next liabilities.
 - `docs/code/evening-resolver-flow.md` documents the new route, API boundary, state model, interactions, and verification path.
@@ -157,16 +157,25 @@ Run at 2026-05-09 17:11 Europe/Amsterdam:
 - `POST /api/cos/widget-plan` reads the key, attempts Gemini, and currently returns fallback with Google `PERMISSION_DENIED`.
 - Root cause from Google: `generativelanguage.googleapis.com` is disabled for project `123869497432`. Enable the Gemini API for that project and retry after propagation.
 
+Run at 2026-05-09 17:15 Europe/Amsterdam:
+
+- `app/.env` was corrected for Vertex Express mode: redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, and `GOOGLE_GENAI_USE_VERTEXAI=true`.
+- Direct SDK test with `new GoogleGenAI({ vertexai: true, apiKey })` returned `ok`.
+- `POST /api/cos/widget-plan` returned `source: "gemini"` and `generatedBy: "vertex-express:gemini-2.5-flash"`.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npx tsc --noEmit` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
+- Headless Playwright check passed for `/ -> /evening -> Generate resolver surface` with live Gemini planner output and no horizontal overflow.
+
 ## Next 3 Actions
 
-1. Enable the Gemini Generative Language API for Google project `123869497432`, restart `npm run dev:ui`, and verify `/api/cos/widget-plan` returns `source: "gemini"`.
-2. Tighten the live demo script around the `/ -> /evening -> final` path and decide which clicks the presenter will perform.
+1. Tighten the live demo script around the `/ -> /evening -> final` path and decide which clicks the presenter will perform.
+2. Run one full live Gemini golden path after any final UI copy/layout changes.
 3. If time remains, wire the same trusted widget-plan shape into CopilotKit/LangGraph or A2UI so the generated UI proof has an agent-runtime layer beyond the API planner.
 
 ## Blockers
 
-- API keys are present in ignored `app/.env`, but the associated Google project must enable `generativelanguage.googleapis.com` before live model-backed generation works.
-- For Gemini, default model is `gemini-2.5-flash`. Without a working API, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
+- No current Gemini API blocker. Vertex Express API key is present in ignored `app/.env` and live model-backed generation works.
+- For Gemini, default model is `gemini-2.5-flash`. If Vertex or Developer API calls fail, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
 - For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
 - Product scope collisions should be resolved against `PROJECT-SPECIFICS.md` and `ACTION-CHUNKS.md`. Ask the user before adding paid APIs or changing the stack.
 - Design/package collisions should be resolved against `DESIGN.md` and `UI-DESIGN-SYSTEM.md`. Do not add Motion/Magic UI/Tremor/Stitch MCP or cloud deployment without explicit user approval.
