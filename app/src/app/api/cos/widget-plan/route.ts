@@ -3,9 +3,16 @@ import { NextResponse } from "next/server";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import {
   completeResolverWidgetPlan,
+  completePersonaWidgetPlan,
   getDefaultResolverWidgetPlan,
+  getDefaultPersonaWidgetPlan,
+  getPersonaPlannerPrompt,
   getPlannerPrompt,
+  personaWidgetPlanSchema,
   resolverWidgetPlanSchema,
+  type PersonaId,
+  type PersonaPlanApiResponse,
+  type PersonaStage,
   type WidgetPlanApiResponse,
 } from "@/lib/cos";
 
@@ -30,6 +37,21 @@ function fallbackResponse(
     model,
     reason,
     plan: getDefaultResolverWidgetPlan(reason),
+  });
+}
+
+function personaFallbackResponse(
+  reason: string,
+  model: string,
+  personaId: PersonaId,
+  stage: PersonaStage,
+): NextResponse<PersonaPlanApiResponse> {
+  return NextResponse.json({
+    ok: true,
+    source: "fallback",
+    model,
+    reason,
+    plan: getDefaultPersonaWidgetPlan(personaId, stage, reason),
   });
 }
 
@@ -71,15 +93,31 @@ function createPlannerClient(): PlannerClient | null {
   return null;
 }
 
-export async function POST() {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+export async function POST(request: Request) {
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
   const plannerClient = createPlannerClient();
+  const requestBody = await parseRequestBody(request);
+  const personaId = normalizePersonaId(requestBody.personaId);
+  const personaStage = normalizePersonaStage(personaId, requestBody.stage);
 
   if (!plannerClient) {
+    if (personaId !== "ignat") {
+      return personaFallbackResponse(
+        "No Gemini credentials found. Set GOOGLE_API_KEY for Vertex Express, or GOOGLE_CLOUD_PROJECT/GOOGLE_CLOUD_LOCATION for Vertex ADC.",
+        model,
+        personaId,
+        personaStage,
+      );
+    }
+
     return fallbackResponse(
       "No Gemini credentials found. Set GOOGLE_API_KEY for Vertex Express, or GOOGLE_CLOUD_PROJECT/GOOGLE_CLOUD_LOCATION for Vertex ADC.",
       model,
     );
+  }
+
+  if (personaId !== "ignat") {
+    return generatePersonaPlan(plannerClient, model, personaId, personaStage);
   }
 
   try {
@@ -120,4 +158,93 @@ export async function POST() {
       model,
     );
   }
+}
+
+async function generatePersonaPlan(
+  plannerClient: PlannerClient,
+  model: string,
+  personaId: Exclude<PersonaId, "ignat">,
+  stage: PersonaStage,
+): Promise<NextResponse<PersonaPlanApiResponse>> {
+  try {
+    const response = await plannerClient.ai.models.generateContent({
+      model,
+      contents: getPersonaPlannerPrompt(personaId, stage),
+      config: {
+        responseMimeType: "application/json",
+        responseJsonSchema: zodToJsonSchema(personaWidgetPlanSchema),
+      },
+    });
+
+    const text = response.text;
+    if (!text) {
+      return personaFallbackResponse(
+        "Gemini returned an empty persona planner response.",
+        model,
+        personaId,
+        stage,
+      );
+    }
+
+    const parsedJson: unknown = JSON.parse(text);
+    const parsedPlan = personaWidgetPlanSchema.safeParse(parsedJson);
+    if (!parsedPlan.success) {
+      return personaFallbackResponse(
+        "Gemini persona planner response failed schema validation.",
+        model,
+        personaId,
+        stage,
+      );
+    }
+
+    return NextResponse.json({
+      ok: true,
+      source: "gemini",
+      model,
+      plan: {
+        ...completePersonaWidgetPlan(parsedPlan.data, personaId, stage),
+        generatedBy: `${plannerClient.mode}:${model}`,
+      },
+    });
+  } catch (error) {
+    const detail =
+      error instanceof Error ? error.message : "Unknown Gemini planner error.";
+    return personaFallbackResponse(
+      `Gemini persona planner fallback (${plannerClient.mode}): ${detail}`,
+      model,
+      personaId,
+      stage,
+    );
+  }
+}
+
+async function parseRequestBody(request: Request): Promise<{
+  personaId?: unknown;
+  stage?: unknown;
+}> {
+  try {
+    return (await request.json()) as { personaId?: unknown; stage?: unknown };
+  } catch {
+    return {};
+  }
+}
+
+function normalizePersonaId(value: unknown): PersonaId {
+  if (value === "george" || value === "marta") return value;
+  return "ignat";
+}
+
+function normalizePersonaStage(
+  personaId: PersonaId,
+  value: unknown,
+): PersonaStage {
+  if (personaId === "george" && value === "stockOverview") {
+    return "stockOverview";
+  }
+
+  if (personaId === "marta") {
+    return "care";
+  }
+
+  return "briefing";
 }

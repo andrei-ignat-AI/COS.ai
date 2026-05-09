@@ -1,10 +1,10 @@
 # Status
 
-Last updated: 2026-05-09 17:15 Europe/Amsterdam.
+Last updated: 2026-05-09 17:42 Europe/Amsterdam.
 
 ## Current Goal
 
-Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global Hackathon. The prototype should show a living-room Chief Operating System detecting an evening life collision, generating an interactive resolver UI, collecting human approvals, and producing a final plan/audit trail.
+Build **COS.ai** for the Eindhoven Generative UI Global Hackathon. The prototype should show a living-room Chief Operating System that generates different trusted interactive UI surfaces for different people, with Ignat's evening resolver as the core golden path and George/Marta as fast persona-specific GenUI proof.
 
 ## Latest Decisions
 
@@ -16,7 +16,7 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - `tools/mcp-app/` remains isolated for MCP Apps because it uses Zod 4 while the main app uses Zod 3.
 - Prefer collaborative agent behavior first; full autonomy is a stretch goal.
 - User coding guidance has been categorized into hard rules, documentation practice, heuristics, agentic mindset, and verification heuristics in `docs/agent/ENGINEERING.md`.
-- Gemini 2.5 Flash is the default target model; official Google/Gemini docs are centralized in `docs/google/`.
+- Gemini 2.5 Flash-Lite is the default target model for planner calls because this demo needs low latency and high-throughput widget composition; official Google/Gemini docs are centralized in `docs/google/`.
 - Gemini package inspection found no missing install for basic Gemini 2.5 Flash text generation, structured outputs, or function calling.
 - GitHub repo research is saved in `docs/agent/GITHUB-REPOS.md`; strongest implementation lesson is to keep A2UI as the main constrained path and treat open-ended HTML/iframe generation as a stretch/special artifact path.
 - ChatGPT Pro brainstorming handoff prompt is saved in `docs/agent/CHATGPT-PRO-PROMPT.md`.
@@ -47,9 +47,15 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Root `/` is now a simpler COS.ai home screen with compact notification center and one CTA: `Simulate evening collision`.
 - `/evening` is the demo route with stages `collision -> resolver -> final`.
 - `POST /api/cos/widget-plan` is the minimal Gemini-backed widget planner boundary. It validates allowlisted structured output and falls back visibly when no key or invalid output exists.
-- The local environment now uses Vertex Express mode with redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, and `GOOGLE_GENAI_USE_VERTEXAI=true` in ignored `app/.env`.
+- The local environment now uses Vertex Express mode with redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash-lite`, and `GOOGLE_GENAI_USE_VERTEXAI=true` in ignored `app/.env`.
 - `POST /api/cos/widget-plan` now returns a live Gemini plan through Vertex Express.
 - `npx tsc --noEmit` now passes after narrow type fixes in the existing A2UI renderer and bar chart scaffold files.
+- Root `/` is now a three-persona launch surface for Ignat, George, and Marta.
+- `/evening` remains the stable Ignat gym/protein/PSV evening resolver route.
+- `/george` is now a Gemini-planned finance/news route. It generates a morning market briefing first, then generates a chart-heavy stock overview after George clicks `Yes, open overview`.
+- `/marta` is now a compact large-text household/care route to prove persona-specific UI shape without adding complexity.
+- `POST /api/cos/widget-plan` now accepts `{ personaId, stage }` for `ignat`, `george`, and `marta` while keeping the existing Ignat flow backwards-compatible.
+- High-contrast personalization is de-emphasized for this demo; large text remains useful and visible for Marta/elderly readability.
 
 ## Current Implementation State
 
@@ -85,12 +91,19 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - `app/src/components/cos/core-widgets.tsx` contains the trusted COS widget catalog for the idle dashboard.
 - `app/src/components/cos/resolver-widgets.tsx` contains trusted resolver widgets: meal choices, lighter workout, ticket watch, landlord email approval, car invoice snooze, and final plan.
 - `app/src/components/cos/cos-evening-flow.tsx` contains the local state machine for `/evening`.
+- `app/src/components/cos/george-flow.tsx` contains the local state machine for `/george`, including briefing generation and stock-overview generation.
+- `app/src/components/cos/marta-flow.tsx` contains the local state machine for `/marta`.
+- `app/src/components/cos/persona-widgets.tsx` contains trusted persona widgets for George's market/news/charts and Marta's large-text care surface.
 - `app/src/lib/cos/dashboard-model.ts` maps deterministic feeds into serializable widget props for trusted React rendering.
 - `app/src/lib/cos/resolver-model.ts` maps deterministic feeds into resolver widget props, notification events, final-plan lines, fallback widget plans, and the Gemini planner prompt.
+- `app/src/lib/cos/persona-model.ts` contains deterministic persona data, trusted persona widget allowlists, fallback plans, Zod validation, and Gemini planner prompts for George and Marta.
 - `app/src/app/api/cos/widget-plan/route.ts` calls Gemini structured output through Vertex Express, full Vertex project/location auth, or Developer API fallback. It returns a safe fallback plan on missing auth, failed calls, invalid JSON, or schema failure.
 - `app/src/app/evening/page.tsx` renders the new evening resolver route.
+- `app/src/app/george/page.tsx` renders the George finance/news route.
+- `app/src/app/marta/page.tsx` renders the Marta large-text care route.
 - `docs/code/cos-wall-shell.md` documents the root shell component, decisions, verification, and next liabilities.
 - `docs/code/evening-resolver-flow.md` documents the new route, API boundary, state model, interactions, and verification path.
+- `docs/code/multi-persona-genui.md` documents the multi-persona planner/data/widgets and the George/Marta demo flows.
 - `app/src/app/globals.css` includes COS Ambient Glass tokens used by the shell.
 - `app/src/lib/cos/evening-scenario.json` is the single deterministic scenario source of truth for the demo household.
 - `app/src/lib/cos/fake-household-data.ts` exposes typed feed accessors for calendar, health, macros, pantry, inbox, car ledger, football tickets, user rules, UI preferences, and all feeds.
@@ -166,16 +179,33 @@ Run at 2026-05-09 17:15 Europe/Amsterdam:
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
 - Headless Playwright check passed for `/ -> /evening -> Generate resolver surface` with live Gemini planner output and no horizontal overflow.
 
+Run at 2026-05-09 17:42 Europe/Amsterdam:
+
+- Default planner model changed to `gemini-2.5-flash-lite` in code, `app/.env.example`, and ignored local `app/.env`.
+- Live Gemini API checks passed for:
+  - `POST /api/cos/widget-plan` with `{ "personaId": "george", "stage": "briefing" }`.
+  - `POST /api/cos/widget-plan` with `{ "personaId": "george", "stage": "stockOverview" }`.
+  - `POST /api/cos/widget-plan` with `{ "personaId": "marta", "stage": "care" }`.
+- All three returned `source: "gemini"` and `generatedBy: "vertex-express:gemini-2.5-flash-lite"`.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run check:cos-fixtures` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npx tsc --noEmit` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed. Routes now include `/`, `/evening`, `/george`, `/marta`, `/api/cos/widget-plan`, and `/api/copilotkit/[[...slug]]`.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed for the three-persona launcher.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000/george` passed for the finance briefing with `Yes, open overview`.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000/marta` passed for the large-text care surface.
+- Headless Playwright golden path passed: home shows all three personas; Ignat `/evening` still reaches final plan; George `/george` opens generated stock overview charts for ASML/NVDA/ADYEN; Marta `/marta` renders large-text care UI; no horizontal overflow on tested routes.
+- Note: exact Gemini-generated button copy can vary. Playwright checks should use stable intent patterns such as `/lighter workout/i`, `/ticket watch/i`, `/landlord email|approve draft/i`, and `/car invoice|snooze/i`.
+
 ## Next 3 Actions
 
-1. Tighten the live demo script around the `/ -> /evening -> final` path and decide which clicks the presenter will perform.
-2. Run one full live Gemini golden path after any final UI copy/layout changes.
+1. Rehearse the live route sequence: `/` persona launcher, Ignat `/evening` golden path, George `/george` stock overview, quick Marta contrast.
+2. Tighten any final copy/layout issues found during rehearsal without changing architecture.
 3. If time remains, wire the same trusted widget-plan shape into CopilotKit/LangGraph or A2UI so the generated UI proof has an agent-runtime layer beyond the API planner.
 
 ## Blockers
 
 - No current Gemini API blocker. Vertex Express API key is present in ignored `app/.env` and live model-backed generation works.
-- For Gemini, default model is `gemini-2.5-flash`. If Vertex or Developer API calls fail, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
+- For Gemini, default model is `gemini-2.5-flash-lite`. If Vertex or Developer API calls fail, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
 - For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
 - Product scope collisions should be resolved against `PROJECT-SPECIFICS.md` and `ACTION-CHUNKS.md`. Ask the user before adding paid APIs or changing the stack.
 - Design/package collisions should be resolved against `DESIGN.md` and `UI-DESIGN-SYSTEM.md`. Do not add Motion/Magic UI/Tremor/Stitch MCP or cloud deployment without explicit user approval.

@@ -111,7 +111,7 @@ Use as a narrow secondary path. Do not rewrite the primary LangGraph/CopilotKit 
 ## Model And Tool Choices
 
 - Use OpenAI if the scaffold expects `OPENAI_API_KEY` and speed matters.
-- Use Gemini/Google by default for the product model path when practical; target `gemini-2.5-flash` and read `docs/google/README.md` first.
+- Use Gemini/Google by default for the product model path when practical; target `gemini-2.5-flash-lite` for low-latency planner calls and read `docs/google/README.md` first.
 - Use Anthropic if the Python agent path benefits from Claude reasoning and `ANTHROPIC_API_KEY` is available.
 - Use LangGraph when the interaction needs multi-step state, branching, or persistent agent flow.
 - Use Google ADK only for Google-native A2UI/A2A/MCP experiments or if the hackathon idea needs ADK specifically.

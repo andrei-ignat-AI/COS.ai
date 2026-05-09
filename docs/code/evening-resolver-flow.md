@@ -29,12 +29,13 @@ Gemini boundary:
   - Vertex Express: `GOOGLE_GENAI_USE_VERTEXAI=true` plus `GOOGLE_API_KEY`.
   - Full Vertex/ADC: `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT`, and optional `GOOGLE_CLOUD_LOCATION`.
   - Gemini Developer API fallback: `GEMINI_API_KEY || GOOGLE_API_KEY` without Vertex mode.
-- Model defaults to `GEMINI_MODEL || gemini-2.5-flash`.
+- Model defaults to `GEMINI_MODEL || gemini-2.5-flash-lite`.
 - Gemini receives fake household feeds, user rules, and the allowlisted widget catalog.
 - Gemini may choose widget order, priority, size, title, copy, and reason.
 - Gemini may not define raw HTML, CSS, Tailwind, arbitrary component names, external calls, purchases, emails, or calendar edits.
 - Output is validated by `resolverWidgetPlanSchema`.
 - Missing key, failed call, invalid JSON, or invalid schema returns a visible deterministic fallback plan.
+- The same API route also serves persona-specific George/Marta plans; Ignat requests remain backwards-compatible when no `personaId` is provided.
 
 Trusted widget allowlist:
 

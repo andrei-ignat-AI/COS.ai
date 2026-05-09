@@ -158,7 +158,7 @@ function normalizePreferences(): CosUiPreferences {
   return {
     accent: preferences.accentColor === "electric cobalt" ? "cobalt" : "amber",
     largeText: preferences.textSize === "large readable",
-    highContrast: preferences.contrast === "high",
+    highContrast: false,
     relaxedDensity: preferences.density === "relaxed",
     focusMode: false,
     favoriteTeamMode: preferences.favoriteTeamMode,

@@ -1,6 +1,6 @@
 # Environment
 
-Last updated: 2026-05-09 17:15 Europe/Amsterdam.
+Last updated: 2026-05-09 17:37 Europe/Amsterdam.
 
 This file records what is installed, where it lives, why it exists, and how to use it together.
 
@@ -186,11 +186,11 @@ Saved docs:
 
 Gemini defaults:
 
-- Preferred model for the product path: `gemini-2.5-flash`.
-- `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash`, `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, and `GOOGLE_CLOUD_LOCATION`.
-- Local `app/.env` currently uses Vertex Express mode: redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, and `GOOGLE_GENAI_USE_VERTEXAI=true`.
-- `POST /api/cos/widget-plan` supports Vertex Express API key auth, full Vertex project/location auth, and Gemini Developer API fallback.
-- Vertex Express has been verified locally: the planner returns `source: "gemini"` and `generatedBy: "vertex-express:gemini-2.5-flash"`.
+- Preferred model for the product path: `gemini-2.5-flash-lite`.
+- `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash-lite`, `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, and `GOOGLE_CLOUD_LOCATION`.
+- Local `app/.env` currently uses Vertex Express mode: redacted `GOOGLE_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash-lite`, and `GOOGLE_GENAI_USE_VERTEXAI=true`.
+- `POST /api/cos/widget-plan` supports Vertex Express API key auth, full Vertex project/location auth, and Gemini Developer API fallback. It now accepts persona-aware requests for Ignat, George, and Marta while preserving the original Ignat resolver path.
+- Vertex Express has been verified locally: the planner returns `source: "gemini"` and `generatedBy: "vertex-express:gemini-2.5-flash-lite"`.
 - See `docs/google/README.md` before implementing Gemini calls.
 - No additional Gemini packages are currently needed; JS and Python Gemini SDK imports pass.
 
