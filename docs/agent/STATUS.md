@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 15:55 Europe/Amsterdam.
+Last updated: 2026-05-09 15:57 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -38,6 +38,8 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Concise design charter now lives in root `DESIGN.md`; detailed UI design system now lives in `docs/agent/UI-DESIGN-SYSTEM.md`.
 - Model layout control is restricted to safe levers: priority, size, density, emphasis, placement intent, and visibility. Frontend owns styling.
 - Testing/deployment guidance is now part of the plan: Playwright/demo path checks after UI chunks; default deployment remains local laptop until explicitly changed.
+- Chunk 1 is implemented: root `/` now shows the COS.ai Evening Mission Control wall shell instead of the scaffold chat-first layout.
+- CopilotKit remains mounted for later A2UI/CopilotKit work, but its localhost web inspector is explicitly disabled so it does not contaminate the product shell.
 
 ## Current Implementation State
 
@@ -68,6 +70,10 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Python agent now includes `google-adk`, `a2a-sdk`, `daytona`, and `daytona-sdk`.
 - COS.ai project specifics and action chunks are documented in `docs/agent/PROJECT-SPECIFICS.md` and `docs/agent/ACTION-CHUNKS.md`.
 - COS.ai UI design rules are documented in `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md`.
+- `app/src/app/page.tsx` renders the Chunk 1 COS wall shell.
+- `app/src/components/cos/cos-wall-shell.tsx` contains the deterministic COS.ai brand/mission shell.
+- `docs/code/cos-wall-shell.md` documents the root shell component, decisions, verification, and next liabilities.
+- `app/src/app/globals.css` includes COS Ambient Glass tokens used by the shell.
 
 ## Last Passing Checks
 
@@ -89,11 +95,17 @@ Run at 2026-05-09 14:35 Europe/Amsterdam:
 - `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities after MCP package additions.
 - `cd app/agent && UV_CACHE_DIR=/private/tmp/uv-cache uv run python -c "import mcp_use; print('python mcp-use import ok')"` passed.
 
+Run at 2026-05-09 15:57 Europe/Amsterdam:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed after the COS.ai shell implementation.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed for the COS.ai root shell. Required body text and page title are present; no chat input is visible. In dev, only the Next dev-tools button remains interactive.
+- Playwright visual/geometry check passed at `1512x982`, `1440x1000`, and `1920x1080` with no horizontal overflow and no chat input. `1024x768` remains vertically scrollable, which is acceptable for tablet-size fallback at this stage.
+
 ## Next 3 Actions
 
-1. Execute Chunk 1 from `docs/agent/ACTION-CHUNKS.md`: build the COS.ai wall-tablet brand and mission shell using `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md`.
-2. Execute Chunk 2: implement deterministic fake household data tools/fixtures.
-3. Execute Chunk 3: build idle dashboard widgets and preference controls.
+1. Execute Chunk 2 from `docs/agent/ACTION-CHUNKS.md`: implement deterministic fake household data tools/fixtures.
+2. Execute Chunk 3: build idle dashboard widgets and preference controls.
+3. Execute Chunk 4: add the visible Evening Collision trigger.
 
 ## Blockers
 

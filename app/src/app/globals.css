@@ -53,6 +53,26 @@
     #85ecce 45.673%,
     #ffac4d 100%
   );
+
+  /* COS.ai Ambient Glass tokens */
+  --cos-bg: #030712;
+  --cos-text: #f7faff;
+  --cos-muted: #aeb9cc;
+  --cos-panel: rgba(10, 18, 34, 0.78);
+  --cos-glass: rgba(11, 18, 32, 0.68);
+  --cos-glass-strong: rgba(255, 255, 255, 0.07);
+  --cos-glass-border: rgba(174, 185, 204, 0.18);
+  --cos-cobalt: #6ea2ff;
+  --cos-cobalt-soft: rgba(64, 118, 255, 0.16);
+  --cos-cobalt-border: rgba(110, 162, 255, 0.44);
+  --cos-cobalt-glow: rgba(64, 118, 255, 0.35);
+  --cos-amber: #f6c76f;
+  --cos-amber-soft: rgba(246, 199, 111, 0.14);
+  --cos-amber-border: rgba(246, 199, 111, 0.42);
+  --cos-amber-glow: rgba(246, 199, 111, 0.23);
+  --cos-emerald: #7ce3b1;
+  --cos-emerald-soft: rgba(124, 227, 177, 0.13);
+  --cos-emerald-border: rgba(124, 227, 177, 0.42);
 }
 
 :root.dark,
@@ -90,6 +110,24 @@ body {
 body,
 html {
   height: 100%;
+}
+
+.cos-shell {
+  isolation: isolate;
+}
+
+.cos-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 78%);
+  opacity: 0.48;
+  z-index: -1;
 }
 
 /*
