@@ -10,6 +10,9 @@ Use high reasoning. Be concrete, skeptical, and implementation-aware. We do not 
 Context:
 - The goal is an agentic Generative UI prototype, not a chat wrapper.
 - The demo should show an agent generating or updating interactive UI at runtime, and the user should be able to act inside that UI.
+- Current product direction is COS.ai, Chief Operating System for everyday life.
+- Current slice is COS.ai Evening Mission Control: a living-room wall tablet detects a messy evening, generates an interactive resolver, gathers human approvals, and produces a final plan/audit trail.
+- North star: life creates a collision -> COS.ai generates an operating surface -> human approves actions -> household plan updates.
 - We are building locally in a prepared repo at /Users/_iggnat_/Desktop/hackathonGoogle.
 - Main path: Next.js 16, React 19, Tailwind 4, CopilotKit 1.57.1, A2UI v0.9, Python LangGraph agent.
 - Target model for the product runtime is probably Gemini 2.5 Flash.
@@ -18,6 +21,7 @@ Context:
 - Optional path: A2A can call a specialist agent/service and return structured data/artifacts for the main app to render.
 - Optional path: Daytona can run generated code or commands in a sandbox and return results for a widget.
 - Current strategy: collaborative agent first; full autonomy only if time remains.
+- Current build order is documented in docs/agent/ACTION-CHUNKS.md. We execute one chunk at a time.
 
 Important design constraints:
 - Prefer a tight trusted A2UI component catalog over arbitrary HTML generation, because Gemini 2.5 Flash should be guided with schemas and constrained choices.
@@ -26,6 +30,8 @@ Important design constraints:
 - Strong demos have this loop: user states goal -> agent generates task-specific UI -> user interacts directly -> agent updates UI/data -> final artifact/action emerges.
 - Avoid overbuilding. We need one impressive loop, not a platform.
 - Preferred first custom widgets: DecisionMatrix, ApprovalDiff, ToolRunPanel, DataLens, SandboxResult, AgentCard.
+- COS.ai widget catalog: MomentCanvas, TimelineRail, DecisionCard, ApprovalCard, RulePill, HealthTrendTile, MacroWheel, MealOptionShelf, TicketGuardrail, EmailApprovalDiff, BillReminderCard, PlanPreview, AuditRibbon, PreferencePanel.
+- Initial cuts: real Apple Health/Yazio/email/calendar/ticket/bank APIs, database persistence, voice, MCP Apps, and open-ended HTML generation.
 
 Useful repo research:
 - google/A2UI: official A2UI repo. Key principle: declarative UI data plus trusted component catalog, "safe like data, expressive like code."

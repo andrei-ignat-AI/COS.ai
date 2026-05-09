@@ -4,6 +4,8 @@ Last updated: 2026-05-09.
 
 This file answers: how do we design custom UI elements/widgets that a generative UI agent can use without making the app fragile?
 
+Current product: **COS.ai Evening Mission Control**. Widgets should serve the living-room moment resolver: fake household signals, proactive collision detection, bounded approvals, personalization, final plan, and audit trail.
+
 ## Core Rule
 
 The model should choose and configure trusted widgets; it should not generate arbitrary frontend code for the main demo.
@@ -36,15 +38,29 @@ Build pattern:
 4. Validate A2UI before relying on model output.
 5. Document the widget under `docs/code/`.
 
-Good widget candidates for today:
+COS.ai core widget catalog:
 
-- `DecisionMatrix`: compares options, risks, confidence, and next action.
-- `ApprovalDiff`: shows before/after changes with approve/edit/reject controls.
-- `ToolRunPanel`: shows tool status, inputs, outputs, and retry controls.
-- `DataLens`: chooses chart/table/form layout from structured data.
-- `ConstraintBuilder`: turns a vague goal into editable constraints.
-- `SandboxResult`: shows generated code execution result from Daytona.
-- `AgentCard`: shows A2A agent capability/discovery info.
+- `MomentCanvas`: main generated resolver surface.
+- `TimelineRail`: evening sequence from dinner to PSV kickoff.
+- `DecisionCard`: generic choice card for meal/workout/rules.
+- `ApprovalCard`: approve/edit/reject surface for consequential actions.
+- `RulePill`: visible household rule and autonomy boundary.
+- `HealthTrendTile`: wellness trend, explicitly not diagnosis.
+- `MacroWheel`: calories/protein/carbs progress.
+- `MealOptionShelf`: dinner choices from pantry/macros.
+- `TicketGuardrail`: PSV ticket alert under EUR 75, never buy automatically.
+- `EmailApprovalDiff`: landlord draft before/after approval.
+- `BillReminderCard`: car invoice reminder/snooze.
+- `PlanPreview`: final evening plan.
+- `AuditRibbon`: visible receipts for every approved/rejected action.
+- `PreferencePanel`: color, text size, contrast, density, focus mode.
+
+Generic widgets still useful later:
+
+- `ToolRunPanel`: tool status, inputs, outputs, retry controls.
+- `DataLens`: chart/table/form layout from structured data.
+- `SandboxResult`: generated code execution result from Daytona.
+- `AgentCard`: A2A agent capability/discovery info.
 
 Keep each widget narrow. A model can compose small pieces more reliably than configure one huge super-widget.
 
@@ -139,10 +155,14 @@ Runtime needs:
 
 ## First Build Target
 
-Before ideation drifts into infrastructure, build one generic but demo-useful widget set:
+For COS.ai, build in this order:
 
-1. `DecisionMatrix`
-2. `ApprovalDiff`
-3. `ToolRunPanel`
+1. `MomentCanvas`
+2. `TimelineRail`
+3. `DecisionCard`
+4. `ApprovalCard`
+5. `RulePill`
+6. `AuditRibbon`
+7. Domain cards: health, macro, meal, ticket, email, bill, plan, preferences
 
-That gives us enough vocabulary for many ideas: planning, comparing, approving, executing, and updating live.
+That gives us enough vocabulary for the evening resolver while keeping Gemini constrained.

@@ -7,6 +7,8 @@ This file separates hard rules from softer operating preferences. Do not treat e
 - For every component, script, or meaningful subsystem we write, create or update a Markdown note under `docs/code/`.
 - After every larger implementation milestone, run the relevant focused verification and make a git commit.
 - Always consult local docs and schemas before implementing protocol-sensitive work.
+- For the current COS.ai build, read `docs/agent/PROJECT-SPECIFICS.md` and execute only one chunk from `docs/agent/ACTION-CHUNKS.md` at a time.
+- Ask the user before changing product scope, adding live/paid APIs, or introducing a new protocol boundary not required by the current chunk.
 - Keep `docs/agent/STATUS.md` current after milestones.
 - Keep `docs/agent/ENVIRONMENT.md` current after dependency, command, path, or tooling changes.
 
@@ -25,6 +27,7 @@ Prefer short notes updated often over polished essays written too late.
 ## Engineering Heuristics
 
 - Build modular code that Codex can understand quickly after compaction.
+- Treat the deterministic golden path as the demo safety net. Do not make Gemini required before the fallback works.
 - Prefer top-down clarity: know how frontend, backend, protocol messages, models, and validation connect before diving deep.
 - Dive deep while implementing one section, then zoom out frequently to check system fit.
 - If a solution starts expanding into hundreds of unnecessary lines, simplify before continuing.

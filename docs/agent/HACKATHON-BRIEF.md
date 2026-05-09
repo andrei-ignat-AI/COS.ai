@@ -8,9 +8,15 @@ Sponsor context: Google DeepMind with A2UI as a central protocol; CopilotKit, AG
 
 ## Mission
 
-Build a working AI application where the agent generates interactive UI at runtime.
+Build **COS.ai Evening Mission Control**: a working AI application where a living-room Chief Operating System detects a messy evening, generates an interactive resolver UI at runtime, lets the human approve bounded actions, and produces a final plan/audit trail.
 
 The key test: would this be impossible or pointless as a plain chatbot?
+
+Current north star:
+
+```text
+Life creates a collision -> COS.ai generates an operating surface -> the human approves actions -> the household plan updates.
+```
 
 ## Tracks
 
@@ -36,10 +42,11 @@ Prepare:
 Default build path:
 
 1. Use `app/` with CopilotKit + A2UI + LangGraph.
-2. Create a collaborative agent flow: prompt -> generated UI -> user interaction -> agent update/action.
-3. Validate A2UI where used.
-4. Verify UI with Playwright/browser.
-5. Keep MCP Apps in reserve unless the product idea truly needs embedded MCP widgets.
+2. Build deterministic fake household feeds and a golden resolver before relying on Gemini.
+3. Create a collaborative agent flow: fake feeds -> collision detection -> generated resolver UI -> user approvals -> final plan/audit.
+4. Validate A2UI where used.
+5. Verify UI with Playwright/browser.
+6. Cut MCP Apps for the initial slice unless the user explicitly pivots.
 
 Avoid:
 
@@ -47,6 +54,8 @@ Avoid:
 - Excessive framework plumbing.
 - Full autonomy before the collaborative demo path works.
 - Switching IDEs or stacks mid-sprint.
+- Real Apple Health/Yazio/email/calendar/ticket/bank integrations.
+- Open-ended HTML generation.
 
 ## Useful Local Docs
 
@@ -58,3 +67,5 @@ Avoid:
 - `docs/tools/manufact-docs.html`
 - `docs/agent/PARTNER-TOOLS.md`
 - `docs/agent/WIDGET-STRATEGY.md`
+- `docs/agent/PROJECT-SPECIFICS.md`
+- `docs/agent/ACTION-CHUNKS.md`

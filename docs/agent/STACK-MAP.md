@@ -2,13 +2,20 @@
 
 ## One-Screen Mental Model
 
-Primary path: `app/` renders a Next.js/CopilotKit UI, talks to `app/agent/`, and can render A2UI/AG-UI-driven interactive experiences.
+Primary path: `app/` renders the COS.ai wall-tablet UI, talks to `app/agent/`, and can render A2UI/AG-UI-driven interactive experiences.
 
 Optional path: `tools/mcp-app/` is an isolated MCP Apps starter for embedded widget experiments.
 
-Partner paths: A2A is for specialist agent/service boundaries, Google ADK is for Google-native agent experiments, Daytona is for sandboxed execution, and LangGraph remains the main orchestration path.
+Partner paths: A2A is for specialist agent/service boundaries, Google ADK is for Google-native agent experiments, Daytona is for sandboxed execution, and LangGraph remains the main orchestration path. For the current COS.ai slice, these remain optional unless a later chunk requires them.
 
 Verification path: local schemas validate A2UI; Playwright audits rendered UI; builds/audits keep the environment sane.
+
+Current product path:
+
+```text
+COS.ai wall shell -> fake household feeds -> idle dashboard -> evening collision
+-> deterministic resolver -> approvals/audit -> A2UI/Gemini planning -> final plan
+```
 
 ## Protocols
 
@@ -88,6 +95,8 @@ Use as a narrow secondary path. Do not rewrite the primary LangGraph/CopilotKit 
 - `schemas/a2ui/`: local A2UI schemas and examples for v0.8, v0.9, v0.10.
 - `tools/mcp-app/`: isolated MCP Apps starter with its own package tree.
 - `docs/agent/`: agent memory, environment, verification, status, and strategy docs.
+- `docs/agent/PROJECT-SPECIFICS.md`: COS.ai product thesis, fake data world, demo script, rules, and cuts.
+- `docs/agent/ACTION-CHUNKS.md`: one-chunk-at-a-time build order.
 - `docs/agent/PARTNER-TOOLS.md`: installed partner stack and selection matrix.
 - `docs/agent/WIDGET-STRATEGY.md`: custom widget design approach.
 - `docs/hackathon/`: saved event pages.

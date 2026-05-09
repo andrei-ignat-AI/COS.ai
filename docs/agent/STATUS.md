@@ -1,10 +1,10 @@
 # Status
 
-Last updated: 2026-05-09 14:35 Europe/Amsterdam.
+Last updated: 2026-05-09 15:22 Europe/Amsterdam.
 
 ## Current Goal
 
-Prepare and then build a six-hour hackathon prototype for the Eindhoven Generative UI Global Hackathon. The project should demonstrate an agent generating interactive UI at runtime, using A2UI/AG-UI/CopilotKit as the primary path and MCP Apps as an optional path.
+Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global Hackathon. The prototype should show a living-room Chief Operating System detecting an evening life collision, generating an interactive resolver UI, collecting human approvals, and producing a final plan/audit trail.
 
 ## Latest Decisions
 
@@ -26,6 +26,13 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - Custom widget strategy is recorded in `docs/agent/WIDGET-STRATEGY.md`.
 - A2UI/CopilotKit/LangGraph remains the main build path. MCP Apps, A2A, Google ADK, and Daytona are optional paths, not default complexity.
 - Python Google ADK is installed for Google-native A2UI/A2A/MCP experiments; TypeScript `@google/adk` is intentionally not installed in `app/` to avoid Zod 4 churn in the Zod 3 CopilotKit app.
+- Product direction is now selected: `COS.ai`, Chief Operating System for everyday life.
+- Hackathon slice is `COS.ai Evening Mission Control`, not a generic dashboard or chat app.
+- Source action plan was ingested from `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/Action Plan.md`.
+- Durable product memory now lives in `docs/agent/PROJECT-SPECIFICS.md`.
+- Durable execution manager now lives in `docs/agent/ACTION-CHUNKS.md`.
+- Build must proceed one action chunk at a time. Current next chunk is Chunk 1: Brand And Mission Shell.
+- Initial demo should cut MCP Apps, real external APIs, real email/calendar/ticket/bank actions, database persistence, voice, and open-ended HTML generation.
 
 ## Current Implementation State
 
@@ -54,6 +61,7 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - First-party Google ADK docs are cached under `docs/tools/google-adk/`.
 - Main app now includes current partner JS packages for A2A, Daytona, LangChain/LangGraph, CopilotKit `1.57.1`, and Gemini.
 - Python agent now includes `google-adk`, `a2a-sdk`, `daytona`, and `daytona-sdk`.
+- COS.ai project specifics and action chunks are documented in `docs/agent/PROJECT-SPECIFICS.md` and `docs/agent/ACTION-CHUNKS.md`.
 
 ## Last Passing Checks
 
@@ -77,16 +85,16 @@ Run at 2026-05-09 14:35 Europe/Amsterdam:
 
 ## Next 3 Actions
 
-1. Choose the hackathon product idea and target user workflow.
-2. Build the first small widget vocabulary: `DecisionMatrix`, `ApprovalDiff`, and `ToolRunPanel`.
-3. Replace scaffold demo behavior with the chosen runtime-generated UI flow and verify in browser/Playwright.
+1. Execute Chunk 1 from `docs/agent/ACTION-CHUNKS.md`: build the COS.ai wall-tablet brand and mission shell.
+2. Execute Chunk 2: implement deterministic fake household data tools/fixtures.
+3. Execute Chunk 3: build idle dashboard widgets and preference controls.
 
 ## Blockers
 
-- No product idea has been selected yet.
 - API keys must be present in `app/.env` for whichever model/provider is used.
 - For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`.
 - For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
+- Product scope collisions should be resolved against `PROJECT-SPECIFICS.md` and `ACTION-CHUNKS.md`. Ask the user before adding paid APIs or changing the stack.
 - Venue details are RSVP-gated and not stored here.
 
 ## Update Triggers

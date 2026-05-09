@@ -121,3 +121,5 @@ For the hackathon product, keep A2UI/CopilotKit as the primary path and use MCP 
 - we choose an idea whose strongest demo is an embedded app/widget;
 - we want to show Manufact deployment/Inspector explicitly;
 - or we need a sandboxed iframe-style UI that does not fit A2UI.
+
+For the current COS.ai Evening Mission Control slice, MCP Apps are explicitly cut from the initial build. Keep `tools/mcp-app/` as prepared optional infrastructure, but do not spend implementation time there unless the user explicitly pivots.

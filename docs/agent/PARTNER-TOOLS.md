@@ -4,6 +4,8 @@ Last updated: 2026-05-09.
 
 This file is the practical map for sponsor/partner tools installed in this repo. Use it to decide what to reach for during the hackathon.
 
+Current product: **COS.ai Evening Mission Control**. The initial slice should use local deterministic fake tools plus CopilotKit/A2UI/LangGraph/Gemini. Do not add paid/live APIs unless the user explicitly approves.
+
 ## Decision Matrix
 
 | Need | Use First | Why | Local Source |
@@ -82,16 +84,19 @@ Keep this workspace isolated from `app/`.
 Use this order unless the selected idea clearly changes it:
 
 1. Build the demo in `app/` with CopilotKit + A2UI + Python LangGraph.
-2. Use Gemini 2.5 Flash with tight schemas and local A2UI validation.
-3. Add custom widgets as trusted React renderers, not arbitrary generated code.
-4. Use CopilotKit frontend tools for approvals and app actions.
-5. Use MCP Apps/mcp-use only if the demo benefits from a tool-returned embedded widget.
-6. Use A2A only for a separate specialist agent/service.
-7. Use Daytona only for code execution, sandbox previews, or a sandbox-centered idea.
+2. Build the deterministic COS.ai golden path before Gemini.
+3. Use Gemini 2.5 Flash with tight schemas and local A2UI validation.
+4. Add custom widgets as trusted React renderers, not arbitrary generated code.
+5. Use CopilotKit frontend tools for approvals and app actions.
+6. Cut MCP Apps/mcp-use for the initial slice unless the demo explicitly pivots to embedded widgets.
+7. Use A2A only for a separate specialist agent/service.
+8. Use Daytona only for code execution, sandbox previews, or a sandbox-centered idea.
 
 ## First-Party Source Pointers
 
 - Hackathon stack: `docs/agent/HACKATHON-BRIEF.md`
+- COS.ai product direction: `docs/agent/PROJECT-SPECIFICS.md`
+- COS.ai build chunks: `docs/agent/ACTION-CHUNKS.md`
 - Google/Gemini/A2UI/A2A/ADK: `docs/google/README.md`, `docs/protocols/a2a/`, `docs/tools/google-adk/`
 - CopilotKit/AG-UI: `docs/tools/copilotkit/`, `docs/protocols/ag-ui-generative-ui-specs.html`
 - LangChain/LangGraph: `docs/tools/langchain/`
