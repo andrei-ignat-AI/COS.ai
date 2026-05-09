@@ -205,17 +205,27 @@ function confidenceLabel(confidence: number) {
   return `${Math.round(confidence * 100)}%`;
 }
 
+function sourceDisplayName(sourceName: string) {
+  return sourceName
+    .replace(/\s+Mock$/i, "")
+    .replace("Import", "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function SourceBadge({ source, compact = false }: SourceBadgeProps) {
+  const displayName = sourceDisplayName(source.source);
+
   return (
     <span
       className={cn(
         "inline-flex max-w-full items-center gap-2 rounded-full border border-[color:var(--cos-glass-border)] bg-black/25 font-[family-name:var(--font-code)] text-[color:var(--cos-muted)]",
         compact ? "px-2.5 py-1 text-[0.68rem]" : "px-3 py-1.5 text-xs",
       )}
-      title={`${source.source} · ${confidenceLabel(source.confidence)} confidence`}
+      title={`${displayName} · ${confidenceLabel(source.confidence)} confidence`}
     >
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--cos-user-accent)]" />
-      <span className="truncate">{source.source}</span>
+      <span className="truncate">{displayName}</span>
       <span className="shrink-0 text-[color:var(--cos-soft)]">
         {confidenceLabel(source.confidence)}
       </span>
@@ -313,14 +323,11 @@ export function MomentCanvas({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-              <span className="rounded-full border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-glass-strong)] px-4 py-2 font-[family-name:var(--font-code)] text-sm text-[color:var(--cos-muted)]">
-                {meta.sourceCode}
-              </span>
               <span className="rounded-full border border-[color:var(--cos-emerald-border)] bg-[color:var(--cos-emerald-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--cos-emerald)]">
-                Demo mode
+                Private home OS
               </span>
-              <span className="rounded-full border border-[color:var(--cos-amber-border)] bg-[color:var(--cos-amber-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--cos-amber)]">
-                Nothing irreversible without approval
+              <span className="rounded-full border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-glass-strong)] px-4 py-2 text-sm font-semibold text-[color:var(--cos-muted)]">
+                Today
               </span>
             </div>
           </header>
@@ -363,7 +370,7 @@ export function MomentCanvas({
                 </div>
                 <div className="rounded-[1.75rem] border border-[color:var(--cos-glass-border)] bg-black/25 p-4">
                   <p className="font-[family-name:var(--font-code)] text-xs font-semibold uppercase text-[color:var(--cos-muted)]">
-                    Notification center
+                    Updates
                   </p>
                   <div className="mt-3 space-y-2">
                     {notifications.slice(0, 4).map((notification) => {
@@ -527,7 +534,7 @@ export function HealthTrendTile({
   return (
     <article className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-health-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-3 xl:col-span-4">
       <WidgetTitle
-        eyebrow="Apple Health Import Mock"
+        eyebrow="Health"
         icon="activity"
         title="Recovery lower"
         tone="health"
@@ -575,7 +582,7 @@ export function MacroWheel({
   return (
     <article className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-nutrition-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-2 xl:col-span-3">
       <WidgetTitle
-        eyebrow="Yazio Macro Snapshot Mock"
+        eyebrow="Nutrition"
         icon="utensils"
         title="Protein target behind"
         tone="nutrition"
@@ -635,7 +642,7 @@ export function ApprovalTray({ items, onAction }: ApprovalTrayProps) {
   return (
     <section className="cos-widget-card cos-action-required rounded-[2rem] border-2 border-[color:var(--cos-amber)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-4 xl:col-span-5">
       <WidgetTitle
-        eyebrow="Approval tray"
+        eyebrow="Actions"
         icon="shield"
         title={`${items.length} actions held`}
         tone="amber"

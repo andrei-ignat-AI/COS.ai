@@ -15,11 +15,11 @@ Design decisions:
 - Uses the Stitch handoff as visual reference, especially warm Living Room OS surfaces, large clock, amber action-required states, source badges, and high-contrast accessibility variant.
 - Keeps the home screen deterministic. No model call happens on `/`.
 - Shows three launch cards instead of a single hardcoded dashboard:
-  - Ignat: fitness/protein/PSV evening resolver at `/evening`.
+  - Ignat: evening plan at `/evening`.
   - George: finance/stocks/world news/inbox at `/george`.
-  - Marta: large-text household/care mode at `/marta`.
+  - Marta: household care mode at `/marta`.
 - Shows a compact persona dock both in the notification panel and in the hero card. This keeps George/Marta visible on laptop, tablet, and narrow mobile widths instead of relying on the lower detailed cards.
-- Shows source badges, approval cues, and the bounded-autonomy trust line: “Nothing irreversible without approval.”
+- Keeps product copy customer-facing. Policy and planner details stay in code/prompts, not in the visible shell.
 - Replaces the large idle audit ribbon with a compact notification center in `MomentCanvas`.
 - Uses persona launch cards as the primary CTA surface.
 - Removes the lower idle timeline/health/macro widgets from `/` so the home route stays a launch surface, not a buried dashboard.

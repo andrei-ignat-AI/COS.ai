@@ -22,7 +22,6 @@ import {
   AmbientWidgetGrid,
   MomentCanvas,
   PreferenceDock,
-  RulePill,
   SourceBadge,
   TimelineRail,
 } from "./core-widgets";
@@ -50,7 +49,7 @@ function notification(
 
 function stageMode(stage: CosDemoStage) {
   if (stage === "collision") return "Evening Collision";
-  if (stage === "resolver") return "Generated Evening Resolver";
+  if (stage === "resolver") return "Tonight's Plan";
   return "Final Plan";
 }
 
@@ -97,8 +96,8 @@ export function CosEveningFlow() {
   async function generateResolverSurface() {
     setLoadingPlan(true);
     addNotification(
-      "Planner requested",
-      "Gemini is choosing an allowlisted widget order and copy for this moment.",
+      "Building tonight's plan",
+      "Pulling dinner, recovery, kickoff, inbox, tickets, and car timing into one view.",
       "amber",
     );
 
@@ -112,8 +111,8 @@ export function CosEveningFlow() {
       const nextPlan = completeResolverWidgetPlan(payload.plan);
       setPlan(nextPlan);
       addNotification(
-        payload.source === "gemini" ? "Gemini widget plan" : "Fallback widget plan",
-        payload.reason ?? nextPlan.auditNote,
+        "Plan ready",
+        nextPlan.summary,
         payload.source === "gemini" ? "emerald" : "amber",
       );
     } catch (error) {
@@ -121,7 +120,7 @@ export function CosEveningFlow() {
         error instanceof Error ? error.message : "Client planner fallback.",
       );
       setPlan(nextPlan);
-      addNotification("Fallback widget plan", nextPlan.auditNote, "amber");
+      addNotification("Saved plan ready", nextPlan.summary, "amber");
     } finally {
       setLoadingPlan(false);
       setStage("resolver");
@@ -174,12 +173,12 @@ export function CosEveningFlow() {
       meta={meta}
       notifications={notifications}
       preferences={preferences}
-      sidebarCopy="Every decision below updates state locally and writes a visible notification. Gemini only controls safe widget composition metadata."
+      sidebarCopy="Dinner, workout, PSV kickoff, messages, tickets, and car timing are organized into one evening plan."
       sidebarTitle={
         stage === "collision"
           ? "Collision center"
           : stage === "resolver"
-            ? "Generated UI trace"
+            ? "Plan updates"
             : "Plan receipts"
       }
       sourceBadges={data.dashboard.sourceBadges}
@@ -199,7 +198,7 @@ export function CosEveningFlow() {
             updateDecisions(
               { finalized: true },
               "Plan finalized",
-              "Final plan locked in demo state. No external action executed.",
+              "Tonight's choices are saved.",
               "emerald",
             );
             setStage("final");
@@ -219,7 +218,7 @@ export function CosEveningFlow() {
             updateDecisions(
               { landlordEmailApproved: true },
               "Email draft approved",
-              "Landlord reply approved in demo state. No real email sent.",
+              "Landlord reply is ready.",
               "inbox",
             )
           }
@@ -227,7 +226,7 @@ export function CosEveningFlow() {
             updateDecisions(
               { ticketWatchArmed: true },
               "Ticket watch armed",
-              "COS will alert under EUR 75. No purchase can happen automatically.",
+              "COS will alert under EUR 75.",
               "sport",
             )
           }
@@ -294,8 +293,8 @@ function CollisionView({
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--cos-muted)]">
               The resolver needs to balance dinner, low recovery, workout,
-              PSV kickoff, landlord email approval, a car invoice, and a PSV
-              ticket guardrail.
+              PSV kickoff, landlord email, a car invoice, and a PSV ticket
+              alert.
             </p>
           </div>
 
@@ -308,7 +307,7 @@ function CollisionView({
                 "Dinner not planned while protein is short by 58g.",
                 "Recovery is low: sleep 5h52m, resting HR +8 bpm.",
                 "Workout is planned at 19:00 before PSV kickoff at 20:00.",
-                "Email, tickets, car invoice all need approval boundaries.",
+                "Messages, tickets, and the car invoice all need attention.",
               ].map((line) => (
                 <div
                   className="rounded-2xl bg-[color:var(--cos-glass-strong)] p-3 text-sm leading-6 text-[color:var(--cos-muted)]"
@@ -317,11 +316,6 @@ function CollisionView({
                   {line}
                 </div>
               ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <RulePill>{data.rules.email}</RulePill>
-              <RulePill>{data.rules.money}</RulePill>
-              <RulePill>{data.rules.health}</RulePill>
             </div>
             <button
               className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[color:var(--cos-amber)] px-5 py-3 text-base font-semibold text-[color:var(--cos-on-amber)] transition hover:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
@@ -334,7 +328,7 @@ function CollisionView({
               ) : (
                 <ArrowRight className="h-5 w-5" />
               )}
-              {loadingPlan ? "Generating resolver surface" : "Generate resolver surface"}
+              {loadingPlan ? "Building tonight's plan" : "Build tonight's plan"}
             </button>
           </div>
         </div>
@@ -378,25 +372,15 @@ function ResolverView({
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <p className="font-[family-name:var(--font-code)] text-sm font-semibold uppercase text-[color:var(--cos-cobalt)]">
-              Generated UI proof
+              Tonight's plan
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[color:var(--cos-text)]">
-              {plan.summary}
+              Your evening is organized.
             </h2>
             <p className="mt-2 text-sm text-[color:var(--cos-muted)]">
-              Planner: {plan.generatedBy}. The model controls order and copy;
-              React renders trusted widgets.
+              Dinner, movement, kickoff, inbox, tickets, and car timing are now
+              in one place.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {widgets.map((widget) => (
-              <span
-                className="rounded-full border border-[color:var(--cos-glass-border)] bg-black/25 px-3 py-2 text-xs font-semibold text-[color:var(--cos-muted)]"
-                key={widget.component}
-              >
-                {widget.priority}. {widget.component}
-              </span>
-            ))}
           </div>
         </div>
       </section>
@@ -493,12 +477,11 @@ function FinalView({
       <FinalPlanCard data={data} decisions={decisions} onFinalize={() => undefined} />
       <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-6 xl:col-span-8">
         <h2 className="text-3xl font-semibold text-[color:var(--cos-text)]">
-          Demo receipts
+          Evening wrapped
         </h2>
         <p className="mt-3 text-lg leading-8 text-[color:var(--cos-muted)]">
-          COS.ai generated the resolver surface, collected human approvals,
-          updated the visible plan, and ended with no real email sent, no
-          payment made, no ticket bought, and no calendar edited.
+          Dinner, workout, PSV timing, messages, tickets, and the car invoice
+          are now organized for tonight.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           {data.dashboard.sourceBadges.slice(0, 6).map((source) => (

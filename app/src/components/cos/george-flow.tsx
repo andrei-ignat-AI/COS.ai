@@ -18,9 +18,7 @@ import { AmbientWidgetGrid, MomentCanvas } from "./core-widgets";
 import {
   FinanceActionGuardrails,
   FinanceInboxCard,
-  GeneratedBadge,
   MarketPulseCard,
-  PlanTrace,
   PortfolioExposureCard,
   PortfolioRiskCard,
   StockInsightTiles,
@@ -49,8 +47,6 @@ export function GeorgeFlow() {
   const [plan, setPlan] = useState<PersonaWidgetPlan>(
     getDefaultPersonaWidgetPlan("george", "briefing"),
   );
-  const [source, setSource] = useState<"gemini" | "fallback">("fallback");
-  const [model, setModel] = useState("gemini-2.5-flash-lite");
   const [loading, setLoading] = useState(true);
   const [notifications, setNotifications] = useState<CosNotificationEvent[]>(
     getPersonaNotifications("george"),
@@ -60,10 +56,10 @@ export function GeorgeFlow() {
     setLoading(true);
     setNotifications((current) => [
       event(
-        nextStage === "stockOverview" ? "Chart planner requested" : "Briefing planner requested",
+        nextStage === "stockOverview" ? "Opening stock overview" : "Preparing market view",
         nextStage === "stockOverview"
-          ? "Gemini is generating a chart-heavy top-three stock surface."
-          : "Gemini is generating George's finance and news briefing.",
+          ? "Building a chart view around George's top three movers."
+          : "Loading George's markets, news, portfolio, and inbox.",
         "finance",
       ),
       ...current,
@@ -77,13 +73,11 @@ export function GeorgeFlow() {
       });
       const payload = (await response.json()) as PersonaPlanApiResponse;
       setPlan(completePersonaWidgetPlan(payload.plan, "george", nextStage));
-      setSource(payload.source);
-      setModel(payload.model);
       setStage(nextStage);
       setNotifications((current) => [
         event(
-          payload.source === "gemini" ? "Gemini surface ready" : "Fallback surface ready",
-          payload.reason ?? payload.plan.auditNote,
+          nextStage === "stockOverview" ? "Stock overview ready" : "Market view ready",
+          payload.plan.summary,
           payload.source === "gemini" ? "emerald" : "amber",
         ),
         ...current,
@@ -95,10 +89,9 @@ export function GeorgeFlow() {
         error instanceof Error ? error.message : "Client fallback.",
       );
       setPlan(fallback);
-      setSource("fallback");
       setStage(nextStage);
       setNotifications((current) => [
-        event("Fallback surface ready", fallback.auditNote, "amber"),
+        event("Saved market view ready", fallback.summary, "amber"),
         ...current,
       ]);
     } finally {
@@ -120,8 +113,8 @@ export function GeorgeFlow() {
       }}
       notifications={notifications}
       preferences={data.preferences}
-      sidebarCopy="George cares about market movers, portfolio concentration, world news, and finance inbox actions. COS.ai generates a different surface for that context."
-      sidebarTitle="Finance notification center"
+      sidebarCopy="Market movers, world news, portfolio exposure, and finance messages are gathered here."
+      sidebarTitle="Market center"
       sourceBadges={[
         data.market.source,
         data.portfolio.source,
@@ -133,13 +126,12 @@ export function GeorgeFlow() {
         <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-finance-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-6 xl:col-span-8">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
-              <GeneratedBadge model={model} source={source} />
-              <h1 className="mt-4 text-4xl font-semibold text-[color:var(--cos-text)]">
-                George’s generated market command center
+              <h1 className="text-4xl font-semibold text-[color:var(--cos-text)]">
+                George’s market command center
               </h1>
               <p className="mt-3 max-w-3xl text-lg leading-8 text-[color:var(--cos-muted)]">
-                Same COS.ai shell, completely different UI: market pulse,
-                world news, portfolio risk, finance email, and chart surfaces.
+                Market pulse, world news, portfolio risk, finance inbox, and
+                stock charts in one focused morning view.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -161,7 +153,7 @@ export function GeorgeFlow() {
                 ) : (
                   <RefreshCw className="h-5 w-5" />
                 )}
-                Regenerate surface
+                Refresh overview
               </button>
             </div>
           </div>
@@ -171,7 +163,6 @@ export function GeorgeFlow() {
           <LoadingSurface />
         ) : (
           <>
-            <PlanTrace plan={plan} source={source} />
             {orderedGeorgeWidgets(plan.widgets, stage).map((widget) => (
               <GeorgeWidget
                 data={data}
@@ -209,10 +200,10 @@ function LoadingSurface() {
     <section className="cos-widget-card cos-action-required rounded-[2rem] border-2 border-[color:var(--cos-finance)] bg-[color:var(--cos-panel)] p-8 backdrop-blur-2xl lg:col-span-6 xl:col-span-8">
       <Loader2 className="h-8 w-8 animate-spin text-[color:var(--cos-finance)]" />
       <h2 className="mt-4 text-3xl font-semibold text-[color:var(--cos-text)]">
-        Gemini is composing George’s finance UI.
+        Preparing George’s market view.
       </h2>
       <p className="mt-3 text-lg text-[color:var(--cos-muted)]">
-        The model selects trusted finance widgets, not raw HTML or real trades.
+        Pulling together the market pulse, news, portfolio, and inbox.
       </p>
     </section>
   );

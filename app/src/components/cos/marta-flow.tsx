@@ -17,11 +17,9 @@ import { AmbientWidgetGrid, MomentCanvas } from "./core-widgets";
 import {
   AppointmentCard,
   FamilyMessageCard,
-  GeneratedBadge,
   GroceryActionCard,
   LargeReminderRail,
   MedicationChecklist,
-  PlanTrace,
 } from "./persona-widgets";
 
 function event(
@@ -42,8 +40,6 @@ export function MartaFlow() {
   const [plan, setPlan] = useState<PersonaWidgetPlan>(
     getDefaultPersonaWidgetPlan("marta", "care"),
   );
-  const [source, setSource] = useState<"gemini" | "fallback">("fallback");
-  const [model, setModel] = useState("gemini-2.5-flash-lite");
   const [loading, setLoading] = useState(true);
   const [notifications, setNotifications] = useState<CosNotificationEvent[]>(
     getPersonaNotifications("marta"),
@@ -53,8 +49,8 @@ export function MartaFlow() {
     setLoading(true);
     setNotifications((current) => [
       event(
-        "Care planner requested",
-        "Gemini is generating a large-text household care surface.",
+        "Preparing care overview",
+        "Loading Marta's reminders, messages, appointments, and groceries.",
         "inbox",
       ),
       ...current,
@@ -68,12 +64,10 @@ export function MartaFlow() {
       });
       const payload = (await response.json()) as PersonaPlanApiResponse;
       setPlan(completePersonaWidgetPlan(payload.plan, "marta", "care"));
-      setSource(payload.source);
-      setModel(payload.model);
       setNotifications((current) => [
         event(
-          payload.source === "gemini" ? "Gemini care UI ready" : "Fallback care UI ready",
-          payload.reason ?? payload.plan.auditNote,
+          "Care overview ready",
+          payload.plan.summary,
           payload.source === "gemini" ? "emerald" : "amber",
         ),
         ...current,
@@ -85,9 +79,8 @@ export function MartaFlow() {
         error instanceof Error ? error.message : "Client fallback.",
       );
       setPlan(fallback);
-      setSource("fallback");
       setNotifications((current) => [
-        event("Fallback care UI ready", fallback.auditNote, "amber"),
+        event("Care overview ready", fallback.summary, "amber"),
         ...current,
       ]);
     } finally {
@@ -106,8 +99,8 @@ export function MartaFlow() {
       meta={data.meta}
       notifications={notifications}
       preferences={data.preferences}
-      sidebarCopy="Marta’s surface uses large readable cards and simple household-care widgets. The generated UI shape is different from Ignat and George."
-      sidebarTitle="Large text care center"
+      sidebarCopy="Reminders, family messages, appointments, and groceries are organized into a calmer daily view."
+      sidebarTitle="Care center"
       sourceBadges={[
         data.reminders.source,
         data.medication.source,
@@ -119,13 +112,12 @@ export function MartaFlow() {
         <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-amber-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-6 xl:col-span-8">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
-              <GeneratedBadge model={model} source={source} />
-              <h1 className="mt-4 text-5xl font-semibold text-[color:var(--cos-text)]">
-                Marta’s generated care overview
+              <h1 className="text-5xl font-semibold text-[color:var(--cos-text)]">
+                Marta’s care overview
               </h1>
               <p className="mt-3 max-w-3xl text-xl leading-9 text-[color:var(--cos-muted)]">
-                Large text, direct reminders, family context, and approval-first
-                messages for an older household member.
+                Clear reminders, family context, appointment timing, and
+                groceries for the day.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -147,7 +139,7 @@ export function MartaFlow() {
                 ) : (
                   <RefreshCw className="h-5 w-5" />
                 )}
-                Regenerate surface
+                Refresh overview
               </button>
             </div>
           </div>
@@ -157,12 +149,11 @@ export function MartaFlow() {
           <section className="cos-widget-card cos-action-required rounded-[2rem] border-2 border-[color:var(--cos-amber)] bg-[color:var(--cos-panel)] p-8 backdrop-blur-2xl lg:col-span-6 xl:col-span-8">
             <Loader2 className="h-8 w-8 animate-spin text-[color:var(--cos-amber)]" />
             <h2 className="mt-4 text-3xl font-semibold text-[color:var(--cos-text)]">
-              Gemini is composing Marta’s large-text UI.
+              Preparing Marta’s care overview.
             </h2>
           </section>
         ) : (
           <>
-            <PlanTrace plan={plan} source={source} />
             {plan.widgets.map((widget) => (
               <MartaWidget data={data} key={widget.component} widget={widget} />
             ))}

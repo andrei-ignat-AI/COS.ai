@@ -160,12 +160,12 @@ export function getPersonaCards(): PersonaCardModel[] {
     {
       id: "ignat",
       name: "Ignat",
-      role: "PSV evening resolver",
-      summary: "Protein gap, workout recovery, tickets, landlord email, and car bill.",
+      role: "Evening plan",
+      summary: "Dinner, workout recovery, PSV kickoff, landlord email, and car bill.",
       route: "/evening",
-      cta: "Open evening resolver",
+      cta: "Open evening plan",
       tone: "nutrition",
-      highlights: ["58g protein behind", "PSV at 20:00", "approval-gated email"],
+      highlights: ["58g protein behind", "PSV at 20:00", "email waiting"],
       sources: [
         source("Yazio Macro Snapshot Mock", 0.96),
         source("Apple Health Import Mock", 0.93),
@@ -183,10 +183,10 @@ export function getPersonaCards(): PersonaCardModel[] {
     {
       id: "george",
       name: "George",
-      role: "Finance and world news",
+      role: "Markets and news",
       summary: "Market movers, portfolio exposure, daily global news, and inbox actions.",
       route: "/george",
-      cta: "Open market command",
+      cta: "Open markets",
       tone: "finance",
       highlights: ["ASML +7.8%", "portfolio risk medium", "2 finance replies"],
       sources: [
@@ -206,12 +206,12 @@ export function getPersonaCards(): PersonaCardModel[] {
     {
       id: "marta",
       name: "Marta",
-      role: "Large-text household care",
+      role: "Home care",
       summary: "Medication reminders, family messages, appointments, and groceries.",
       route: "/marta",
       cta: "Open care overview",
       tone: "inbox",
-      highlights: ["large text", "medication due", "family check-in"],
+      highlights: ["medication due", "family check-in", "groceries"],
       sources: [
         source("Care Schedule Mock", 0.96, "2026-05-09T09:00:00+02:00"),
         source("Medication Reminder Mock", 0.98, "2026-05-09T09:00:00+02:00"),
@@ -425,8 +425,8 @@ export function getPersonaNotifications(personaId: PersonaId): CosNotificationEv
       },
       {
         id: "george-trade-gate",
-        label: "Trade gate active",
-        detail: "COS can suggest actions, but never trades automatically.",
+        label: "Watchlist ready",
+        detail: "ASML, NVDA, and ADYEN are ready for a deeper view.",
         tone: "emerald",
       },
     ];
@@ -436,8 +436,8 @@ export function getPersonaNotifications(personaId: PersonaId): CosNotificationEv
     return [
       {
         id: "marta-large-text",
-        label: "Large text enabled",
-        detail: "The surface is tuned for room-distance readability.",
+        label: "Care cards ready",
+        detail: "Today's reminders are arranged clearly.",
         tone: "amber",
       },
       {
@@ -500,7 +500,7 @@ export function getDefaultPersonaWidgetPlan(
     StockInsightTiles: "Explain why each top mover matters to George.",
     PortfolioExposureCard: "Show how the movers affect his portfolio exposure.",
     FinanceActionGuardrails: "Offer approval-gated next actions without trading.",
-    LargeReminderRail: "Show Marta today's schedule in large readable cards.",
+    LargeReminderRail: "Show Marta today's schedule in calm readable cards.",
     MedicationChecklist: "Make due medication reminders obvious and calm.",
     FamilyMessageCard: "Prepare family replies without sending automatically.",
     AppointmentCard: "Highlight transport timing for appointments.",
@@ -511,9 +511,9 @@ export function getDefaultPersonaWidgetPlan(
     summary:
       personaId === "george"
         ? stage === "stockOverview"
-          ? "COS.ai generated a chart-heavy stock overview for George's top weekly movers."
-          : "COS.ai generated a finance and world-news briefing for George."
-        : "COS.ai generated a large-text household care overview for Marta.",
+          ? "George's top weekly movers are ready."
+          : "George's finance and world-news briefing is ready."
+        : "Marta's household care overview is ready.",
     generatedBy: "deterministic-fallback",
     widgets: widgets.map((component, index) => ({
       component,

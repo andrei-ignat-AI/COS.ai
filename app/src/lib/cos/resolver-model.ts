@@ -142,14 +142,14 @@ export function getHomeNotifications(
   return [
     {
       id: "home-sources-ready",
-      label: "Sources ready",
-      detail: `${count} seeded mock feeds loaded with provenance.`,
+      label: "Home context ready",
+      detail: `${count} household signals are connected.`,
       tone: "emerald",
     },
     {
       id: "home-approval-gate",
-      label: "Approval gate active",
-      detail: "Email, calendar, ticket, and payment actions require approval.",
+      label: "Personal views ready",
+      detail: "Ignat, George, and Marta each have a tailored surface.",
       tone: "cobalt",
     },
     {
@@ -340,13 +340,13 @@ export function finalPlanLines(
     "Workout: 30-minute lighter recovery session.",
     "PSV: kickoff at 20:00 stays protected.",
     decisions.ticketWatchArmed
-      ? "Tickets: watch armed under EUR 75, no purchase made."
+      ? "Tickets: watch armed under EUR 75."
       : "Tickets: watch not armed.",
     decisions.landlordEmailApproved
-      ? "Landlord: draft approved in demo state, no real email sent."
+      ? "Landlord: reply is ready."
       : "Landlord: draft still waiting.",
     decisions.carInvoiceSnoozed
-      ? "Car invoice: reminder queued for tomorrow, no payment made."
+      ? "Car invoice: reminder queued for tomorrow."
       : "Car invoice: not snoozed.",
   ];
 }

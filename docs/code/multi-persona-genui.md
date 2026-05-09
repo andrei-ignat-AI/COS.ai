@@ -15,7 +15,7 @@ Show that COS.ai is not one hardcoded dashboard. The same trusted shell and Gemi
 
 - Ignat: fitness/protein/PSV evening resolver at `/evening`.
 - George: finance, stocks, world news, portfolio, and inbox at `/george`.
-- Marta: large-text household care overview at `/marta`.
+- Marta: household care overview at `/marta`.
 
 GenUI boundary:
 
@@ -40,7 +40,8 @@ George flow:
 Marta flow:
 
 - `/marta` automatically asks Gemini for a `care` plan.
-- The route uses large text by default and shows care reminders, medication, family messages, appointment timing, and grocery reminders.
+- The route uses calmer, room-readable cards and shows care reminders, medication, family messages, appointment timing, and grocery reminders.
+- User-facing copy intentionally hides planner/model internals. The presenter can explain Gemini, safety rules, and the trusted catalog verbally while the UI looks like a real product.
 
 Model choice:
 
@@ -60,7 +61,7 @@ Verification:
   - home shows Ignat, George, Marta;
   - Ignat still reaches final plan;
   - George generates briefing, then stock overview charts;
-  - Marta renders large-text care overview;
+  - Marta renders care overview;
   - no horizontal overflow.
 
 Future notes:

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Radio, ShieldCheck } from "lucide-react";
+import { Home, Radio } from "lucide-react";
 import {
   getHomeNotifications,
   getIdleDashboardModel,
@@ -10,8 +10,6 @@ import {
 import {
   AmbientWidgetGrid,
   MomentCanvas,
-  RulePill,
-  SourceBadge,
 } from "./core-widgets";
 import { PersonaLaunchCard } from "./persona-widgets";
 
@@ -30,8 +28,8 @@ export function CosWallShell() {
         href: persona.route,
         label: `${persona.name} · ${persona.role}`,
       }))}
-      sidebarCopy="Choose Ignat, George, or Marta. COS.ai will generate a different trusted widget surface for each person."
-      sidebarTitle="Notification center"
+      sidebarCopy="Choose a person and COS.ai opens the right command surface for their day."
+      sidebarTitle="People"
       sourceBadges={dashboard.sourceBadges}
     >
       <AmbientWidgetGrid focusMode={preferences.focusMode}>
@@ -40,16 +38,14 @@ export function CosWallShell() {
             <div>
               <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[color:var(--cos-amber-border)] bg-[color:var(--cos-amber-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--cos-amber)]">
                 <Radio className="h-4 w-4" />
-                Multi-persona GenUI ready
+                Household command center
               </div>
               <h1 className="max-w-4xl text-2xl font-semibold leading-tight text-[color:var(--cos-text)] sm:text-3xl">
-                COS.ai generates different interfaces for different lives.
+                COS.ai adapts to the person in front of it.
               </h1>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-[color:var(--cos-muted)]">
-                Ignat gets an evening protein and PSV resolver. George gets a
-                finance and world-news command center. Marta gets a large-text
-                household care surface. Same safe widget catalog, different
-                Gemini-planned UI.
+                Ignat gets his evening plan, George gets markets and news, and
+                Marta gets a calmer care overview. Same home, different needs.
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-3">
                 {personas.map((persona) => (
@@ -62,28 +58,17 @@ export function CosWallShell() {
                   </Link>
                 ))}
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <RulePill>Never spend money without approval.</RulePill>
-                <RulePill>Draft emails, never send automatically.</RulePill>
-                <RulePill>Model plans widgets, React renders safely.</RulePill>
-              </div>
             </div>
 
             <div className="rounded-[1.75rem] border border-[color:var(--cos-glass-border)] bg-black/25 p-3">
               <div className="flex items-center gap-3 text-[color:var(--cos-emerald)]">
-                <ShieldCheck className="h-5 w-5" />
-                <p className="text-base font-semibold">Trusted catalog armed</p>
+                <Home className="h-5 w-5" />
+                <p className="text-base font-semibold">Ready for today</p>
               </div>
               <p className="mt-2 text-xs leading-5 text-[color:var(--cos-muted)]">
-                Gemini may choose widget order, copy, and emphasis per person.
-                It never controls raw HTML, raw CSS, trades, purchases, or
-                emails.
+                Evening planning, market awareness, appointments, groceries,
+                and messages are organized into the view each person needs.
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {dashboard.sourceBadges.slice(0, 3).map((source) => (
-                  <SourceBadge compact key={source.source} source={source} />
-                ))}
-              </div>
             </div>
           </div>
         </section>

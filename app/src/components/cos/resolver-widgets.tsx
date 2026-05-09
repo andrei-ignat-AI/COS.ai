@@ -16,7 +16,7 @@ import {
   type ResolverDataModel,
   type ResolverWidget,
 } from "@/lib/cos";
-import { RulePill, SourceBadge, WidgetTitle } from "./core-widgets";
+import { SourceBadge, WidgetTitle } from "./core-widgets";
 
 type PlanAwareProps = {
   planWidget?: ResolverWidget;
@@ -59,16 +59,8 @@ type FinalPlanCardProps = PlanAwareProps & {
 };
 
 function GeneratedReason({ planWidget }: PlanAwareProps) {
-  if (!planWidget) return null;
-
-  return (
-    <div className="mt-4 rounded-3xl border border-[color:var(--cos-cobalt-border)] bg-[color:var(--cos-cobalt-soft)] p-3 text-sm leading-6 text-[color:var(--cos-soft)]">
-      <span className="font-semibold text-[color:var(--cos-cobalt)]">
-        Generated placement:
-      </span>{" "}
-      {planWidget.reason}
-    </div>
-  );
+  void planWidget;
+  return null;
 }
 
 function StatusPill({
@@ -164,7 +156,7 @@ export function WorkoutRecoveryCard({
   return (
     <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-health-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-3 xl:col-span-3">
       <WidgetTitle
-        eyebrow="Recovery guardrail"
+        eyebrow="Recovery"
         icon="activity"
         title={planWidget?.title ?? "Lighter workout"}
         tone="health"
@@ -186,7 +178,6 @@ export function WorkoutRecoveryCard({
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <RulePill>{data.rules.health}</RulePill>
         <SourceBadge compact source={health.source} />
       </div>
       <button
@@ -212,7 +203,7 @@ export function TicketGuardrailCard({
   return (
     <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-sport-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-3 xl:col-span-3">
       <WidgetTitle
-        eyebrow="PSV FanFeed Mock"
+        eyebrow="PSV tickets"
         icon="trophy"
         title={planWidget?.title ?? "Ticket watch"}
         tone="sport"
@@ -226,7 +217,6 @@ export function TicketGuardrailCard({
         </p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <RulePill>{data.rules.tickets}</RulePill>
         <SourceBadge compact source={data.sources.tickets} />
       </div>
       <button
@@ -252,7 +242,7 @@ export function EmailApprovalDiff({
   return (
     <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-inbox-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-3 xl:col-span-4">
       <WidgetTitle
-        eyebrow="Inbox Provider Mock"
+        eyebrow="Inbox"
         icon="mail"
         title={planWidget?.title ?? "Landlord email"}
         tone="inbox"
@@ -276,7 +266,6 @@ export function EmailApprovalDiff({
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <RulePill>{data.rules.email}</RulePill>
         <SourceBadge compact source={data.sources.inbox} />
       </div>
       <button
@@ -302,7 +291,7 @@ export function BillReminderCard({
   return (
     <section className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-finance-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl lg:col-span-3 xl:col-span-4">
       <WidgetTitle
-        eyebrow="AutoCare Ledger Mock"
+        eyebrow="Car"
         icon="wallet"
         title={planWidget?.title ?? "Car invoice"}
         tone="finance"
@@ -316,7 +305,6 @@ export function BillReminderCard({
         </p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <RulePill>{data.rules.money}</RulePill>
         <SourceBadge compact source={data.sources.car} />
       </div>
       <button
@@ -361,11 +349,6 @@ export function FinalPlanCard({
           </div>
         ))}
       </div>
-      <div className="mt-5 flex flex-wrap gap-2">
-        <RulePill>No money spent automatically.</RulePill>
-        <RulePill>No email sent automatically.</RulePill>
-        <RulePill>No calendar edited automatically.</RulePill>
-      </div>
       <button
         className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[color:var(--cos-emerald)] px-5 py-3 text-base font-semibold text-[#03170d] transition hover:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
         disabled={!complete || decisions.finalized}
@@ -377,7 +360,7 @@ export function FinalPlanCard({
           ? "Plan finalized"
           : complete
             ? "Finalize plan"
-            : "Complete approvals first"}
+            : "Complete choices first"}
       </button>
       <GeneratedReason planWidget={planWidget} />
     </section>
