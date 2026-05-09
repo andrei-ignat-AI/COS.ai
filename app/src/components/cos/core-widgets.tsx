@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   Activity,
@@ -54,6 +55,7 @@ type MomentCanvasProps = {
   notifications?: CosNotificationEvent[];
   sidebarTitle?: string;
   sidebarCopy?: string;
+  quickLinks?: Array<{ href: string; label: string }>;
   children: React.ReactNode;
 };
 
@@ -273,6 +275,7 @@ export function MomentCanvas({
   notifications = [],
   sidebarTitle = "Tonight is calm, but not empty.",
   sidebarCopy = "COS.ai is holding the evening context and preparing the next resolver surface without taking action.",
+  quickLinks = [],
   children,
 }: MomentCanvasProps) {
   return (
@@ -344,6 +347,19 @@ export function MomentCanvas({
                   <p className="mt-2 leading-7 text-[color:var(--cos-muted)]">
                     {sidebarCopy}
                   </p>
+                  {quickLinks.length > 0 && (
+                    <div className="mt-4 grid gap-2">
+                      {quickLinks.map((link) => (
+                        <Link
+                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--cos-glass-border)] bg-black/25 px-3 py-2 text-center text-sm font-semibold text-[color:var(--cos-soft)] transition hover:border-[color:var(--cos-user-accent)] hover:text-[color:var(--cos-text)]"
+                          href={link.href}
+                          key={link.href}
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="rounded-[1.75rem] border border-[color:var(--cos-glass-border)] bg-black/25 p-4">
                   <p className="font-[family-name:var(--font-code)] text-xs font-semibold uppercase text-[color:var(--cos-muted)]">

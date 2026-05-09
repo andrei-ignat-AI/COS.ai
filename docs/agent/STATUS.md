@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 17:42 Europe/Amsterdam.
+Last updated: 2026-05-09 17:48 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -56,6 +56,7 @@ Build **COS.ai** for the Eindhoven Generative UI Global Hackathon. The prototype
 - `/marta` is now a compact large-text household/care route to prove persona-specific UI shape without adding complexity.
 - `POST /api/cos/widget-plan` now accepts `{ personaId, stage }` for `ignat`, `george`, and `marta` while keeping the existing Ignat flow backwards-compatible.
 - High-contrast personalization is de-emphasized for this demo; large text remains useful and visible for Marta/elderly readability.
+- Home `/` has been tightened for demo reliability: George/Marta/Ignat persona links now appear in the notification panel and hero card, and lower idle widgets were removed from the root launch surface so George is visible without hunting.
 
 ## Current Implementation State
 
@@ -195,6 +196,13 @@ Run at 2026-05-09 17:42 Europe/Amsterdam:
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000/marta` passed for the large-text care surface.
 - Headless Playwright golden path passed: home shows all three personas; Ignat `/evening` still reaches final plan; George `/george` opens generated stock overview charts for ASML/NVDA/ADYEN; Marta `/marta` renders large-text care UI; no horizontal overflow on tested routes.
 - Note: exact Gemini-generated button copy can vary. Playwright checks should use stable intent patterns such as `/lighter workout/i`, `/ticket watch/i`, `/landlord email|approve draft/i`, and `/car invoice|snooze/i`.
+
+Run at 2026-05-09 17:48 Europe/Amsterdam:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npx tsc --noEmit` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed.
+- Playwright confirmed the George quick link is visible and clickable from `/` at `1440x1000`, `1024x900`, and `390x844`, with no horizontal overflow.
 
 ## Next 3 Actions
 

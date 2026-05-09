@@ -34,30 +34,51 @@ import { RulePill, SourceBadge, WidgetTitle } from "./core-widgets";
 
 const chartColors = ["#38bdf8", "#26d07c", "#c084fc"];
 
-export function PersonaLaunchCard({ persona }: { persona: PersonaCardModel }) {
+export function PersonaLaunchCard({
+  persona,
+  compact = false,
+}: {
+  persona: PersonaCardModel;
+  compact?: boolean;
+}) {
   return (
-    <article className="cos-widget-card rounded-[2rem] border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-panel)] p-5 backdrop-blur-2xl">
+    <article
+      className={cn(
+        "cos-widget-card rounded-[2rem] border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-panel)] backdrop-blur-2xl",
+        compact ? "p-4" : "p-5",
+      )}
+    >
       <WidgetTitle
         eyebrow={persona.role}
         icon={persona.id === "george" ? "wallet" : persona.id === "marta" ? "sparkles" : "activity"}
         title={persona.name}
         tone={persona.tone}
       />
-      <p className="mt-4 min-h-16 text-sm leading-6 text-[color:var(--cos-muted)]">
+      <p
+        className={cn(
+          "mt-3 text-sm leading-6 text-[color:var(--cos-muted)]",
+          compact ? "cos-clamp-2" : "min-h-16",
+        )}
+      >
         {persona.summary}
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {persona.highlights.map((highlight) => (
+      <div className={cn("flex flex-wrap gap-2", compact ? "mt-3" : "mt-4")}>
+        {persona.highlights.slice(0, compact ? 2 : 3).map((highlight) => (
           <RulePill key={highlight}>{highlight}</RulePill>
         ))}
       </div>
-      <div className="mt-5 flex flex-wrap gap-2">
-        {persona.sources.slice(0, 3).map((source) => (
-          <SourceBadge compact key={source.source} source={source} />
-        ))}
-      </div>
+      {!compact && (
+        <div className="mt-5 flex flex-wrap gap-2">
+          {persona.sources.slice(0, 3).map((source) => (
+            <SourceBadge compact key={source.source} source={source} />
+          ))}
+        </div>
+      )}
       <Link
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--cos-user-accent)] px-5 py-2 font-semibold text-[color:var(--cos-on-accent)] transition hover:scale-[0.99]"
+        className={cn(
+          "inline-flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--cos-user-accent)] px-5 py-2 font-semibold text-[color:var(--cos-on-accent)] transition hover:scale-[0.99]",
+          compact ? "mt-4 min-h-11" : "mt-6 min-h-12",
+        )}
         href={persona.route}
       >
         {persona.cta}
