@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 17:06 Europe/Amsterdam.
+Last updated: 2026-05-09 17:11 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -47,7 +47,8 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Root `/` is now a simpler COS.ai home screen with compact notification center and one CTA: `Simulate evening collision`.
 - `/evening` is the demo route with stages `collision -> resolver -> final`.
 - `POST /api/cos/widget-plan` is the minimal Gemini-backed widget planner boundary. It validates allowlisted structured output and falls back visibly when no key or invalid output exists.
-- The current local environment has no `GEMINI_API_KEY` or `GOOGLE_API_KEY` configured in `app/.env`, so browser verification used the visible deterministic fallback plan.
+- The local environment now has redacted `GEMINI_API_KEY`, `GOOGLE_API_KEY`, and `GEMINI_MODEL=gemini-2.5-flash` in ignored `app/.env`.
+- Google currently rejects the key with `PERMISSION_DENIED` because the Gemini Generative Language API is disabled for the associated Google project. The app still falls back visibly.
 - `npx tsc --noEmit` now passes after narrow type fixes in the existing A2UI renderer and bar chart scaffold files.
 
 ## Current Implementation State
@@ -150,16 +151,22 @@ Run at 2026-05-09 17:06 Europe/Amsterdam:
 - Headless Playwright golden path passed at `1440x1000` with no horizontal overflow on collision, resolver, or final stages.
 - Headless Playwright tablet check passed at `1024x900` for home and collision stages with no horizontal overflow.
 
+Run at 2026-05-09 17:11 Europe/Amsterdam:
+
+- `app/.env` was updated with redacted `GEMINI_API_KEY`, `GOOGLE_API_KEY`, and `GEMINI_MODEL=gemini-2.5-flash`.
+- `POST /api/cos/widget-plan` reads the key, attempts Gemini, and currently returns fallback with Google `PERMISSION_DENIED`.
+- Root cause from Google: `generativelanguage.googleapis.com` is disabled for project `123869497432`. Enable the Gemini API for that project and retry after propagation.
+
 ## Next 3 Actions
 
-1. Add `GEMINI_API_KEY` or `GOOGLE_API_KEY` to `app/.env` and verify the Gemini path produces an allowlisted plan instead of fallback.
+1. Enable the Gemini Generative Language API for Google project `123869497432`, restart `npm run dev:ui`, and verify `/api/cos/widget-plan` returns `source: "gemini"`.
 2. Tighten the live demo script around the `/ -> /evening -> final` path and decide which clicks the presenter will perform.
 3. If time remains, wire the same trusted widget-plan shape into CopilotKit/LangGraph or A2UI so the generated UI proof has an agent-runtime layer beyond the API planner.
 
 ## Blockers
 
-- API keys must be present in `app/.env` for live model-backed generation.
-- For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`. Without it, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
+- API keys are present in ignored `app/.env`, but the associated Google project must enable `generativelanguage.googleapis.com` before live model-backed generation works.
+- For Gemini, default model is `gemini-2.5-flash`. Without a working API, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
 - For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
 - Product scope collisions should be resolved against `PROJECT-SPECIFICS.md` and `ACTION-CHUNKS.md`. Ask the user before adding paid APIs or changing the stack.
 - Design/package collisions should be resolved against `DESIGN.md` and `UI-DESIGN-SYSTEM.md`. Do not add Motion/Magic UI/Tremor/Stitch MCP or cloud deployment without explicit user approval.

@@ -1,6 +1,6 @@
 # Environment
 
-Last updated: 2026-05-09 14:35 Europe/Amsterdam.
+Last updated: 2026-05-09 17:11 Europe/Amsterdam.
 
 This file records what is installed, where it lives, why it exists, and how to use it together.
 
@@ -189,6 +189,8 @@ Gemini defaults:
 - Preferred model for the product path: `gemini-2.5-flash`.
 - `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash`.
 - Use `GEMINI_API_KEY` first; keep `GOOGLE_API_KEY` available for libraries that expect it.
+- Local `app/.env` currently contains redacted `GEMINI_API_KEY`, `GOOGLE_API_KEY`, and `GEMINI_MODEL=gemini-2.5-flash`.
+- Current key is readable by the app, but Google returns `PERMISSION_DENIED` because `generativelanguage.googleapis.com` is disabled for the associated Google project. Enable the Gemini API for that project, then restart `npm run dev:ui` and retest `/api/cos/widget-plan`.
 - See `docs/google/README.md` before implementing Gemini calls.
 - No additional Gemini packages are currently needed; JS and Python Gemini SDK imports pass.
 
@@ -215,7 +217,7 @@ These are local lookup/reference material and are intentionally not tracked.
 
 ## Last Verified Health
 
-Last checked: 2026-05-09 14:35 Europe/Amsterdam.
+Last checked: 2026-05-09 17:11 Europe/Amsterdam.
 
 - Main app build: passing.
 - Main app production audit: 0 vulnerabilities.
