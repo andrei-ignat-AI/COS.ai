@@ -43,6 +43,11 @@ MCP Apps are for MCP servers that expose UI resources/widgets inside compatible 
 Local source of truth:
 
 - `tools/mcp-app/`
+- `docs/agent/MCP-APPS-MANUFACT.md`
+- `docs/protocols/mcp-apps/`
+- `docs/tools/mcp-use/`
+- `docs/tools/mcp-ui/`
+- `docs/tools/openai-apps-sdk/`
 - `docs/tools/manufact-docs.html`
 - `reference_cache/mcp-use/`
 

@@ -30,6 +30,12 @@ These sources informed the memory system and setup decisions.
 - MCP UI repo: https://github.com/MCP-UI-Org/mcp-ui
 - CopilotKit open research ANA: https://github.com/CopilotKit/open-research-ANA
 - Manufact / mcp-use docs: https://manufact.com/docs
+- mcp-use docs index: https://mcp-use.com/docs/llms.txt
+- mcp-use MCP Apps docs: https://mcp-use.com/docs/typescript/server/mcp-apps
+- mcp-use ChatGPT Apps flow: https://mcp-use.com/docs/guides/chatgpt-apps-flow
+- Model Context Protocol MCP Apps extension: https://github.com/modelcontextprotocol/ext-apps
+- MCP-UI SDK: https://github.com/MCP-UI-Org/mcp-ui
+- OpenAI Apps SDK quickstart: https://developers.openai.com/apps-sdk/quickstart
 - Playwright MCP docs: https://playwright.dev/mcp/
 
 ## Gemini API

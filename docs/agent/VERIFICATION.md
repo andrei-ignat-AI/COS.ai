@@ -56,6 +56,13 @@ uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use
 
 Expected: `python agent imports ok`.
 
+If the uv home cache is blocked by sandbox permissions, use:
+
+```bash
+cd app/agent
+UV_CACHE_DIR=/private/tmp/uv-cache uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"
+```
+
 If `mcp-use` telemetry logs, set `MCP_USE_ANONYMIZED_TELEMETRY=false` in the environment or `.env`.
 
 ## MCP App

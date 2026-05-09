@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 12:05 Europe/Amsterdam.
+Last updated: 2026-05-09 13:34 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -20,6 +20,8 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - Gemini package inspection found no missing install for basic Gemini 2.5 Flash text generation, structured outputs, or function calling.
 - GitHub repo research is saved in `docs/agent/GITHUB-REPOS.md`; strongest implementation lesson is to keep A2UI as the main constrained path and treat open-ended HTML/iframe generation as a stretch/special artifact path.
 - ChatGPT Pro brainstorming handoff prompt is saved in `docs/agent/CHATGPT-PRO-PROMPT.md`.
+- MCP Apps / Manufact / mcp-use setup was cross-checked against first-party sources and summarized in `docs/agent/MCP-APPS-MANUFACT.md`.
+- `tools/mcp-app/` now includes first-party MCP Apps/MCP-UI packages: `@modelcontextprotocol/ext-apps@1.7.1` and `@mcp-ui/server@6.1.0`.
 
 ## Current Implementation State
 
@@ -40,6 +42,7 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - Codex skill recommendations are documented in `docs/agent/CODEX-SKILLS.md`; `playwright` is installed at `/Users/_iggnat_/.codex/skills/playwright`.
 - Useful external repo links and takeaways are documented in `docs/agent/GITHUB-REPOS.md`.
 - A copy/paste ChatGPT Pro context prompt exists at `docs/agent/CHATGPT-PRO-PROMPT.md`.
+- First-party mcp-use, MCP Apps, MCP-UI, and OpenAI Apps SDK docs are cached under `docs/tools/mcp-use/`, `docs/protocols/mcp-apps/`, `docs/tools/mcp-ui/`, and `docs/tools/openai-apps-sdk/`.
 
 ## Last Passing Checks
 
@@ -55,6 +58,9 @@ Run at 2026-05-09 11:03 Europe/Amsterdam:
 - `cd app && PATH=/opt/homebrew/bin:$PATH node -e "import('@google/genai').then(() => console.log('google genai js import ok'))"` passed.
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run validate:a2ui -- ../reference_cache/A2UI/specification/v0_9/test/cases/contact_form_example.jsonl` passed.
 - `/Users/_iggnat_/.codex/skills/playwright/scripts/playwright_cli.sh --help` passed after setting executable permission on the installed wrapper.
+- `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm run build` passed after MCP package additions.
+- `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities after MCP package additions.
+- `cd app/agent && UV_CACHE_DIR=/private/tmp/uv-cache uv run python -c "import mcp_use; print('python mcp-use import ok')"` passed.
 
 ## Next 3 Actions
 

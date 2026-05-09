@@ -28,6 +28,8 @@
     "postinstall": "mcp-use generate-types || exit 0"
   },
   "dependencies": {
+    "@mcp-ui/server": "^6.1.0",
+    "@modelcontextprotocol/ext-apps": "^1.7.1",
     "@openai/apps-sdk-ui": "^0.2.1",
     "mcp-use": "latest",
     "react": "^19.2.4",

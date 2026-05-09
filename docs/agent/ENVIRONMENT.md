@@ -1,6 +1,6 @@
 # Environment
 
-Last updated: 2026-05-09 11:26 Europe/Amsterdam.
+Last updated: 2026-05-09 13:34 Europe/Amsterdam.
 
 This file records what is installed, where it lives, why it exists, and how to use it together.
 
@@ -134,6 +134,8 @@ Key scripts:
 Key dependencies:
 
 - `mcp-use` latest, installed as `1.27.0`
+- `@modelcontextprotocol/ext-apps` `^1.7.1`, installed as `1.7.1`
+- `@mcp-ui/server` `^6.1.0`, installed as `6.1.0`
 - `@openai/apps-sdk-ui` `^0.2.1`, installed as `0.2.2`
 - React `^19.2.4`, React DOM `^19.2.4`
 - React Router `^7.13.0`
@@ -158,8 +160,9 @@ Preferred hackathon schema version: `v0_9`.
 Saved docs:
 
 - `docs/hackathon/`: event pages and handbook.
-- `docs/protocols/`: A2UI, AG-UI, CopilotKit, generative UI PDFs/pages.
-- `docs/tools/`: Playwright MCP, LangChain, Daytona, and Manufact docs.
+- `docs/protocols/`: A2UI, AG-UI, CopilotKit, MCP Apps, generative UI PDFs/pages.
+- `docs/tools/`: Playwright MCP, LangChain, Daytona, Manufact/mcp-use, MCP-UI, and OpenAI Apps SDK docs.
+- `docs/agent/MCP-APPS-MANUFACT.md`: local first-party MCP Apps / Manufact / mcp-use setup summary.
 - `docs/google/README.md`: single canonical Google/Gemini project note.
 - `docs/google/*.html`: cached official Google/Gemini/Gemma docs for models, quickstart, API keys, text generation, structured output, function calling, thinking, rate limits, troubleshooting, and Gemma 4.
 
@@ -181,7 +184,7 @@ These are local lookup/reference material and are intentionally not tracked.
 
 ## Last Verified Health
 
-Last checked: 2026-05-09 11:15 Europe/Amsterdam.
+Last checked: 2026-05-09 13:34 Europe/Amsterdam.
 
 - Main app build: passing.
 - Main app production audit: 0 vulnerabilities.

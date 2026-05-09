@@ -21,7 +21,8 @@ Read these files first, in order:
 5. `docs/agent/ENGINEERING.md` - coding/documentation rules, heuristics, and pivot guidance.
 6. `docs/agent/CODEX-SKILLS.md` - installed/optional Codex skill guidance.
 7. `docs/agent/GITHUB-REPOS.md` - useful external repo links and design takeaways.
-8. `WORKFLOWS.md` - repeatable project workflows.
+8. `docs/agent/MCP-APPS-MANUFACT.md` - MCP Apps, Manufact, and mcp-use setup notes.
+9. `WORKFLOWS.md` - repeatable project workflows.
 
 For ChatGPT Pro brainstorming handoff, use `docs/agent/CHATGPT-PRO-PROMPT.md`.
 
