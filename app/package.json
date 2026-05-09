@@ -9,6 +9,7 @@
     "dev:agent": "./scripts/run-agent.sh || scripts\\run-agent.bat",
     "build": "next build",
     "start": "next start",
+    "check:cos-fixtures": "node scripts/check-cos-fixtures.mjs",
     "validate:a2ui": "node scripts/validate-a2ui.mjs",
     "audit:ui": "node scripts/ui-audit.mjs",
     "install:agent": "./scripts/setup-agent.sh || scripts\\setup-agent.bat",

@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "scenarioId": "cos-evening-mission-control-2026-05-09",
+    "household": "De Vries / Ignat apartment",
+    "location": "Eindhoven",
+    "localTime": "2026-05-09T17:42:00+02:00",
+    "mode": "Evening Mission Control"
+  },
+  "feeds": {
+    "calendar": {
+      "source": "COS Calendar Mock",
+      "timestamp": "2026-05-09T17:42:00+02:00",
+      "confidence": 0.98,
+      "records": [
+        {
+          "id": "cal-workout-strength-1900",
+          "title": "Workout routine pending",
+          "kind": "routine",
+          "startTime": "2026-05-09T19:00:00+02:00",
+          "durationMinutes": 45,
+          "status": "pending",
+          "summary": "Strength block still needs a recovery-aware slot."
+        },
+        {
+          "id": "cal-psv-kickoff-2000",
+          "title": "PSV kickoff at 20:00",
+          "kind": "match",
+          "startTime": "2026-05-09T20:00:00+02:00",
+          "durationMinutes": 105,
+          "status": "locked",
+          "summary": "Match context is pinned to the evening plan."
+        },
+        {
+          "id": "cal-landlord-visit-proposal",
+          "title": "Landlord visit proposed",
+          "kind": "household",
+          "startTime": "2026-05-10T10:30:00+02:00",
+          "durationMinutes": 30,
+          "status": "needs_reply",
+          "summary": "Landlord proposed tomorrow at 10:30."
+        }
+      ]
+    },
+    "health": {
+      "source": "Apple Health Import Mock",
+      "timestamp": "2026-05-09T17:39:00+02:00",
+      "confidence": 0.93,
+      "records": [
+        {
+          "id": "health-recovery-evening",
+          "kind": "wellness_trend",
+          "sleepDuration": "5h 52m",
+          "restingHeartRateDeltaBpm": 8,
+          "hrvTrend": "lower than usual",
+          "recoveryLabel": "low",
+          "recommendation": "Suggest a lighter workout, not medical advice."
+        }
+      ]
+    },
+    "macros": {
+      "source": "Yazio Macro Snapshot Mock",
+      "timestamp": "2026-05-09T17:40:00+02:00",
+      "confidence": 0.96,
+      "records": [
+        {
+          "id": "macro-evening-gap",
+          "caloriesRemaining": 820,
+          "proteinRemainingGrams": 58,
+          "carbsAvailable": "moderate",
+          "mealTimeBudgetMinutes": 25,
+          "summary": "Protein target behind"
+        }
+      ]
+    },
+    "pantry": {
+      "source": "Pantry Snapshot Mock",
+      "timestamp": "2026-05-09T17:36:00+02:00",
+      "confidence": 0.91,
+      "records": [
+        {
+          "id": "pantry-greek-yogurt",
+          "name": "Greek yogurt",
+          "category": "protein",
+          "available": true
+        },
+        {
+          "id": "pantry-chicken-wraps",
+          "name": "chicken wraps",
+          "category": "protein",
+          "available": true
+        },
+        {
+          "id": "pantry-lentils",
+          "name": "lentils",
+          "category": "protein",
+          "available": true
+        },
+        {
+          "id": "pantry-eggs",
+          "name": "eggs",
+          "category": "protein",
+          "available": true
+        },
+        {
+          "id": "pantry-spinach",
+          "name": "spinach",
+          "category": "vegetable",
+          "available": true
+        },
+        {
+          "id": "pantry-rice",
+          "name": "rice",
+          "category": "carb",
+          "available": true
+        },
+        {
+          "id": "pantry-tomatoes",
+          "name": "tomatoes",
+          "category": "vegetable",
+          "available": true
+        },
+        {
+          "id": "pantry-protein-shake",
+          "name": "protein shake",
+          "category": "protein",
+          "available": true
+        }
+      ]
+    },
+    "inbox": {
+      "source": "Inbox Provider Mock",
+      "timestamp": "2026-05-09T17:41:00+02:00",
+      "confidence": 0.95,
+      "records": [
+        {
+          "id": "mail-landlord-confirmation",
+          "sender": "Landlord",
+          "subject": "Confirm tomorrow morning?",
+          "summary": "Landlord email waiting",
+          "requestedAction": "Draft confirmation for tomorrow at 10:30.",
+          "approvalRequired": true,
+          "ruleId": "rule-email-approval"
+        }
+      ]
+    },
+    "carLedger": {
+      "source": "AutoCare Ledger Mock",
+      "timestamp": "2026-05-09T17:35:00+02:00",
+      "confidence": 0.94,
+      "records": [
+        {
+          "id": "car-maintenance-invoice-may",
+          "title": "Car invoice due tomorrow",
+          "amountEur": 312.4,
+          "dueDate": "2026-05-10",
+          "expectedRangeEur": {
+            "min": 250,
+            "max": 350
+          },
+          "status": "due_tomorrow",
+          "ruleId": "rule-money-approval"
+        }
+      ]
+    },
+    "footballTickets": {
+      "source": "PSV FanFeed Mock",
+      "timestamp": "2026-05-09T17:42:00+02:00",
+      "confidence": 0.89,
+      "records": [
+        {
+          "id": "psv-resale-two-seats-72",
+          "match": "PSV kickoff at 20:00",
+          "ticketCount": 2,
+          "priceEachEur": 72,
+          "budgetGuardrailEur": 75,
+          "actionPolicy": "alert_only",
+          "summary": "Two seats appeared under budget. Alert only, never buy automatically.",
+          "ruleId": "rule-ticket-guardrail"
+        }
+      ]
+    },
+    "userRules": {
+      "source": "User Rules Mock",
+      "timestamp": "2026-05-09T17:42:00+02:00",
+      "confidence": 1,
+      "records": [
+        {
+          "id": "rule-ticket-guardrail",
+          "domain": "tickets",
+          "rule": "Alert me under EUR 75, never buy automatically."
+        },
+        {
+          "id": "rule-email-approval",
+          "domain": "email",
+          "rule": "Draft household emails, never send without approval."
+        },
+        {
+          "id": "rule-health-wellness-only",
+          "domain": "health",
+          "rule": "Use trends for wellness suggestions only. Never diagnose."
+        },
+        {
+          "id": "rule-money-approval",
+          "domain": "money",
+          "rule": "Bills inside expected range can be queued. Payments require approval."
+        },
+        {
+          "id": "rule-calendar-confirmation",
+          "domain": "calendar",
+          "rule": "Suggest changes freely. Confirm before editing calendar."
+        }
+      ]
+    },
+    "uiPreferences": {
+      "source": "COS UI Preferences Mock",
+      "timestamp": "2026-05-09T17:42:00+02:00",
+      "confidence": 1,
+      "records": [
+        {
+          "id": "ui-preferences-evening",
+          "accentColor": "electric cobalt",
+          "contrast": "high",
+          "textSize": "large readable",
+          "density": "relaxed",
+          "favoriteTeamMode": "PSV"
+        }
+      ]
+    }
+  },
+  "tonightSignals": [
+    {
+      "id": "signal-psv-kickoff",
+      "label": "PSV kickoff at 20:00",
+      "detail": "Match context is pinned to the evening plan.",
+      "source": "PSV FanFeed Mock",
+      "tone": "cobalt",
+      "icon": "calendar"
+    },
+    {
+      "id": "signal-workout-pending",
+      "label": "Workout routine pending",
+      "detail": "Strength block still needs a recovery-aware slot.",
+      "source": "COS Calendar Mock",
+      "tone": "amber",
+      "icon": "dumbbell"
+    },
+    {
+      "id": "signal-protein-behind",
+      "label": "Protein target behind",
+      "detail": "58g remaining before the day closes.",
+      "source": "Yazio Macro Snapshot Mock",
+      "tone": "amber",
+      "icon": "utensils"
+    },
+    {
+      "id": "signal-car-invoice",
+      "label": "Car invoice due tomorrow",
+      "detail": "EUR 312.40 sits inside the expected range.",
+      "source": "AutoCare Ledger Mock",
+      "tone": "emerald",
+      "icon": "car"
+    },
+    {
+      "id": "signal-landlord-email",
+      "label": "Landlord email waiting",
+      "detail": "Reply can be drafted, but not sent without approval.",
+      "source": "Inbox Provider Mock",
+      "tone": "cobalt",
+      "icon": "mail"
+    }
+  ]
+}

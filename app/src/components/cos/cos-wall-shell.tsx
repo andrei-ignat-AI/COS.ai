@@ -10,63 +10,21 @@ import {
   ShieldCheck,
   Utensils,
 } from "lucide-react";
+import {
+  getTonightSignals,
+  getVisibleSourceBadges,
+  type TonightSignal as CosTonightSignal,
+} from "@/lib/cos";
 
-type TonightSignal = {
-  label: string;
-  detail: string;
-  source: string;
-  tone: "cobalt" | "amber" | "emerald";
-  Icon: LucideIcon;
+const iconComponents: Record<CosTonightSignal["icon"], LucideIcon> = {
+  calendar: Calendar,
+  dumbbell: Dumbbell,
+  utensils: Utensils,
+  car: Car,
+  mail: Mail,
 };
 
-const tonightSignals: TonightSignal[] = [
-  {
-    label: "PSV kickoff at 20:00",
-    detail: "Match context is pinned to the evening plan.",
-    source: "PSV FanFeed Mock",
-    tone: "cobalt",
-    Icon: Calendar,
-  },
-  {
-    label: "Workout routine pending",
-    detail: "Strength block still needs a recovery-aware slot.",
-    source: "COS Calendar Mock",
-    tone: "amber",
-    Icon: Dumbbell,
-  },
-  {
-    label: "Protein target behind",
-    detail: "58g remaining before the day closes.",
-    source: "Yazio Macro Snapshot Mock",
-    tone: "amber",
-    Icon: Utensils,
-  },
-  {
-    label: "Car invoice due tomorrow",
-    detail: "EUR 312.40 sits inside the expected range.",
-    source: "AutoCare Ledger Mock",
-    tone: "emerald",
-    Icon: Car,
-  },
-  {
-    label: "Landlord email waiting",
-    detail: "Reply can be drafted, but not sent without approval.",
-    source: "Inbox Provider Mock",
-    tone: "cobalt",
-    Icon: Mail,
-  },
-];
-
-const sourceBadges = [
-  "COS Calendar Mock",
-  "Apple Health Import Mock",
-  "Yazio Macro Snapshot Mock",
-  "PSV FanFeed Mock",
-  "AutoCare Ledger Mock",
-  "Inbox Provider Mock",
-];
-
-const toneClasses: Record<TonightSignal["tone"], string> = {
+const toneClasses: Record<CosTonightSignal["tone"], string> = {
   cobalt:
     "border-[color:var(--cos-cobalt-border)] bg-[color:var(--cos-cobalt-soft)] text-[color:var(--cos-cobalt)]",
   amber:
@@ -76,6 +34,9 @@ const toneClasses: Record<TonightSignal["tone"], string> = {
 };
 
 export function CosWallShell() {
+  const tonightSignals = getTonightSignals();
+  const sourceBadges = getVisibleSourceBadges();
+
   return (
     <main className="cos-shell min-h-screen overflow-hidden bg-[color:var(--cos-bg)] text-[color:var(--cos-text)]">
       <div className="relative min-h-screen px-4 py-3 sm:px-6 lg:px-8">
@@ -177,31 +138,35 @@ export function CosWallShell() {
               </div>
 
               <div className="mt-5 space-y-2.5">
-                {tonightSignals.map(({ label, detail, source, tone, Icon }) => (
-                  <article
-                    className="group rounded-2xl border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-glass-strong)] p-3 transition duration-300 hover:border-[color:var(--cos-cobalt-border)]"
-                    key={label}
-                  >
-                    <div className="flex gap-3">
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${toneClasses[tone]}`}
-                      >
-                        <Icon className="h-5 w-5" />
+                {tonightSignals.map(({ id, label, detail, source, tone, icon }) => {
+                  const Icon = iconComponents[icon];
+
+                  return (
+                    <article
+                      className="group rounded-2xl border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-glass-strong)] p-3 transition duration-300 hover:border-[color:var(--cos-cobalt-border)]"
+                      key={id}
+                    >
+                      <div className="flex gap-3">
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${toneClasses[tone]}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-lg font-semibold leading-6 text-[color:var(--cos-text)]">
+                            {label}
+                          </h3>
+                          <p className="mt-0.5 text-sm leading-5 text-[color:var(--cos-muted)]">
+                            {detail}
+                          </p>
+                          <p className="mt-2 inline-flex max-w-full rounded-full border border-[color:var(--cos-glass-border)] bg-black/20 px-3 py-1 text-xs font-semibold text-[color:var(--cos-muted)]">
+                            {source}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <h3 className="text-lg font-semibold leading-6 text-[color:var(--cos-text)]">
-                          {label}
-                        </h3>
-                        <p className="mt-0.5 text-sm leading-5 text-[color:var(--cos-muted)]">
-                          {detail}
-                        </p>
-                        <p className="mt-2 inline-flex max-w-full rounded-full border border-[color:var(--cos-glass-border)] bg-black/20 px-3 py-1 text-xs font-semibold text-[color:var(--cos-muted)]">
-                          {source}
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
             </aside>
           </div>

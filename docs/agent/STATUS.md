@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 15:57 Europe/Amsterdam.
+Last updated: 2026-05-09 16:12 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -40,6 +40,8 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Testing/deployment guidance is now part of the plan: Playwright/demo path checks after UI chunks; default deployment remains local laptop until explicitly changed.
 - Chunk 1 is implemented: root `/` now shows the COS.ai Evening Mission Control wall shell instead of the scaffold chat-first layout.
 - CopilotKit remains mounted for later A2UI/CopilotKit work, but its localhost web inspector is explicitly disabled so it does not contaminate the product shell.
+- Chunk 2 is implemented: deterministic fake household feeds now live under `app/src/lib/cos/`.
+- Stitch output can replace visual renderers later, but it should consume the COS fake data contract rather than changing the scenario facts.
 
 ## Current Implementation State
 
@@ -74,6 +76,11 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - `app/src/components/cos/cos-wall-shell.tsx` contains the deterministic COS.ai brand/mission shell.
 - `docs/code/cos-wall-shell.md` documents the root shell component, decisions, verification, and next liabilities.
 - `app/src/app/globals.css` includes COS Ambient Glass tokens used by the shell.
+- `app/src/lib/cos/evening-scenario.json` is the single deterministic scenario source of truth for the demo household.
+- `app/src/lib/cos/fake-household-data.ts` exposes typed feed accessors for calendar, health, macros, pantry, inbox, car ledger, football tickets, user rules, UI preferences, and all feeds.
+- `app/scripts/check-cos-fixtures.mjs` validates the golden-path fixture values.
+- `app/package.json` includes `npm run check:cos-fixtures`.
+- `docs/code/fake-household-data.md` documents the fake data contract.
 
 ## Last Passing Checks
 
@@ -101,11 +108,18 @@ Run at 2026-05-09 15:57 Europe/Amsterdam:
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed for the COS.ai root shell. Required body text and page title are present; no chat input is visible. In dev, only the Next dev-tools button remains interactive.
 - Playwright visual/geometry check passed at `1512x982`, `1440x1000`, and `1920x1080` with no horizontal overflow and no chat input. `1024x768` remains vertically scrollable, which is acceptable for tablet-size fallback at this stage.
 
+Run at 2026-05-09 16:12 Europe/Amsterdam:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run check:cos-fixtures` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed after wiring the shell to the fake data layer.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed. Root still shows required Chunk 1 text, no chat input, and all fake source badges.
+- Playwright geometry check passed at `1512x982`, `1440x1000`, and `1920x1080` with no horizontal overflow and no chat input. `1024x768` remains vertically scrollable.
+
 ## Next 3 Actions
 
-1. Execute Chunk 2 from `docs/agent/ACTION-CHUNKS.md`: implement deterministic fake household data tools/fixtures.
-2. Execute Chunk 3: build idle dashboard widgets and preference controls.
-3. Execute Chunk 4: add the visible Evening Collision trigger.
+1. Execute Chunk 3 from `docs/agent/ACTION-CHUNKS.md`: build idle dashboard widgets and preference controls using the fake data layer.
+2. Execute Chunk 4: add the visible Evening Collision trigger.
+3. Execute Chunk 5: build the deterministic golden-path resolver.
 
 ## Blockers
 
