@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 11:26 Europe/Amsterdam.
+Last updated: 2026-05-09 12:05 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -18,6 +18,8 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - User coding guidance has been categorized into hard rules, documentation practice, heuristics, agentic mindset, and verification heuristics in `docs/agent/ENGINEERING.md`.
 - Gemini 2.5 Flash is the default target model; official Google/Gemini docs are centralized in `docs/google/`.
 - Gemini package inspection found no missing install for basic Gemini 2.5 Flash text generation, structured outputs, or function calling.
+- GitHub repo research is saved in `docs/agent/GITHUB-REPOS.md`; strongest implementation lesson is to keep A2UI as the main constrained path and treat open-ended HTML/iframe generation as a stretch/special artifact path.
+- ChatGPT Pro brainstorming handoff prompt is saved in `docs/agent/CHATGPT-PRO-PROMPT.md`.
 
 ## Current Implementation State
 
@@ -36,6 +38,8 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - `SKILLS.md` was renamed to `WORKFLOWS.md` to avoid confusion with formal Codex skills.
 - Stale scaffold-specific `app/CLAUDE.md` was replaced with a short pointer to root instructions.
 - Codex skill recommendations are documented in `docs/agent/CODEX-SKILLS.md`; `playwright` is installed at `/Users/_iggnat_/.codex/skills/playwright`.
+- Useful external repo links and takeaways are documented in `docs/agent/GITHUB-REPOS.md`.
+- A copy/paste ChatGPT Pro context prompt exists at `docs/agent/CHATGPT-PRO-PROMPT.md`.
 
 ## Last Passing Checks
 

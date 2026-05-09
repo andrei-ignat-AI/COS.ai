@@ -16,8 +16,19 @@ These sources informed the memory system and setup decisions.
 - Eindhoven event page: https://eindhoven.aitinkerers.org/p/generative-ui-global-hackathon-agentic-interfaces
 - A2UI v0.9 spec: https://a2ui.org/specification/v0.9-a2ui/
 - A2UI v0.9 Google Developers post: https://developers.googleblog.com/a2ui-v0-9-generative-ui/
+- Google A2UI repo: https://github.com/google/A2UI
 - AG-UI generative UI specs: https://docs.ag-ui.com/concepts/generative-ui-specs
+- AG-UI protocol repo: https://github.com/ag-ui-protocol/ag-ui
 - CopilotKit A2UI docs: https://docs.showcase.copilotkit.ai/langgraph-typescript/generative-ui/a2ui
+- CopilotKit generative UI repo: https://github.com/CopilotKit/generative-ui
+- CopilotKit generative UI showcase: https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/generative-ui
+- CopilotKit OpenGenerativeUI: https://github.com/CopilotKit/OpenGenerativeUI
+- CopilotKit Agent Spec/A2UI starter: https://github.com/CopilotKit/with-agent-spec
+- CopilotKit MCP Apps showcase: https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/mcp-apps
+- CopilotKit Excalidraw Studio: https://github.com/CopilotKit/excalidraw-studio
+- Excalidraw MCP server: https://github.com/excalidraw/excalidraw-mcp
+- MCP UI repo: https://github.com/MCP-UI-Org/mcp-ui
+- CopilotKit open research ANA: https://github.com/CopilotKit/open-research-ANA
 - Manufact / mcp-use docs: https://manufact.com/docs
 - Playwright MCP docs: https://playwright.dev/mcp/
 
