@@ -1,0 +1,29 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+.npm-cache/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Build output
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Local reference clones and generated artifacts
+reference_cache/
+artifacts/
+
+# OS/editor
+.DS_Store
+*.swp

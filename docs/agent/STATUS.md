@@ -1,0 +1,66 @@
+# Status
+
+Last updated: 2026-05-09 11:15 Europe/Amsterdam.
+
+## Current Goal
+
+Prepare and then build a six-hour hackathon prototype for the Eindhoven Generative UI Global Hackathon. The project should demonstrate an agent generating interactive UI at runtime, using A2UI/AG-UI/CopilotKit as the primary path and MCP Apps as an optional path.
+
+## Latest Decisions
+
+- Use layered memory files: short `AGENTS.md` plus detailed `docs/agent/*` files.
+- Keep `AGENTS.md` as the authoritative cross-agent instruction file.
+- Keep `CLAUDE.md` as a thin compatibility shim.
+- Keep `SKILLS.md` as lightweight project workflows, not formal packaged skills.
+- Main build path is `app/` with CopilotKit + A2UI + LangGraph.
+- `tools/mcp-app/` remains isolated for MCP Apps because it uses Zod 4 while the main app uses Zod 3.
+- Prefer collaborative agent behavior first; full autonomy is a stretch goal.
+- User coding guidance has been categorized into hard rules, documentation practice, heuristics, agentic mindset, and verification heuristics in `docs/agent/ENGINEERING.md`.
+- Gemini 2.5 Flash is the default target model; official Gemini docs are cached in `docs/google/`.
+- Gemini package inspection found no missing install for basic Gemini 2.5 Flash text generation, structured outputs, or function calling.
+
+## Current Implementation State
+
+- Root git repo exists.
+- Main app scaffold exists in `app/`.
+- Python LangGraph agent exists in `app/agent/`.
+- MCP Apps starter exists in `tools/mcp-app/`.
+- A2UI schemas are cached in `schemas/a2ui/`.
+- Protocol/tool/event docs are cached in `docs/`.
+- Reference repos are cloned in ignored `reference_cache/`.
+- A2UI validator exists at `app/scripts/validate-a2ui.mjs`.
+- Playwright DOM/ARIA audit utility exists at `app/scripts/ui-audit.mjs`.
+- Layered agent memory system exists: `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, and `docs/agent/*`.
+- Code documentation home exists at `docs/code/`.
+- Gemini runbook exists at `docs/agent/GEMINI.md`.
+
+## Last Passing Checks
+
+Run at 2026-05-09 11:03 Europe/Amsterdam:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm ls --depth=0` passed with no extraneous packages after prune.
+- `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
+- `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities.
+- `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm ls --depth=0` passed.
+- `cd app/agent && uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH node -e "import('@google/genai').then(() => console.log('google genai js import ok'))"` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run validate:a2ui -- ../reference_cache/A2UI/specification/v0_9/test/cases/contact_form_example.jsonl` passed.
+
+## Next 3 Actions
+
+1. Choose the hackathon product idea and target user workflow.
+2. Replace scaffold demo behavior with the chosen runtime-generated UI flow.
+3. Start the dev server and use Playwright/browser verification while iterating.
+
+## Blockers
+
+- No product idea has been selected yet.
+- API keys must be present in `app/.env` for whichever model/provider is used.
+- For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`.
+- Venue details are RSVP-gated and not stored here.
+
+## Update Triggers
+
+Update this file after every milestone: setup changes, architecture decisions, successful demo checkpoints, important debugging discoveries, or verification-status changes.

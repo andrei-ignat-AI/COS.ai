@@ -1,0 +1,170 @@
+# Environment
+
+Last updated: 2026-05-09 11:15 Europe/Amsterdam.
+
+This file records what is installed, where it lives, why it exists, and how to use it together.
+
+## Root Workspace
+
+Path: `/Users/_iggnat_/Desktop/hackathonGoogle`
+
+Important root files:
+
+- `.node-version`: pins the workspace intention to Node `24.9.0`.
+- `.envrc`: adds `/opt/homebrew/bin` for shells that use direnv.
+- `.gitignore`: ignores caches, build output, virtualenvs, and heavyweight reference clones.
+- `AGENTS.md`: cross-agent instructions.
+- `CLAUDE.md`: Claude compatibility shim.
+- `SKILLS.md`: repeatable project workflows.
+- `docs/code/`: implementation notes for components, scripts, and subsystems we write.
+
+Important caveats:
+
+- Default shell may pick `/usr/local/bin/node` v22.20.0. Prefer `PATH=/opt/homebrew/bin:$PATH` for commands that use Node/npm.
+- Homebrew Node is `/opt/homebrew/bin/node` v24.9.0 with npm 11.6.0.
+- Project `.npmrc` files use local `.npm-cache` because the global npm cache in the home directory had permission/corruption errors.
+
+## Main App
+
+Path: `app/`
+
+Scaffolded with:
+
+```bash
+npx copilotkit@latest init --framework a2ui --name app
+```
+
+Role: primary hackathon app. It combines Next.js UI, CopilotKit, A2UI renderer, and a Python LangGraph agent.
+
+Key scripts:
+
+- `npm run dev`: starts UI and agent together.
+- `npm run dev:ui`: starts Next only.
+- `npm run dev:agent`: starts LangGraph agent only.
+- `npm run build`: builds the Next app.
+- `npm run validate:a2ui -- <file>`: validates A2UI JSON/JSONL against local schemas.
+- `npm run audit:ui -- <url>`: Playwright DOM/ARIA audit of a running UI.
+
+Key JS dependencies from `app/package.json`:
+
+- Next.js `^16.2.6`
+- React `^19.2.4`, React DOM `^19.2.4`
+- Tailwind `^4`, `@tailwindcss/postcss` `^4`
+- CopilotKit packages `1.56.5`: `@copilotkit/a2ui-renderer`, `@copilotkit/react-core`, `@copilotkit/react-ui`, `@copilotkit/runtime`, `@copilotkit/shared`
+- Google/Gemini: `@google/genai` `^2.0.1`, `@ai-sdk/google` `^3.0.71`, `@langchain/google-genai` `^2.1.30`
+- Agent/framework: `@langchain/langgraph` `^1.3.0`, `hono` `^4.12.10`
+- MCP/UI: `@modelcontextprotocol/sdk` `^1.29.0`, `@mcp-ui/client` `^7.1.0`
+- Optional sandbox: `@daytonaio/sdk` `^0.173.0`
+- UI/tools: `lucide-react`, Radix checkbox/label/separator, `recharts`, `react-rnd`, `react18-json-view`, `zod`, `zod-to-json-schema`
+- Verification: `@playwright/test` `^1.59.1`, `@playwright/mcp` `^0.0.75`, `ajv` `^8.20.0`, `ajv-formats` `^3.0.1`
+
+Security overrides:
+
+- `postcss` `^8.5.10`
+- `prismjs` `^1.30.0`
+
+## Python Agent
+
+Path: `app/agent/`
+
+Role: LangGraph agent runtime used by the CopilotKit app.
+
+Dependency manager: `uv`
+
+Key Python dependencies from `app/agent/pyproject.toml`:
+
+- `langchain==1.2.15`
+- `langgraph==1.1.6`
+- `langsmith==0.7.33`
+- `openai==1.109.1`
+- `langchain-openai==1.1.9`
+- `langchain-anthropic==1.4.1`
+- `copilotkit==0.1.87`
+- `langgraph-cli[inmem]==0.4.21`
+- `langgraph-api==0.7.101`
+- `fastapi`, `uvicorn`, `python-dotenv`
+- `google-genai>=1.75.0`
+- `langchain-google-genai>=4.2.2`
+- `mcp-use>=1.7.0`
+- `daytona-sdk>=0.173.0`
+- `jsonschema>=4.26.0`
+
+Note: `mcp-use` logs anonymized telemetry unless `MCP_USE_ANONYMIZED_TELEMETRY=false` is set.
+
+## MCP Apps Starter
+
+Path: `tools/mcp-app/`
+
+Scaffolded with:
+
+```bash
+create-mcp-use-app mcp-app --template mcp-apps
+```
+
+Role: isolated MCP Apps starter for ChatGPT/Claude-style embedded widgets and MCP server experiments.
+
+Key scripts:
+
+- `npm run dev`
+- `npm run build`
+- `npm run start`
+- `npm run deploy`
+
+Key dependencies:
+
+- `mcp-use` latest, installed as `1.27.0`
+- `@openai/apps-sdk-ui` `^0.2.1`, installed as `0.2.2`
+- React `^19.2.4`, React DOM `^19.2.4`
+- React Router `^7.13.0`
+- Tailwind `^4.2.0`
+- TypeScript `^5.9.3`
+- Zod `4.3.5`
+
+Security override:
+
+- `lodash` `^4.18.1`, overriding `@openai/apps-sdk-ui`'s older lodash dependency.
+
+## Schemas And Docs
+
+Committed local schemas:
+
+- `schemas/a2ui/v0_8/`
+- `schemas/a2ui/v0_9/`
+- `schemas/a2ui/v0_10/`
+
+Preferred hackathon schema version: `v0_9`.
+
+Saved docs:
+
+- `docs/hackathon/`: event pages and handbook.
+- `docs/protocols/`: A2UI, AG-UI, CopilotKit, generative UI PDFs/pages.
+- `docs/tools/`: Playwright MCP, LangChain, Daytona, Gemini/Gemma, Manufact docs.
+- `docs/google/`: official Gemini API docs for models, quickstart, API keys, text generation, structured output, function calling, thinking, rate limits, and troubleshooting.
+
+Gemini defaults:
+
+- Preferred model for the product path: `gemini-2.5-flash`.
+- `app/.env.example` includes `GEMINI_MODEL=gemini-2.5-flash`.
+- Use `GEMINI_API_KEY` first; keep `GOOGLE_API_KEY` available for libraries that expect it.
+- See `docs/agent/GEMINI.md` before implementing Gemini calls.
+- No additional Gemini packages are currently needed; JS and Python Gemini SDK imports pass.
+
+Ignored reference clones:
+
+- `reference_cache/A2UI`
+- `reference_cache/copilotkit-generative-ui`
+- `reference_cache/mcp-use`
+
+These are local lookup/reference material and are intentionally not tracked.
+
+## Last Verified Health
+
+Last checked: 2026-05-09 11:15 Europe/Amsterdam.
+
+- Main app build: passing.
+- Main app production audit: 0 vulnerabilities.
+- MCP app build/typecheck: passing.
+- MCP app production audit: 0 vulnerabilities.
+- Python agent import smoke test: passing.
+- JavaScript `@google/genai` import smoke test: passing.
+- A2UI v0.9 validation against official contact form JSONL test: passing.
