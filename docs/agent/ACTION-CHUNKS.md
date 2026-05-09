@@ -6,12 +6,15 @@ This file decomposes the action plan into executable chunks. Execute exactly one
 
 Source action plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/Action Plan.md`.
 
+Source UI design plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/UI Design Information.md`.
+
 Primary technical path:
 
 ```text
-Next.js/React shell -> deterministic fake tools -> deterministic golden resolver
+DESIGN.md + COS Ambient Glass -> Next.js/React wall shell
+-> deterministic fake tools -> trusted widget catalog -> deterministic golden resolver
 -> A2UI/CopilotKit generated surface -> Gemini structured planning
--> browser verification -> demo polish
+-> Playwright/demo path verification -> local deployment/submission gate
 ```
 
 ## Global Constraints
@@ -21,8 +24,33 @@ Next.js/React shell -> deterministic fake tools -> deterministic golden resolver
 - Use `tools/mcp-app/` only if a later chunk explicitly chooses MCP Apps; initial action plan says cut MCP Apps for this slice.
 - Use local deterministic fake data. No external APIs for the golden path.
 - Gemini can improve/regenerate the UI only after deterministic flow works.
+- Follow `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md` for all UI work.
+- Build a trusted widget catalog. Do not let Gemini emit HTML, CSS, SVG, raw Tailwind classes, or arbitrary React components.
+- Use installed UI stack first: Tailwind, local UI primitives, Radix pieces, Recharts, and Lucide.
+- Do not install Motion/Magic UI/Tremor, set up Stitch MCP, or choose cloud deployment without user approval.
+- Use Playwright/browser verification after meaningful UI chunks.
 - Every substantial chunk needs focused verification, docs/code notes, and a git commit.
 - Ask before changing product scope or introducing new paid APIs.
+
+## Design And QA Overlay For Every UI Chunk
+
+Before UI implementation:
+
+```text
+read DESIGN.md
+read docs/agent/UI-DESIGN-SYSTEM.md
+```
+
+Every user-facing screen should satisfy:
+
+- reads as a premium wall-mounted household OS, not a chatbot;
+- large text is legible from wall/tablet distance;
+- action buttons are obvious and large;
+- source badges and rule pills are visible;
+- audit trail is treated as product UI;
+- large text / relaxed density mode does not break layout;
+- no text overlaps or clipping;
+- no irreversible-looking action happens without approval.
 
 ## Chunk 1: Brand And Mission Shell
 
@@ -52,6 +80,9 @@ Technical meaning:
 
 - Replace or hide the scaffold-first experience on the root page.
 - Build a wall-tablet shell with ambient OS layout.
+- Establish `COS Ambient Glass` tokens: dark background, cobalt primary, amber warning/highlight, emerald approved/success, strong readable text, glass surfaces, sharpened high-contrast variant.
+- Use root `DESIGN.md` as the concise style charter.
+- Build the first screen as a stunning deterministic static state before any agent/A2UI work.
 - Prefer route/components under `app/src/app/` and `app/src/components/`.
 - Create a `docs/code/` note for the shell.
 - No chat input as primary interface.
@@ -65,6 +96,7 @@ Focused verification:
 
 - Run app locally.
 - Browser/Playwright visual check of the root screen.
+- Check wall/tablet readability and absence of chat-first layout.
 - Build only if structural changes are non-trivial.
 
 ## Chunk 2: Fake Household Data World
@@ -97,6 +129,7 @@ Technical meaning:
 - Expose deterministic functions such as `getCalendarFeed`, `getHealthSnapshot`, `getMacroSnapshot`, `getPantrySnapshot`, `getInboxItems`, `getCarLedger`, `getFootballTicketAlerts`, `getUserRules`, and `getUiPreferences`.
 - Every result includes `source`, `timestamp`, `confidence`, and `records`.
 - No randomness that can break the demo.
+- Data should be emotionally real: official-sounding mock source names, timestamps, confidence, provenance labels, and audit-friendly IDs.
 - Consider JSON fixtures if easier to reason about after compaction.
 
 Definition of done:
@@ -134,9 +167,11 @@ Rule Status
 Technical meaning:
 
 - Build reusable React widgets backed by the fake data world.
+- Start trusted catalog with `AmbientWidgetGrid`, `SignalTile`, `HealthTrendTile`, `MacroWheel`, `TimelineRail`, and `PreferenceDock`.
 - Add source badges and confidence labels.
 - Add UI preference state for color, text size, contrast, and density.
 - Preferences visibly affect typography, spacing, card size, and layout.
+- High contrast reduces transparency and sharpens borders. Large text changes grid density, not just font size.
 - Keep widget props serializable so they can later become A2UI-compatible.
 
 Definition of done:
@@ -147,6 +182,7 @@ Focused verification:
 
 - Browser/Playwright check at desktop/tablet-like viewport.
 - Confirm preferences visibly change layout.
+- Confirm no clipping/overlap in large text and relaxed density.
 - Add/update `docs/code/` notes for widgets.
 
 ## Chunk 4: Moment Collision Trigger
@@ -169,6 +205,8 @@ Technical meaning:
 - Gather fake feeds and compute a multi-domain collision summary.
 - This should be system-proactive, not a user chat query.
 - Store collision state so the UI can transition from idle dashboard to resolver entry.
+- The transition from calm idle OS to dramatic resolver prompt is a core visual moment.
+- Collision UI should use `MomentCanvas`/alert styling, not a modal that looks like a SaaS form.
 
 Definition of done:
 
@@ -204,9 +242,12 @@ Audit Trail
 Technical meaning:
 
 - Build deterministic state machine in React for the whole demo loop.
+- Build resolver as trusted components: `MomentCanvas`, `TimelineRail`, `MealOptionShelf`, `WorkoutRecoveryCard`, `TicketGuardrailCard`, `EmailApprovalDiff`, `BillReminderCard`, `PlanPreview`, `AuditTrailRibbon`.
 - User can choose meal, choose workout intensity, arm ticket alert, approve fake email, snooze car bill, and finalize plan.
 - Every click updates visible UI and audit trail.
 - This is the fallback if Gemini fails.
+- Macro wheel should visibly update after meal selection.
+- Timeline should visibly update after meal/workout decisions.
 
 Definition of done:
 
@@ -216,6 +257,8 @@ Focused verification:
 
 - Browser walkthrough.
 - Prefer Playwright/DOM audit if selectors are stable.
+- Confirm exact click path works without typing.
+- Confirm generated-looking resolver is not dependent on model calls.
 - Commit this as a major checkpoint.
 
 ## Chunk 6: Approval Flows
@@ -244,6 +287,8 @@ Technical meaning:
 - Each action exposes: what will happen, why COS.ai recommends it, which rule applies, approve/edit/reject, audit receipt.
 - Fake irreversible actions must be demo-mode only.
 - Add `RulePill`/`AuditRibbon` style primitives if not already built.
+- Approval states should use visible color + text/icon state, not color alone.
+- Email approval should show before/after diff or draft preview.
 
 Definition of done:
 
@@ -269,6 +314,7 @@ Technical meaning:
 - Use Gemini as a surface planner, not renderer.
 - Model output may choose components, priority, layout size/weight, copy, visual emphasis, and actions.
 - Model output may not emit arbitrary HTML, CSS, SVG, or code.
+- Model output may use only the safe layout levers in `UI-DESIGN-SYSTEM.md`.
 - Validate structured output. Fall back to golden path on failure.
 - React owns rendering through trusted components.
 - If A2UI direct integration is awkward, use a constrained intermediate `UiPlan` first, then map to trusted renderers/A2UI later.
@@ -328,6 +374,7 @@ Technical meaning:
 - Preferences must affect layout tokens, classes, and card prioritization.
 - Generated UI planning should receive preferences and honor them.
 - Deterministic fallback should also honor preferences.
+- Favorite color changes accents. Text size changes grid/card layout. High contrast changes opacity/borders. Focus mode collapses non-urgent widgets. PSV mode emphasizes match context.
 
 Definition of done:
 
@@ -336,6 +383,7 @@ Judges can see the interface adapt to the person, not just the task.
 Focused verification:
 
 - Browser check before/after preference changes.
+- Run the demo path in large text + relaxed density.
 - Check mobile/tablet and desktop if time allows.
 
 ## Chunk 9: Gemini Brain Pass
@@ -368,6 +416,7 @@ Technical meaning:
 - Never let the model own final rendering or execute real irreversible actions.
 - Validate output and fall back to deterministic golden path.
 - At least one user interaction should trigger a Gemini update/regeneration.
+- The agent is not a designer or coder. It is a surface planner over trusted components.
 
 Definition of done:
 
@@ -414,6 +463,7 @@ Technical meaning:
 - Build final summary screen from accumulated resolver state and audit receipts.
 - The audit trail is product UI, not debugging chrome.
 - Include actions taken, actions withheld, and rule-based reasons.
+- Final plan must preserve trust boundaries: no ticket purchase, no real payment, no medical advice.
 
 Definition of done:
 
@@ -441,6 +491,8 @@ Technical meaning:
 - Ensure buttons and text do not overflow.
 - Remove dead controls and unfinished routes from the visible demo path.
 - Prepare a presenter path that requires no typing.
+- Use Playwright as the demo guardian for the exact click path.
+- Treat production build as a deployment confidence gate.
 
 Definition of done:
 
@@ -452,12 +504,43 @@ Focused verification:
 - Playwright DOM/ARIA audit.
 - Production build.
 
+## Chunk 12: Local Deployment And Submission Gate
+
+Product goal:
+
+Make the demo runnable under hackathon conditions.
+
+Build outcome:
+
+A reliable local presentation setup plus a clear submission package.
+
+Technical meaning:
+
+- Default deployment is local laptop, not cloud.
+- Use `npm run dev` for live demo if it is stable; use `npm run build` as confidence gate.
+- If a public URL is required, ask before choosing between local tunnel, hosted Next UI + hosted agent backend, or simplified static/demo-only path.
+- Prepare project name, one-sentence pitch, short description, protocols used, and team roles.
+- Prepare a short demo script based on `PROJECT-SPECIFICS.md`.
+
+Definition of done:
+
+The demo can be launched, clicked through, and explained without typing or external service dependency except Gemini if used.
+
+Focused verification:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build`
+- local dev server starts cleanly;
+- full browser walkthrough passes;
+- submission materials are ready.
+
 ## Component Catalog Strategy
 
 Core components from the action plan:
 
 ```text
 MomentCanvas
+AmbientWidgetGrid
+SignalTile
 TimelineRail
 DecisionCard
 ApprovalCard
@@ -471,6 +554,15 @@ BillReminderCard
 PlanPreview
 AuditRibbon
 PreferencePanel
+```
+
+UI design source names:
+
+```text
+AuditTrailRibbon = same role as AuditRibbon
+PreferenceDock = same role as PreferencePanel
+TicketGuardrailCard = domain-specific card
+WorkoutRecoveryCard = domain-specific card
 ```
 
 The model may decide:
@@ -533,4 +625,7 @@ button behavior
 
 [11] Demo polish
      transitions, copy, no typing, rehearse the two-minute path
+
+[12] Local deployment/submission gate
+     local launch, production build, demo script, submission fields
 ```

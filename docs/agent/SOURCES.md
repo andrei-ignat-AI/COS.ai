@@ -13,6 +13,7 @@ These sources informed the memory system and setup decisions.
 ## Hackathon And Protocols
 
 - COS.ai source action plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/Action Plan.md`
+- COS.ai UI design plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/UI Design Information.md`
 - Hackathon handbook: https://sf.aitinkerers.org/hackathons/h_FZX7ihFWcHA/handbook
 - Eindhoven event page: https://eindhoven.aitinkerers.org/p/generative-ui-global-hackathon-agentic-interfaces
 - A2UI v0.9 spec: https://a2ui.org/specification/v0.9-a2ui/

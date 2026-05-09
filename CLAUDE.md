@@ -8,6 +8,8 @@ Current product direction lives in:
 
 - `docs/agent/PROJECT-SPECIFICS.md`
 - `docs/agent/ACTION-CHUNKS.md`
+- `DESIGN.md`
+- `docs/agent/UI-DESIGN-SYSTEM.md`
 
 Do not skip those files after compaction or a new session.
 

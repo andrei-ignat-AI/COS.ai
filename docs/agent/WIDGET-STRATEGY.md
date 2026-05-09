@@ -6,6 +6,11 @@ This file answers: how do we design custom UI elements/widgets that a generative
 
 Current product: **COS.ai Evening Mission Control**. Widgets should serve the living-room moment resolver: fake household signals, proactive collision detection, bounded approvals, personalization, final plan, and audit trail.
 
+Design source of truth:
+
+- `DESIGN.md`
+- `docs/agent/UI-DESIGN-SYSTEM.md`
+
 ## Core Rule
 
 The model should choose and configure trusted widgets; it should not generate arbitrary frontend code for the main demo.
@@ -40,6 +45,8 @@ Build pattern:
 
 COS.ai core widget catalog:
 
+- `AmbientWidgetGrid`: calm idle dashboard grid.
+- `SignalTile`: small provenance-rich source signal.
 - `MomentCanvas`: main generated resolver surface.
 - `TimelineRail`: evening sequence from dinner to PSV kickoff.
 - `DecisionCard`: generic choice card for meal/workout/rules.
@@ -153,16 +160,33 @@ Runtime needs:
 - If an action is consequential, require approval.
 - Add a `docs/code/` note for every meaningful widget.
 
+## Safe Layout Levers
+
+The agent may set only these layout/control values:
+
+```text
+priority: hero | high | normal | low
+size: micro | compact | medium | wide | hero
+density: relaxed | normal | dense
+emphasis: calm | warning | urgent | approved | suggested
+placementIntent: top | side | timeline | approval_tray | background
+visibility: show | collapse | dim | hide
+```
+
+React maps those values to trusted component variants. Gemini must not emit CSS or Tailwind classes.
+
 ## First Build Target
 
 For COS.ai, build in this order:
 
-1. `MomentCanvas`
-2. `TimelineRail`
-3. `DecisionCard`
-4. `ApprovalCard`
-5. `RulePill`
-6. `AuditRibbon`
-7. Domain cards: health, macro, meal, ticket, email, bill, plan, preferences
+1. `AmbientWidgetGrid`
+2. `SignalTile`
+3. `MomentCanvas`
+4. `TimelineRail`
+5. `DecisionCard`
+6. `ApprovalCard`
+7. `RulePill`
+8. `AuditRibbon`
+9. Domain cards: health, macro, meal, workout, ticket, email, bill, plan, preferences
 
 That gives us enough vocabulary for the evening resolver while keeping Gemini constrained.

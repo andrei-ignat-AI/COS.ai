@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 15:22 Europe/Amsterdam.
+Last updated: 2026-05-09 15:55 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -33,6 +33,11 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Durable execution manager now lives in `docs/agent/ACTION-CHUNKS.md`.
 - Build must proceed one action chunk at a time. Current next chunk is Chunk 1: Brand And Mission Shell.
 - Initial demo should cut MCP Apps, real external APIs, real email/calendar/ticket/bank actions, database persistence, voice, and open-ended HTML generation.
+- UI design direction is now selected: **COS Ambient Glass**, a premium wall-mounted household OS visual language.
+- Source UI design plan was ingested from `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/UI Design Information.md`.
+- Concise design charter now lives in root `DESIGN.md`; detailed UI design system now lives in `docs/agent/UI-DESIGN-SYSTEM.md`.
+- Model layout control is restricted to safe levers: priority, size, density, emphasis, placement intent, and visibility. Frontend owns styling.
+- Testing/deployment guidance is now part of the plan: Playwright/demo path checks after UI chunks; default deployment remains local laptop until explicitly changed.
 
 ## Current Implementation State
 
@@ -62,6 +67,7 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Main app now includes current partner JS packages for A2A, Daytona, LangChain/LangGraph, CopilotKit `1.57.1`, and Gemini.
 - Python agent now includes `google-adk`, `a2a-sdk`, `daytona`, and `daytona-sdk`.
 - COS.ai project specifics and action chunks are documented in `docs/agent/PROJECT-SPECIFICS.md` and `docs/agent/ACTION-CHUNKS.md`.
+- COS.ai UI design rules are documented in `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md`.
 
 ## Last Passing Checks
 
@@ -85,7 +91,7 @@ Run at 2026-05-09 14:35 Europe/Amsterdam:
 
 ## Next 3 Actions
 
-1. Execute Chunk 1 from `docs/agent/ACTION-CHUNKS.md`: build the COS.ai wall-tablet brand and mission shell.
+1. Execute Chunk 1 from `docs/agent/ACTION-CHUNKS.md`: build the COS.ai wall-tablet brand and mission shell using `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md`.
 2. Execute Chunk 2: implement deterministic fake household data tools/fixtures.
 3. Execute Chunk 3: build idle dashboard widgets and preference controls.
 
@@ -95,6 +101,7 @@ Run at 2026-05-09 14:35 Europe/Amsterdam:
 - For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`.
 - For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
 - Product scope collisions should be resolved against `PROJECT-SPECIFICS.md` and `ACTION-CHUNKS.md`. Ask the user before adding paid APIs or changing the stack.
+- Design/package collisions should be resolved against `DESIGN.md` and `UI-DESIGN-SYSTEM.md`. Do not add Motion/Magic UI/Tremor/Stitch MCP or cloud deployment without explicit user approval.
 - Venue details are RSVP-gated and not stored here.
 
 ## Update Triggers

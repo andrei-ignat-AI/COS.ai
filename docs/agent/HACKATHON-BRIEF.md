@@ -47,6 +47,7 @@ Default build path:
 4. Validate A2UI where used.
 5. Verify UI with Playwright/browser.
 6. Cut MCP Apps for the initial slice unless the user explicitly pivots.
+7. Use `COS Ambient Glass` from `DESIGN.md` / `docs/agent/UI-DESIGN-SYSTEM.md`; do not make the prototype look like a generic dashboard.
 
 Avoid:
 
@@ -69,3 +70,5 @@ Avoid:
 - `docs/agent/WIDGET-STRATEGY.md`
 - `docs/agent/PROJECT-SPECIFICS.md`
 - `docs/agent/ACTION-CHUNKS.md`
+- `DESIGN.md`
+- `docs/agent/UI-DESIGN-SYSTEM.md`

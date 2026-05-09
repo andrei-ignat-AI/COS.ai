@@ -137,6 +137,60 @@ Expected: JSON report with body text, interactive elements, and ARIA snapshot. I
 
 For visual polish, use the in-app browser or screenshots in addition to DOM/ARIA output.
 
+## COS.ai Visual QA
+
+Use after every meaningful UI chunk.
+
+Check manually in browser or with Playwright:
+
+- screen reads as COS.ai wall OS, not chat app;
+- `COS.ai` and `Chief Operating System` are visible on the shell;
+- key cards are readable at tablet/wall distance;
+- no text clips, overlaps, or escapes cards;
+- buttons are large and clickable;
+- source badges and rule pills are visible;
+- approval controls are obvious;
+- audit trail is visible after actions;
+- large text + relaxed density mode still fits;
+- high contrast mode still communicates status without relying on color alone.
+
+Preferred demo path once built:
+
+```text
+1. Load COS.ai idle dashboard
+2. Trigger Evening Collision
+3. Open generated resolver
+4. Select meal
+5. Select lighter workout
+6. Arm ticket watch
+7. Approve email
+8. Snooze car bill
+9. Change text size to large
+10. Finalize plan
+```
+
+Expected: no console errors, all key cards visible, all buttons clickable, final plan visible, audit trail contains expected events.
+
+## Local Deployment Gate
+
+Default hackathon deployment is local laptop unless the user explicitly chooses cloud or tunnel.
+
+Local demo:
+
+```bash
+cd app
+PATH=/opt/homebrew/bin:$PATH npm run dev
+```
+
+Production confidence gate:
+
+```bash
+cd app
+PATH=/opt/homebrew/bin:$PATH npm run build
+```
+
+Do not assume Vercel/static hosting is enough: the current app includes a Next UI plus Python LangGraph agent. If a public URL is required, decide explicitly between local tunnel, separately hosted UI/backend, or simplified static demo.
+
 ## Final Demo Gate
 
 Before recording/submitting:
@@ -144,6 +198,8 @@ Before recording/submitting:
 - Main app starts locally.
 - User can trigger generated UI.
 - Generated UI requires interaction beyond chat.
+- COS.ai visual QA passes.
+- Presenter can complete the no-typing demo path.
 - A2UI payloads validate if A2UI is used.
 - UI has been checked in browser/Playwright.
 - Build and audit checks still pass or any skipped check is documented in `docs/agent/STATUS.md`.

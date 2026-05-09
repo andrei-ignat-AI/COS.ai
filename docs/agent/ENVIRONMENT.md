@@ -15,6 +15,7 @@ Important root files:
 - `.gitignore`: ignores caches, build output, virtualenvs, and heavyweight reference clones.
 - `AGENTS.md`: cross-agent instructions.
 - `CLAUDE.md`: Claude compatibility shim.
+- `DESIGN.md`: concise COS.ai design charter.
 - `WORKFLOWS.md`: repeatable project workflows.
 - `docs/code/`: implementation notes for components, scripts, and subsystems we write.
 
@@ -178,6 +179,7 @@ Saved docs:
 - `docs/tools/`: Playwright MCP, LangChain, Daytona, Google ADK, CopilotKit, Manufact/mcp-use, MCP-UI, and OpenAI Apps SDK docs.
 - `docs/agent/PARTNER-TOOLS.md`: installed partner stack and use-when matrix.
 - `docs/agent/WIDGET-STRATEGY.md`: how to design model-selectable custom widgets.
+- `docs/agent/UI-DESIGN-SYSTEM.md`: COS.ai UI design, trusted widget catalog, visual QA, and deployment guidance.
 - `docs/agent/MCP-APPS-MANUFACT.md`: local first-party MCP Apps / Manufact / mcp-use setup summary.
 - `docs/google/README.md`: single canonical Google/Gemini/A2UI/A2A/ADK project note.
 - `docs/google/*.html`: cached official Google/Gemini/Gemma docs for models, quickstart, API keys, text generation, structured output, function calling, thinking, rate limits, troubleshooting, and Gemma 4.

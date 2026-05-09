@@ -13,8 +13,10 @@ Verification path: local schemas validate A2UI; Playwright audits rendered UI; b
 Current product path:
 
 ```text
-COS.ai wall shell -> fake household feeds -> idle dashboard -> evening collision
--> deterministic resolver -> approvals/audit -> A2UI/Gemini planning -> final plan
+COS Ambient Glass design charter -> COS.ai wall shell -> fake household feeds
+-> trusted widget catalog -> idle dashboard -> evening collision
+-> deterministic resolver -> approvals/audit -> A2UI/Gemini planning
+-> Playwright/demo gate -> final plan/submission
 ```
 
 ## Protocols
@@ -97,6 +99,8 @@ Use as a narrow secondary path. Do not rewrite the primary LangGraph/CopilotKit 
 - `docs/agent/`: agent memory, environment, verification, status, and strategy docs.
 - `docs/agent/PROJECT-SPECIFICS.md`: COS.ai product thesis, fake data world, demo script, rules, and cuts.
 - `docs/agent/ACTION-CHUNKS.md`: one-chunk-at-a-time build order.
+- `DESIGN.md`: concise COS.ai design charter.
+- `docs/agent/UI-DESIGN-SYSTEM.md`: detailed COS.ai visual system, trusted widget catalog, QA, and deployment notes.
 - `docs/agent/PARTNER-TOOLS.md`: installed partner stack and selection matrix.
 - `docs/agent/WIDGET-STRATEGY.md`: custom widget design approach.
 - `docs/hackathon/`: saved event pages.

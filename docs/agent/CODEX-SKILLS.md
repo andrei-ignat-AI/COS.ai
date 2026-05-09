@@ -14,7 +14,7 @@ Sources:
 
 ## Already Available In This Session
 
-- `frontend-design`: use for frontend UI quality and design direction.
+- `frontend-design`: use for COS.ai UI chunks, especially Chunk 1 shell, trusted widget catalog work, and visual polish against `DESIGN.md` / `docs/agent/UI-DESIGN-SYSTEM.md`.
 - `openai-docs`: use for OpenAI/API/App SDK docs if we pivot to ChatGPT Apps or OpenAI-specific APIs.
 - `browser-use:browser`: available skill/plugin for local browser inspection when its tool surface is present.
 - `github:*`: available plugin skills for GitHub PR/CI/publishing workflows.
@@ -96,4 +96,4 @@ Then restart Codex.
 
 ## Current Recommendation
 
-`playwright` is installed. Consider `chatgpt-apps` only if MCP Apps becomes part of the chosen idea. Skip the rest until a concrete need appears.
+`playwright` is installed. Use `frontend-design` guidance for COS Ambient Glass implementation. Consider `chatgpt-apps` only if MCP Apps becomes part of the chosen idea. Skip deployment and extra design-tool skills until a concrete need appears.

@@ -13,6 +13,7 @@ Context:
 - Current product direction is COS.ai, Chief Operating System for everyday life.
 - Current slice is COS.ai Evening Mission Control: a living-room wall tablet detects a messy evening, generates an interactive resolver, gathers human approvals, and produces a final plan/audit trail.
 - North star: life creates a collision -> COS.ai generates an operating surface -> human approves actions -> household plan updates.
+- Current UI direction is COS Ambient Glass: premium wall-mounted household OS, dark high-contrast evening surface, electric cobalt accents, warm amber highlights, emerald approvals, large wall-readable typography, source badges, rule pills, and audit receipts.
 - We are building locally in a prepared repo at /Users/_iggnat_/Desktop/hackathonGoogle.
 - Main path: Next.js 16, React 19, Tailwind 4, CopilotKit 1.57.1, A2UI v0.9, Python LangGraph agent.
 - Target model for the product runtime is probably Gemini 2.5 Flash.
@@ -22,6 +23,7 @@ Context:
 - Optional path: Daytona can run generated code or commands in a sandbox and return results for a widget.
 - Current strategy: collaborative agent first; full autonomy only if time remains.
 - Current build order is documented in docs/agent/ACTION-CHUNKS.md. We execute one chunk at a time.
+- Design rules are documented in DESIGN.md and docs/agent/UI-DESIGN-SYSTEM.md.
 
 Important design constraints:
 - Prefer a tight trusted A2UI component catalog over arbitrary HTML generation, because Gemini 2.5 Flash should be guided with schemas and constrained choices.
@@ -30,8 +32,9 @@ Important design constraints:
 - Strong demos have this loop: user states goal -> agent generates task-specific UI -> user interacts directly -> agent updates UI/data -> final artifact/action emerges.
 - Avoid overbuilding. We need one impressive loop, not a platform.
 - Preferred first custom widgets: DecisionMatrix, ApprovalDiff, ToolRunPanel, DataLens, SandboxResult, AgentCard.
-- COS.ai widget catalog: MomentCanvas, TimelineRail, DecisionCard, ApprovalCard, RulePill, HealthTrendTile, MacroWheel, MealOptionShelf, TicketGuardrail, EmailApprovalDiff, BillReminderCard, PlanPreview, AuditRibbon, PreferencePanel.
-- Initial cuts: real Apple Health/Yazio/email/calendar/ticket/bank APIs, database persistence, voice, MCP Apps, and open-ended HTML generation.
+- COS.ai widget catalog: MomentCanvas, AmbientWidgetGrid, SignalTile, TimelineRail, HealthTrendTile, MacroWheel, MealOptionShelf, WorkoutRecoveryCard, TicketGuardrailCard, EmailApprovalDiff, BillReminderCard, AuditTrailRibbon, PreferenceDock.
+- Initial cuts: real Apple Health/Yazio/email/calendar/ticket/bank APIs, database persistence, voice, MCP Apps, open-ended HTML generation, real Apple widgets, unofficial Yazio APIs, Stitch MCP setup, and new UI/deployment packages unless explicitly approved.
+- Model can control only safe layout levers: priority, size, density, emphasis, placement intent, visibility. Frontend owns all styling and rendering.
 
 Useful repo research:
 - google/A2UI: official A2UI repo. Key principle: declarative UI data plus trusted component catalog, "safe like data, expressive like code."

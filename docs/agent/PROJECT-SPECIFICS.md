@@ -4,6 +4,8 @@ Last updated: 2026-05-09.
 
 Source action plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/Action Plan.md`.
 
+Source UI design plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspects of AI/ETHICS_NOTES/UI Design Information.md`.
+
 This file is the durable product brain for the current hackathon build. Read it after `STATUS.md` when resuming.
 
 ## North Star
@@ -116,6 +118,43 @@ Diet goal: high protein, moderate calories
 Workout routine: 4 days/week strength + recovery-aware scheduling
 Autonomy style: draft and prepare freely, ask before sending/spending/scheduling
 ```
+
+## UI Direction
+
+Design language: **COS Ambient Glass**.
+
+COS.ai should feel like a premium wall-mounted household operating system:
+
+```text
+dark high-contrast evening surface
+warm ambient glass
+electric cobalt primary accents
+amber highlights / warnings
+emerald approved states
+large readable typography
+generous spacing
+soft depth
+calm idle state
+dramatic resolver state
+source badges and audit receipts as product UI
+```
+
+Do not imitate Apple directly. Apple Health/Yazio are fake feed metaphors, not UI or SDK dependencies.
+
+Primary visual states:
+
+```text
+Ambient Idle OS:
+calm, glanceable, living-room friendly
+
+Generated Moment Resolver:
+dramatic, rich, actionable, appears only after collision
+```
+
+Detailed UI rules live in:
+
+- `DESIGN.md`
+- `docs/agent/UI-DESIGN-SYSTEM.md`
 
 ## Fake Tool World
 
@@ -433,6 +472,9 @@ Database persistence
 Voice
 MCP Apps
 Open-ended HTML generation
+Stitch MCP setup unless already ready and explicitly chosen
+Motion/Magic UI/Tremor installs unless explicitly approved
+Cloud deployment services unless explicitly approved
 ```
 
 Keep:
@@ -478,4 +520,3 @@ User approves email, meal, workout, ticket watch, bill reminder
         ->
 COS.ai updates the plan and audit trail
 ```
-

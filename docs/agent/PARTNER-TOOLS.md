@@ -6,6 +6,8 @@ This file is the practical map for sponsor/partner tools installed in this repo.
 
 Current product: **COS.ai Evening Mission Control**. The initial slice should use local deterministic fake tools plus CopilotKit/A2UI/LangGraph/Gemini. Do not add paid/live APIs unless the user explicitly approves.
 
+UI package position: use the installed stack first: Tailwind, local UI primitives, Radix pieces, Recharts, and Lucide. Motion, Magic UI, Tremor, Stitch MCP, and cloud deploy services are optional later and require explicit approval.
+
 ## Decision Matrix
 
 | Need | Use First | Why | Local Source |

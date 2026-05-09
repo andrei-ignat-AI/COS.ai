@@ -8,9 +8,10 @@ Use before any implementation work on the current product.
 
 1. Read `docs/agent/PROJECT-SPECIFICS.md`.
 2. Read `docs/agent/ACTION-CHUNKS.md`.
-3. Execute exactly one chunk at a time.
-4. Do not introduce live APIs, MCP Apps, Daytona cloud, A2A services, or TypeScript ADK unless that chunk explicitly requires it or the user approves.
-5. After a substantial chunk, update `docs/agent/STATUS.md`, add/update `docs/code/`, run focused verification, and commit.
+3. Read `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md` before UI work.
+4. Execute exactly one chunk at a time.
+5. Do not introduce live APIs, MCP Apps, Daytona cloud, A2A services, TypeScript ADK, Motion/Magic UI/Tremor installs, Stitch MCP, or cloud deployment unless that chunk explicitly requires it or the user approves.
+6. After a substantial chunk, update `docs/agent/STATUS.md`, add/update `docs/code/`, run focused verification, and commit.
 
 Current next chunk: Chunk 1, Brand And Mission Shell.
 

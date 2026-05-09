@@ -17,17 +17,19 @@ Read these files first, in order:
 1. `docs/agent/STATUS.md` - current goal, latest decisions, next actions, blockers.
 2. `docs/agent/PROJECT-SPECIFICS.md` - COS.ai product thesis, demo story, fake data world, rules, and script.
 3. `docs/agent/ACTION-CHUNKS.md` - chunk-by-chunk build order; execute one chunk at a time.
-4. `docs/agent/ENVIRONMENT.md` - exact installed tools, versions, paths, and caveats.
-5. `docs/agent/STACK-MAP.md` - how A2UI, AG-UI/CopilotKit, MCP Apps, LangGraph, and Playwright fit together.
-6. `docs/agent/VERIFICATION.md` - canonical checks before claiming something works.
-7. `docs/agent/ENGINEERING.md` - coding/documentation rules, heuristics, and pivot guidance.
-8. `docs/agent/CODEX-SKILLS.md` - installed/optional Codex skill guidance.
-9. `docs/agent/GITHUB-REPOS.md` - useful external repo links and design takeaways.
-10. `docs/agent/PARTNER-TOOLS.md` - installed partner stack and what to use when.
-11. `docs/agent/WIDGET-STRATEGY.md` - how to expose custom widgets to the generative UI agent.
-12. `docs/agent/MCP-APPS-MANUFACT.md` - MCP Apps, Manufact, and mcp-use setup notes.
-13. `docs/google/README.md` - canonical Google/Gemini/A2UI/A2A/ADK project note.
-14. `WORKFLOWS.md` - repeatable project workflows.
+4. `DESIGN.md` - concise COS.ai design charter.
+5. `docs/agent/UI-DESIGN-SYSTEM.md` - detailed UI design, widget, QA, and deployment guidance.
+6. `docs/agent/ENVIRONMENT.md` - exact installed tools, versions, paths, and caveats.
+7. `docs/agent/STACK-MAP.md` - how A2UI, AG-UI/CopilotKit, MCP Apps, LangGraph, and Playwright fit together.
+8. `docs/agent/VERIFICATION.md` - canonical checks before claiming something works.
+9. `docs/agent/ENGINEERING.md` - coding/documentation rules, heuristics, and pivot guidance.
+10. `docs/agent/CODEX-SKILLS.md` - installed/optional Codex skill guidance.
+11. `docs/agent/GITHUB-REPOS.md` - useful external repo links and design takeaways.
+12. `docs/agent/PARTNER-TOOLS.md` - installed partner stack and what to use when.
+13. `docs/agent/WIDGET-STRATEGY.md` - how to expose custom widgets to the generative UI agent.
+14. `docs/agent/MCP-APPS-MANUFACT.md` - MCP Apps, Manufact, and mcp-use setup notes.
+15. `docs/google/README.md` - canonical Google/Gemini/A2UI/A2A/ADK project note.
+16. `WORKFLOWS.md` - repeatable project workflows.
 
 For ChatGPT Pro brainstorming handoff, use `docs/agent/CHATGPT-PRO-PROMPT.md`.
 
@@ -38,6 +40,7 @@ Do not rely on memory alone when any of those files can answer the question.
 - Optimize for a working 2-3 minute demo. Shipping beats architecture.
 - Product direction is currently `COS.ai Evening Mission Control`; read `docs/agent/PROJECT-SPECIFICS.md` before building.
 - Execute only one chunk from `docs/agent/ACTION-CHUNKS.md` at a time.
+- For UI work, follow `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md`.
 - Prefer the main app in `app/` unless the task specifically needs MCP Apps in `tools/mcp-app/`.
 - Validate generated A2UI JSON/JSONL with local schemas before trusting it.
 - Use Playwright or browser verification for user-facing UI changes.
