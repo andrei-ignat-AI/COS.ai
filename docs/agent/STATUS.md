@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 16:12 Europe/Amsterdam.
+Last updated: 2026-05-09 16:48 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -41,7 +41,9 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - Chunk 1 is implemented: root `/` now shows the COS.ai Evening Mission Control wall shell instead of the scaffold chat-first layout.
 - CopilotKit remains mounted for later A2UI/CopilotKit work, but its localhost web inspector is explicitly disabled so it does not contaminate the product shell.
 - Chunk 2 is implemented: deterministic fake household feeds now live under `app/src/lib/cos/`.
-- Stitch output can replace visual renderers later, but it should consume the COS fake data contract rather than changing the scenario facts.
+- Stitch output has now been integrated as visual reference for the idle dashboard. The repo does not paste Stitch HTML/CSS; it extracts warm glass, layout rhythm, source/rule badges, action-required treatment, and accessibility controls into trusted React widgets.
+- Chunk 3 is implemented as the Stitch-guided idle dashboard and trusted widget catalog. The next build chunk is Chunk 4: Moment Collision Trigger.
+- `npx tsc --noEmit` now passes after narrow type fixes in the existing A2UI renderer and bar chart scaffold files.
 
 ## Current Implementation State
 
@@ -74,6 +76,8 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - COS.ai UI design rules are documented in `DESIGN.md` and `docs/agent/UI-DESIGN-SYSTEM.md`.
 - `app/src/app/page.tsx` renders the Chunk 1 COS wall shell.
 - `app/src/components/cos/cos-wall-shell.tsx` contains the deterministic COS.ai brand/mission shell.
+- `app/src/components/cos/core-widgets.tsx` contains the trusted COS widget catalog for the idle dashboard.
+- `app/src/lib/cos/dashboard-model.ts` maps deterministic feeds into serializable widget props for trusted React rendering.
 - `docs/code/cos-wall-shell.md` documents the root shell component, decisions, verification, and next liabilities.
 - `app/src/app/globals.css` includes COS Ambient Glass tokens used by the shell.
 - `app/src/lib/cos/evening-scenario.json` is the single deterministic scenario source of truth for the demo household.
@@ -81,6 +85,7 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - `app/scripts/check-cos-fixtures.mjs` validates the golden-path fixture values.
 - `app/package.json` includes `npm run check:cos-fixtures`.
 - `docs/code/fake-household-data.md` documents the fake data contract.
+- `docs/code/cos-widget-catalog.md` documents the Stitch-guided widget catalog, safe composition boundary, and future liabilities.
 
 ## Last Passing Checks
 
@@ -115,11 +120,19 @@ Run at 2026-05-09 16:12 Europe/Amsterdam:
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed. Root still shows required Chunk 1 text, no chat input, and all fake source badges.
 - Playwright geometry check passed at `1512x982`, `1440x1000`, and `1920x1080` with no horizontal overflow and no chat input. `1024x768` remains vertically scrollable.
 
+Run at 2026-05-09 16:48 Europe/Amsterdam:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run check:cos-fixtures` passed after adding explicit dinner-not-planned and meal option fixture values.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npx tsc --noEmit` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed after the Stitch-guided widget catalog implementation.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed. Root shows COS.ai, all required scenario facts, source/rule/audit cues, no primary chat input, and preference controls.
+- Playwright browser check passed at `1512x982`, `1440x1000`, and `1024x768`: required text visible, no chat input, no horizontal overflow, amber accent toggle changes CSS variable, focus mode toggles, and approval preview writes an audit note. Wide viewports remain vertically scrollable by roughly one dashboard page; no horizontal overflow was detected.
+
 ## Next 3 Actions
 
-1. Execute Chunk 3 from `docs/agent/ACTION-CHUNKS.md`: build idle dashboard widgets and preference controls using the fake data layer.
-2. Execute Chunk 4: add the visible Evening Collision trigger.
-3. Execute Chunk 5: build the deterministic golden-path resolver.
+1. Execute Chunk 4 from `docs/agent/ACTION-CHUNKS.md`: add the visible Evening Collision trigger using `MomentCanvas`.
+2. Execute Chunk 5: build the deterministic golden-path resolver using the trusted widget catalog.
+3. Add resolver-specific catalog components: `MealOptionShelf`, `WorkoutRecoveryCard`, `TicketGuardrailCard`, `EmailApprovalDiff`, `BillReminderCard`, and `FinalPlanCard`.
 
 ## Blockers
 

@@ -6,6 +6,15 @@ Source UI plan: `/Users/_iggnat_/Documents/TUe/Year 4/Q1/Human and Ethical Aspec
 
 Read this after `PROJECT-SPECIFICS.md` and before implementing any UI chunk.
 
+Current Stitch visual reference:
+
+- `stitch-handoff/COS_ai_DESIGN.md`
+- `stitch-handoff/cos.ai_product_brief_prd.md`
+- `stitch-handoff/stitch_cos.ai_ambient_living_os/living_room_os/DESIGN.md`
+- extracted Stitch screenshots for idle dashboard, evening resolver, final plan, and accessibility variant.
+
+Use Stitch for visual language only: colors, spacing, hierarchy, warm glass, large clock, action-required treatment, source/rule badges, and accessibility behavior. Do not paste Stitch HTML/CSS or adopt its CDN dependencies.
+
 ## Core Decision
 
 Do not pull real Apple widgets. Do not depend on live SDKs. Do not let the model generate arbitrary UI.
@@ -87,7 +96,7 @@ Visual direction:
 ```text
 premium wall-mounted consumer OS
 dark high-contrast evening mode
-warm ambient glass
+warm ambient glass / Living Room OS charcoal surfaces
 electric cobalt primary accents
 amber highlights / warnings
 emerald approved states
@@ -126,6 +135,13 @@ Recommended without installing more packages:
 - use existing Radix/local primitives;
 - use Recharts for macro wheels and charts;
 - use CSS transitions/keyframes for initial motion.
+
+Stitch adaptation chosen for the current dashboard:
+
+- keep repo fonts unless a later pass explicitly changes them;
+- use Lucide icons instead of Material Symbols;
+- use Tailwind 4/CSS variables instead of Stitch CDN Tailwind;
+- use deterministic React widgets instead of one-off exported HTML.
 
 Optional later, only with user approval:
 

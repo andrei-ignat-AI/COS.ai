@@ -54,25 +54,46 @@
     #ffac4d 100%
   );
 
-  /* COS.ai Ambient Glass tokens */
-  --cos-bg: #030712;
-  --cos-text: #f7faff;
-  --cos-muted: #aeb9cc;
-  --cos-panel: rgba(10, 18, 34, 0.78);
-  --cos-glass: rgba(11, 18, 32, 0.68);
+  /* COS.ai Ambient Glass / Stitch Living Room OS tokens */
+  --cos-bg: #0f0f0f;
+  --cos-text: #f8fafc;
+  --cos-soft: #e7e1de;
+  --cos-muted: #d7c4ad;
+  --cos-outline: rgba(159, 142, 121, 0.28);
+  --cos-panel: rgba(26, 24, 22, 0.78);
+  --cos-glass: rgba(26, 24, 22, 0.72);
   --cos-glass-strong: rgba(255, 255, 255, 0.07);
-  --cos-glass-border: rgba(174, 185, 204, 0.18);
-  --cos-cobalt: #6ea2ff;
-  --cos-cobalt-soft: rgba(64, 118, 255, 0.16);
-  --cos-cobalt-border: rgba(110, 162, 255, 0.44);
-  --cos-cobalt-glow: rgba(64, 118, 255, 0.35);
-  --cos-amber: #f6c76f;
-  --cos-amber-soft: rgba(246, 199, 111, 0.14);
-  --cos-amber-border: rgba(246, 199, 111, 0.42);
-  --cos-amber-glow: rgba(246, 199, 111, 0.23);
-  --cos-emerald: #7ce3b1;
-  --cos-emerald-soft: rgba(124, 227, 177, 0.13);
-  --cos-emerald-border: rgba(124, 227, 177, 0.42);
+  --cos-glass-border: rgba(255, 255, 255, 0.12);
+  --cos-warm-glow: rgba(214, 104, 71, 0.12);
+  --cos-cobalt: #5b7cff;
+  --cos-cobalt-soft: rgba(91, 124, 255, 0.14);
+  --cos-cobalt-border: rgba(142, 164, 255, 0.42);
+  --cos-cobalt-glow: rgba(91, 124, 255, 0.22);
+  --cos-amber: #ffb020;
+  --cos-on-amber: #291800;
+  --cos-amber-soft: rgba(255, 176, 32, 0.14);
+  --cos-amber-border: rgba(255, 176, 32, 0.48);
+  --cos-amber-glow: rgba(255, 176, 32, 0.24);
+  --cos-emerald: #26d07c;
+  --cos-emerald-soft: rgba(38, 208, 124, 0.13);
+  --cos-emerald-border: rgba(154, 242, 196, 0.38);
+  --cos-health: #ff5c7a;
+  --cos-health-soft: rgba(255, 92, 122, 0.13);
+  --cos-health-border: rgba(255, 92, 122, 0.42);
+  --cos-nutrition: #26d07c;
+  --cos-nutrition-soft: rgba(38, 208, 124, 0.13);
+  --cos-nutrition-border: rgba(154, 242, 196, 0.38);
+  --cos-sport: #ffb020;
+  --cos-sport-soft: rgba(255, 176, 32, 0.14);
+  --cos-sport-border: rgba(255, 176, 32, 0.44);
+  --cos-finance: #38bdf8;
+  --cos-finance-soft: rgba(56, 189, 248, 0.12);
+  --cos-finance-border: rgba(56, 189, 248, 0.38);
+  --cos-inbox: #c084fc;
+  --cos-inbox-soft: rgba(192, 132, 252, 0.13);
+  --cos-inbox-border: rgba(192, 132, 252, 0.4);
+  --cos-user-accent: var(--cos-cobalt);
+  --cos-on-accent: #ffffff;
 }
 
 :root.dark,
@@ -114,6 +135,7 @@ html {
 
 .cos-shell {
   isolation: isolate;
+  --cos-card-scale: 1;
 }
 
 .cos-shell::before {
@@ -122,12 +144,95 @@ html {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 78%);
-  opacity: 0.48;
+    radial-gradient(circle at 30% 20%, rgba(255, 176, 32, 0.1), transparent 32%),
+    radial-gradient(circle at 80% 80%, rgba(91, 124, 255, 0.1), transparent 34%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 82%);
+  opacity: 0.7;
   z-index: -1;
+}
+
+.cos-accent-cobalt {
+  --cos-user-accent: var(--cos-cobalt);
+  --cos-on-accent: #ffffff;
+}
+
+.cos-accent-amber {
+  --cos-user-accent: var(--cos-amber);
+  --cos-on-accent: var(--cos-on-amber);
+}
+
+.cos-accent-emerald {
+  --cos-user-accent: var(--cos-emerald);
+  --cos-on-accent: #03170d;
+}
+
+.cos-wall-floor {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 176, 32, 0.06), transparent 35%),
+    linear-gradient(180deg, rgba(21, 19, 17, 0.96), rgba(15, 15, 15, 1));
+}
+
+.cos-widget-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 70px rgba(0, 0, 0, 0.2);
+}
+
+.cos-action-required {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 44px rgba(255, 176, 32, 0.16);
+}
+
+.cos-text-large {
+  font-size: 1.08rem;
+}
+
+.cos-text-large .cos-card-title {
+  font-size: 1.8rem;
+}
+
+.cos-text-large .cos-dashboard-grid {
+  gap: 1.35rem;
+}
+
+.cos-density-relaxed .cos-widget-card {
+  padding: 1.5rem;
+}
+
+.cos-contrast-high {
+  --cos-panel: rgba(26, 24, 22, 0.94);
+  --cos-glass: rgba(26, 24, 22, 0.94);
+  --cos-glass-strong: rgba(255, 255, 255, 0.11);
+  --cos-glass-border: rgba(255, 255, 255, 0.24);
+  --cos-outline: rgba(255, 213, 155, 0.36);
+}
+
+.cos-focus-mode .cos-low-priority {
+  opacity: 0.42;
+  transform: scale(0.985);
+}
+
+.cos-focus-mode .cos-priority-widget,
+.cos-focus-mode .cos-action-required {
+  opacity: 1;
+  transform: none;
+}
+
+.cos-clamp-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 1200px) {
+  .cos-dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /*

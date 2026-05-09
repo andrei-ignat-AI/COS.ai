@@ -4,6 +4,7 @@ Code:
 
 - `app/src/lib/cos/evening-scenario.json`
 - `app/src/lib/cos/fake-household-data.ts`
+- `app/src/lib/cos/dashboard-model.ts`
 - `app/scripts/check-cos-fixtures.mjs`
 
 Purpose:
@@ -16,7 +17,8 @@ Design decisions:
 - TypeScript accessors return cloned feed objects so consumers do not mutate shared fixture state.
 - Every feed returns `{ source, timestamp, confidence, records }`.
 - All data is local and fake. No external APIs, no paid services, no real email/calendar/ticket/bank/health integrations.
-- Stitch may replace visual renderers later, but it should consume this data contract rather than inventing a parallel product scenario.
+- Stitch is now integrated as visual reference. The React widget catalog consumes this data contract instead of importing Stitch HTML.
+- Dinner status is explicit: dinner is not planned, a suggested dinner time exists, and meal options are attached to the macro snapshot for later resolver use.
 
 Feeds:
 
@@ -33,7 +35,8 @@ Feeds:
 How it connects:
 
 - `CosWallShell` reads `getTonightSignals()` and `getVisibleSourceBadges()` from `@/lib/cos`.
-- Chunk 3 widgets should consume the typed accessors directly.
+- `getIdleDashboardModel()` maps the typed accessors into serializable widget props for the idle dashboard.
+- Chunk 4/5 widgets should reuse `dashboard-model.ts` or add small resolver-specific model helpers instead of reading component internals.
 - Later A2UI/Gemini work should serialize these feed outputs instead of reading UI component internals.
 
 Verification:
@@ -45,5 +48,5 @@ Verification:
 Liabilities / future notes:
 
 - The Python LangGraph agent still uses scaffold demo tools. Wire this data into the agent only when the A2UI/Gemini chunk starts.
-- The current shell uses only summary signals and source badges. Chunk 3 should use the full feeds for widgets.
+- The current shell uses the full dashboard model for idle widgets, but resolver-specific choices are not implemented yet.
 - Keep all golden-path values deterministic until the final demo is stable.

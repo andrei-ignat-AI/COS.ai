@@ -6,7 +6,7 @@ Detailed design memory lives in `docs/agent/UI-DESIGN-SYSTEM.md`. Product memory
 
 ## Direction
 
-Design language: **COS Ambient Glass**.
+Design language: **COS Ambient Glass**, now tuned by the Stitch **Living Room OS / Golden Hour** handoff.
 
 COS.ai should feel like a premium wall-mounted household operating system, not a SaaS dashboard, chatbot, or Apple clone.
 
@@ -17,6 +17,8 @@ Core traits:
 - Electric cobalt primary accents.
 - Warm amber urgency/highlight accents.
 - Emerald success/approved states.
+- Warm charcoal glass surfaces inspired by the Stitch handoff.
+- Huge calm clock and spacious wall-tablet safe zones in idle mode.
 - Calm ambient idle state.
 - Dramatic generated resolver state.
 - Source badges, rule pills, and audit receipts as first-class UI.

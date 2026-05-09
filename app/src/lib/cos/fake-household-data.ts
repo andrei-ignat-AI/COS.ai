@@ -61,7 +61,20 @@ export type MacroRecord = {
   proteinRemainingGrams: number;
   carbsAvailable: string;
   mealTimeBudgetMinutes: number;
+  dinnerPlanned: boolean;
+  suggestedDinnerTime: string;
   summary: string;
+  mealOptions: MacroMealOption[];
+};
+
+export type MacroMealOption = {
+  id: string;
+  name: string;
+  proteinGrams: number;
+  calories: number;
+  prepMinutes: number;
+  ingredients: string[];
+  fit: string;
 };
 
 export type PantryRecord = {

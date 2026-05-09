@@ -55,6 +55,16 @@ assert(health?.restingHeartRateDeltaBpm === 8, "Health HR delta must be +8 bpm")
 assert(health?.hrvTrend === "lower than usual", "Health HRV trend missing");
 assert(macros?.proteinRemainingGrams === 58, "Protein remaining must be 58g");
 assert(macros?.caloriesRemaining === 820, "Calories remaining must be 820");
+assert(macros?.dinnerPlanned === false, "Dinner must be explicitly not planned");
+assert(macros?.suggestedDinnerTime?.includes("T18:10:00"), "Suggested dinner time must be 18:10");
+assert(
+  Array.isArray(macros?.mealOptions) && macros.mealOptions.length >= 3,
+  "Macro fixture must include at least 3 meal options",
+);
+assert(
+  macros?.mealOptions?.some((meal) => meal.name === "Chicken pita bowl"),
+  "Chicken pita bowl meal option missing",
+);
 assert(carInvoice?.amountEur === 312.4, "Car invoice amount must be EUR 312.40");
 assert(carInvoice?.expectedRangeEur?.min === 250, "Car invoice expected range min must be EUR 250");
 assert(carInvoice?.expectedRangeEur?.max === 350, "Car invoice expected range max must be EUR 350");
@@ -70,7 +80,11 @@ assert(uiPrefs?.contrast === "high", "UI preference contrast must be high");
 assert(uiPrefs?.textSize === "large readable", "UI preference text size must be large readable");
 assert(uiPrefs?.density === "relaxed", "UI preference density must be relaxed");
 assert(Array.isArray(scenario.tonightSignals), "tonightSignals must be an array");
-assert(scenario.tonightSignals?.length === 5, "tonightSignals must contain 5 signals");
+assert(scenario.tonightSignals?.length >= 6, "tonightSignals must contain at least 6 signals");
+assert(
+  scenario.tonightSignals?.some((signal) => signal.label === "Dinner not planned"),
+  "Dinner not planned signal missing",
+);
 
 if (errors.length > 0) {
   console.error("COS fixture validation failed:");

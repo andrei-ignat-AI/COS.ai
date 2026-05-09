@@ -68,7 +68,38 @@
           "proteinRemainingGrams": 58,
           "carbsAvailable": "moderate",
           "mealTimeBudgetMinutes": 25,
-          "summary": "Protein target behind"
+          "dinnerPlanned": false,
+          "suggestedDinnerTime": "2026-05-09T18:10:00+02:00",
+          "summary": "Protein target behind",
+          "mealOptions": [
+            {
+              "id": "meal-chicken-pita-bowl",
+              "name": "Chicken pita bowl",
+              "proteinGrams": 54,
+              "calories": 610,
+              "prepMinutes": 18,
+              "ingredients": ["chicken wraps", "spinach", "tomatoes", "Greek yogurt"],
+              "fit": "Best fit for protein gap before PSV kickoff."
+            },
+            {
+              "id": "meal-greek-yogurt-protein-plate",
+              "name": "Greek yogurt protein plate",
+              "proteinGrams": 42,
+              "calories": 430,
+              "prepMinutes": 7,
+              "ingredients": ["Greek yogurt", "protein shake"],
+              "fit": "Fastest recovery-safe option."
+            },
+            {
+              "id": "meal-lentil-rice-bowl",
+              "name": "Lentil rice bowl",
+              "proteinGrams": 34,
+              "calories": 680,
+              "prepMinutes": 22,
+              "ingredients": ["lentils", "rice", "spinach", "tomatoes"],
+              "fit": "Warm pantry meal with moderate carbs."
+            }
+          ]
         }
       ]
     },
@@ -247,8 +278,16 @@
     {
       "id": "signal-protein-behind",
       "label": "Protein target behind",
-      "detail": "58g remaining before the day closes.",
+      "detail": "Dinner is not planned and 58g remain before the day closes.",
       "source": "Yazio Macro Snapshot Mock",
+      "tone": "amber",
+      "icon": "utensils"
+    },
+    {
+      "id": "signal-dinner-open",
+      "label": "Dinner not planned",
+      "detail": "Pantry has fast high-protein options available.",
+      "source": "Pantry Snapshot Mock",
       "tone": "amber",
       "icon": "utensils"
     },
