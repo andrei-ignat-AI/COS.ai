@@ -22,6 +22,7 @@ import type {
   CosActionMeta,
   CosApprovalItem,
   CosAuditEntry,
+  CosNotificationEvent,
   CosSignalTileModel,
   CosSourceMeta,
   CosTimelineItem,
@@ -50,6 +51,9 @@ type MomentCanvasProps = {
   };
   preferences: CosUiPreferences;
   sourceBadges: CosSourceMeta[];
+  notifications?: CosNotificationEvent[];
+  sidebarTitle?: string;
+  sidebarCopy?: string;
   children: React.ReactNode;
 };
 
@@ -199,7 +203,7 @@ function confidenceLabel(confidence: number) {
   return `${Math.round(confidence * 100)}%`;
 }
 
-function SourceBadge({ source, compact = false }: SourceBadgeProps) {
+export function SourceBadge({ source, compact = false }: SourceBadgeProps) {
   return (
     <span
       className={cn(
@@ -217,7 +221,7 @@ function SourceBadge({ source, compact = false }: SourceBadgeProps) {
   );
 }
 
-function RulePill({ children }: RulePillProps) {
+export function RulePill({ children }: RulePillProps) {
   return (
     <span className="cos-clamp-2 inline-flex rounded-full border border-[color:var(--cos-amber-border)] bg-[color:var(--cos-amber-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--cos-amber)]">
       {children}
@@ -225,7 +229,7 @@ function RulePill({ children }: RulePillProps) {
   );
 }
 
-function WidgetTitle({
+export function WidgetTitle({
   icon,
   tone,
   eyebrow,
@@ -266,6 +270,9 @@ export function MomentCanvas({
   meta,
   preferences,
   sourceBadges,
+  notifications = [],
+  sidebarTitle = "Tonight is calm, but not empty.",
+  sidebarCopy = "COS.ai is holding the evening context and preparing the next resolver surface without taking action.",
   children,
 }: MomentCanvasProps) {
   return (
@@ -316,15 +323,15 @@ export function MomentCanvas({
           </header>
 
           <section className="grid flex-1 gap-6 lg:grid-cols-[0.74fr_1.26fr] xl:grid-cols-[0.66fr_1.34fr]">
-            <aside className="flex min-h-[30rem] flex-col justify-between rounded-[2rem] border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-panel)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
+            <aside className="flex min-h-[24rem] flex-col justify-between rounded-[2rem] border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-panel)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
               <div>
                 <p className="font-[family-name:var(--font-code)] text-sm font-semibold uppercase text-[color:var(--cos-muted)]">
                   {meta.mode}
                 </p>
-                <h1 className="mt-5 font-[family-name:var(--font-body)] text-8xl font-light leading-none text-[color:var(--cos-amber)] sm:text-9xl">
+                <h1 className="mt-4 font-[family-name:var(--font-body)] text-6xl font-light leading-none text-[color:var(--cos-amber)] sm:text-7xl">
                   {meta.time}
                 </h1>
-                <p className="mt-4 text-3xl font-medium text-[color:var(--cos-soft)]">
+                <p className="mt-3 text-2xl font-medium text-[color:var(--cos-soft)]">
                   {meta.location}
                 </p>
               </div>
@@ -332,15 +339,52 @@ export function MomentCanvas({
               <div className="mt-6 space-y-4">
                 <div className="rounded-[1.75rem] border border-[color:var(--cos-glass-border)] bg-[color:var(--cos-glass-strong)] p-5">
                   <p className="text-lg font-semibold text-[color:var(--cos-text)]">
-                    Tonight is calm, but not empty.
+                    {sidebarTitle}
                   </p>
                   <p className="mt-2 leading-7 text-[color:var(--cos-muted)]">
-                    COS.ai is holding the evening context and preparing the
-                    next resolver surface without taking action.
+                    {sidebarCopy}
                   </p>
                 </div>
+                <div className="rounded-[1.75rem] border border-[color:var(--cos-glass-border)] bg-black/25 p-4">
+                  <p className="font-[family-name:var(--font-code)] text-xs font-semibold uppercase text-[color:var(--cos-muted)]">
+                    Notification center
+                  </p>
+                  <div className="mt-3 space-y-2">
+                    {notifications.slice(0, 4).map((notification) => {
+                      const toneClass = toneClasses[notification.tone];
+                      return (
+                        <article
+                          className="rounded-2xl bg-[color:var(--cos-glass-strong)] p-3"
+                          key={notification.id}
+                        >
+                          <div className="flex items-start gap-2">
+                            <span
+                              className={cn(
+                                "mt-1 h-2.5 w-2.5 shrink-0 rounded-full",
+                                toneClass.node,
+                              )}
+                            />
+                            <div className="min-w-0">
+                              <p
+                                className={cn(
+                                  "text-sm font-semibold",
+                                  toneClass.text,
+                                )}
+                              >
+                                {notification.label}
+                              </p>
+                              <p className="cos-clamp-2 mt-0.5 text-xs leading-5 text-[color:var(--cos-muted)]">
+                                {notification.detail}
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
                 <div className="flex flex-wrap gap-2">
-                  {sourceBadges.slice(0, 4).map((source) => (
+                  {sourceBadges.slice(0, 3).map((source) => (
                     <SourceBadge compact key={source.source} source={source} />
                   ))}
                 </div>

@@ -187,6 +187,8 @@ Focused verification:
 
 ## Chunk 4: Moment Collision Trigger
 
+Status: implemented on 2026-05-09 as part of the combined Chunk 4/5/Gemini pass.
+
 Product goal:
 
 Create the proactive agent feeling.
@@ -217,6 +219,8 @@ Focused verification:
 - Manual/browser check: click trigger, see collision state and call-to-action.
 
 ## Chunk 5: Deterministic Golden-Path Resolver
+
+Status: implemented on 2026-05-09 as part of the combined Chunk 4/5/Gemini pass.
 
 Product goal:
 
@@ -263,6 +267,8 @@ Focused verification:
 
 ## Chunk 6: Approval Flows
 
+Status: partially implemented. The golden path now has explicit local approval states for landlord email, ticket watch, car invoice snooze, and final plan receipts. Full edit/reject variants remain optional.
+
 Product goal:
 
 Make COS.ai feel trustworthy and agentic.
@@ -300,6 +306,8 @@ Focused verification:
 - Confirm health/email/money rules are visible.
 
 ## Chunk 7: Generated UI Surface Through A2UI
+
+Status: partially implemented through `POST /api/cos/widget-plan`. Gemini can now plan trusted widget composition/order/copy when an API key is configured. Direct A2UI message generation remains a later optional layer.
 
 Product goal:
 

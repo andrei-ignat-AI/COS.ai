@@ -5,6 +5,7 @@ Code:
 - `app/src/lib/cos/evening-scenario.json`
 - `app/src/lib/cos/fake-household-data.ts`
 - `app/src/lib/cos/dashboard-model.ts`
+- `app/src/lib/cos/resolver-model.ts`
 - `app/scripts/check-cos-fixtures.mjs`
 
 Purpose:
@@ -36,7 +37,7 @@ How it connects:
 
 - `CosWallShell` reads `getTonightSignals()` and `getVisibleSourceBadges()` from `@/lib/cos`.
 - `getIdleDashboardModel()` maps the typed accessors into serializable widget props for the idle dashboard.
-- Chunk 4/5 widgets should reuse `dashboard-model.ts` or add small resolver-specific model helpers instead of reading component internals.
+- `getResolverDataModel()` maps the same typed accessors into resolver widget props and Gemini planner context.
 - Later A2UI/Gemini work should serialize these feed outputs instead of reading UI component internals.
 
 Verification:
@@ -48,5 +49,5 @@ Verification:
 Liabilities / future notes:
 
 - The Python LangGraph agent still uses scaffold demo tools. Wire this data into the agent only when the A2UI/Gemini chunk starts.
-- The current shell uses the full dashboard model for idle widgets, but resolver-specific choices are not implemented yet.
+- The current `/evening` resolver uses this data directly through `resolver-model.ts`.
 - Keep all golden-path values deterministic until the final demo is stable.

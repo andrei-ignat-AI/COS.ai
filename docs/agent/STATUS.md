@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 16:48 Europe/Amsterdam.
+Last updated: 2026-05-09 17:06 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -42,7 +42,12 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - CopilotKit remains mounted for later A2UI/CopilotKit work, but its localhost web inspector is explicitly disabled so it does not contaminate the product shell.
 - Chunk 2 is implemented: deterministic fake household feeds now live under `app/src/lib/cos/`.
 - Stitch output has now been integrated as visual reference for the idle dashboard. The repo does not paste Stitch HTML/CSS; it extracts warm glass, layout rhythm, source/rule badges, action-required treatment, and accessibility controls into trusted React widgets.
-- Chunk 3 is implemented as the Stitch-guided idle dashboard and trusted widget catalog. The next build chunk is Chunk 4: Moment Collision Trigger.
+- Chunk 3 is implemented as the Stitch-guided idle dashboard and trusted widget catalog.
+- Chunks 4/5 are now combined and implemented as the clickable Evening Resolver golden path.
+- Root `/` is now a simpler COS.ai home screen with compact notification center and one CTA: `Simulate evening collision`.
+- `/evening` is the demo route with stages `collision -> resolver -> final`.
+- `POST /api/cos/widget-plan` is the minimal Gemini-backed widget planner boundary. It validates allowlisted structured output and falls back visibly when no key or invalid output exists.
+- The current local environment has no `GEMINI_API_KEY` or `GOOGLE_API_KEY` configured in `app/.env`, so browser verification used the visible deterministic fallback plan.
 - `npx tsc --noEmit` now passes after narrow type fixes in the existing A2UI renderer and bar chart scaffold files.
 
 ## Current Implementation State
@@ -77,8 +82,14 @@ Build **COS.ai Evening Mission Control** for the Eindhoven Generative UI Global 
 - `app/src/app/page.tsx` renders the Chunk 1 COS wall shell.
 - `app/src/components/cos/cos-wall-shell.tsx` contains the deterministic COS.ai brand/mission shell.
 - `app/src/components/cos/core-widgets.tsx` contains the trusted COS widget catalog for the idle dashboard.
+- `app/src/components/cos/resolver-widgets.tsx` contains trusted resolver widgets: meal choices, lighter workout, ticket watch, landlord email approval, car invoice snooze, and final plan.
+- `app/src/components/cos/cos-evening-flow.tsx` contains the local state machine for `/evening`.
 - `app/src/lib/cos/dashboard-model.ts` maps deterministic feeds into serializable widget props for trusted React rendering.
+- `app/src/lib/cos/resolver-model.ts` maps deterministic feeds into resolver widget props, notification events, final-plan lines, fallback widget plans, and the Gemini planner prompt.
+- `app/src/app/api/cos/widget-plan/route.ts` calls Gemini structured output when a key exists and otherwise returns a safe fallback plan.
+- `app/src/app/evening/page.tsx` renders the new evening resolver route.
 - `docs/code/cos-wall-shell.md` documents the root shell component, decisions, verification, and next liabilities.
+- `docs/code/evening-resolver-flow.md` documents the new route, API boundary, state model, interactions, and verification path.
 - `app/src/app/globals.css` includes COS Ambient Glass tokens used by the shell.
 - `app/src/lib/cos/evening-scenario.json` is the single deterministic scenario source of truth for the demo household.
 - `app/src/lib/cos/fake-household-data.ts` exposes typed feed accessors for calendar, health, macros, pantry, inbox, car ledger, football tickets, user rules, UI preferences, and all feeds.
@@ -128,16 +139,27 @@ Run at 2026-05-09 16:48 Europe/Amsterdam:
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed. Root shows COS.ai, all required scenario facts, source/rule/audit cues, no primary chat input, and preference controls.
 - Playwright browser check passed at `1512x982`, `1440x1000`, and `1024x768`: required text visible, no chat input, no horizontal overflow, amber accent toggle changes CSS variable, focus mode toggles, and approval preview writes an audit note. Wide viewports remain vertically scrollable by roughly one dashboard page; no horizontal overflow was detected.
 
+Run at 2026-05-09 17:06 Europe/Amsterdam:
+
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run check:cos-fixtures` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npx tsc --noEmit` passed after rebuilding `.next` route types.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed. Routes now include `/`, `/evening`, `/api/copilotkit/[[...slug]]`, and `/api/cos/widget-plan`.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000` passed. Root shows simple COS.ai home, compact notification center, one CTA, source/rule cues, no chat input, and no idle audit ribbon.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000/evening` passed. Collision screen shows the event, fake data summary, rules, and `Generate resolver surface`.
+- Browser/in-app flow passed: `/` -> `/evening`, generated resolver surface, fallback plan labeled because no Gemini key is configured, all required choices/approvals, preference toggles, and final plan receipts.
+- Headless Playwright golden path passed at `1440x1000` with no horizontal overflow on collision, resolver, or final stages.
+- Headless Playwright tablet check passed at `1024x900` for home and collision stages with no horizontal overflow.
+
 ## Next 3 Actions
 
-1. Execute Chunk 4 from `docs/agent/ACTION-CHUNKS.md`: add the visible Evening Collision trigger using `MomentCanvas`.
-2. Execute Chunk 5: build the deterministic golden-path resolver using the trusted widget catalog.
-3. Add resolver-specific catalog components: `MealOptionShelf`, `WorkoutRecoveryCard`, `TicketGuardrailCard`, `EmailApprovalDiff`, `BillReminderCard`, and `FinalPlanCard`.
+1. Add `GEMINI_API_KEY` or `GOOGLE_API_KEY` to `app/.env` and verify the Gemini path produces an allowlisted plan instead of fallback.
+2. Tighten the live demo script around the `/ -> /evening -> final` path and decide which clicks the presenter will perform.
+3. If time remains, wire the same trusted widget-plan shape into CopilotKit/LangGraph or A2UI so the generated UI proof has an agent-runtime layer beyond the API planner.
 
 ## Blockers
 
-- API keys must be present in `app/.env` for whichever model/provider is used.
-- For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`.
+- API keys must be present in `app/.env` for live model-backed generation.
+- For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`. Without it, `/api/cos/widget-plan` intentionally returns a visible deterministic fallback.
 - For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
 - Product scope collisions should be resolved against `PROJECT-SPECIFICS.md` and `ACTION-CHUNKS.md`. Ask the user before adding paid APIs or changing the stack.
 - Design/package collisions should be resolved against `DESIGN.md` and `UI-DESIGN-SYSTEM.md`. Do not add Motion/Magic UI/Tremor/Stitch MCP or cloud deployment without explicit user approval.

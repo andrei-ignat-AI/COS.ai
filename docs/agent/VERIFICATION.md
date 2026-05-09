@@ -130,7 +130,8 @@ Then in another shell:
 
 ```bash
 cd app
-npm run audit:ui -- http://localhost:3000
+PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000
+PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000/evening
 ```
 
 Expected: JSON report with body text, interactive elements, and ARIA snapshot. Inspect for missing text, hidden controls, inaccessible buttons, or obviously wrong state.
@@ -150,26 +151,26 @@ Check manually in browser or with Playwright:
 - buttons are large and clickable;
 - source badges and rule pills are visible;
 - approval controls are obvious;
-- audit trail is visible after actions;
+- notification center records audit events after actions;
 - large text + relaxed density mode still fits;
 - high contrast mode still communicates status without relying on color alone.
 
 Preferred demo path once built:
 
 ```text
-1. Load COS.ai idle dashboard
-2. Trigger Evening Collision
-3. Open generated resolver
+1. Load COS.ai home screen
+2. Click Simulate evening collision
+3. Click Generate resolver surface
 4. Select meal
 5. Select lighter workout
 6. Arm ticket watch
 7. Approve email
 8. Snooze car bill
-9. Change text size to large
+9. Toggle large text/high contrast
 10. Finalize plan
 ```
 
-Expected: no console errors, all key cards visible, all buttons clickable, final plan visible, audit trail contains expected events.
+Expected: no console errors, all key cards visible, all buttons clickable, final plan visible, notification center contains expected events. If no Gemini key is configured, the resolver should visibly label the deterministic fallback plan.
 
 ## Local Deployment Gate
 
