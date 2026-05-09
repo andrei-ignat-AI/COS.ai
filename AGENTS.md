@@ -21,8 +21,11 @@ Read these files first, in order:
 5. `docs/agent/ENGINEERING.md` - coding/documentation rules, heuristics, and pivot guidance.
 6. `docs/agent/CODEX-SKILLS.md` - installed/optional Codex skill guidance.
 7. `docs/agent/GITHUB-REPOS.md` - useful external repo links and design takeaways.
-8. `docs/agent/MCP-APPS-MANUFACT.md` - MCP Apps, Manufact, and mcp-use setup notes.
-9. `WORKFLOWS.md` - repeatable project workflows.
+8. `docs/agent/PARTNER-TOOLS.md` - installed partner stack and what to use when.
+9. `docs/agent/WIDGET-STRATEGY.md` - how to expose custom widgets to the generative UI agent.
+10. `docs/agent/MCP-APPS-MANUFACT.md` - MCP Apps, Manufact, and mcp-use setup notes.
+11. `docs/google/README.md` - canonical Google/Gemini/A2UI/A2A/ADK project note.
+12. `WORKFLOWS.md` - repeatable project workflows.
 
 For ChatGPT Pro brainstorming handoff, use `docs/agent/CHATGPT-PRO-PROMPT.md`.
 
@@ -79,5 +82,5 @@ Python agent import smoke test:
 
 ```bash
 cd app/agent
-uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"
+uv run python -c "import copilotkit, langgraph, langchain, google.genai, google.adk, mcp_use, daytona, daytona_sdk, a2a, jsonschema; print('python agent imports ok')"
 ```

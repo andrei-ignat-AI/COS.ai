@@ -11,10 +11,12 @@ Context:
 - The goal is an agentic Generative UI prototype, not a chat wrapper.
 - The demo should show an agent generating or updating interactive UI at runtime, and the user should be able to act inside that UI.
 - We are building locally in a prepared repo at /Users/_iggnat_/Desktop/hackathonGoogle.
-- Main path: Next.js 16, React 19, Tailwind 4, CopilotKit, A2UI, Python LangGraph agent.
+- Main path: Next.js 16, React 19, Tailwind 4, CopilotKit 1.57.1, A2UI v0.9, Python LangGraph agent.
 - Target model for the product runtime is probably Gemini 2.5 Flash.
-- We also have Gemini JS/Python SDKs installed, Google docs cached, A2UI v0.9 schemas cached, an A2UI validator, and Playwright/browser audit tooling.
-- Optional path: MCP Apps starter exists in tools/mcp-app, but only use this if the idea strongly benefits from an embedded app/iframe/tool resource model.
+- We have Gemini JS/Python SDKs installed, Google ADK Python installed, A2A SDKs installed, Daytona SDKs/CLI installed, LangChain/LangGraph JS+Python installed, official docs cached, A2UI v0.9 schemas cached, an A2UI validator, and Playwright/browser audit tooling.
+- Optional path: MCP Apps starter exists in tools/mcp-app with mcp-use, MCP Apps ext-apps, MCP-UI server, and OpenAI Apps SDK UI. Only use this if the idea strongly benefits from an embedded app/iframe/tool resource model.
+- Optional path: A2A can call a specialist agent/service and return structured data/artifacts for the main app to render.
+- Optional path: Daytona can run generated code or commands in a sandbox and return results for a widget.
 - Current strategy: collaborative agent first; full autonomy only if time remains.
 
 Important design constraints:
@@ -23,6 +25,7 @@ Important design constraints:
 - Open-ended HTML/SVG/Canvas generation is allowed only as a deliberate stretch feature or special artifact renderer.
 - Strong demos have this loop: user states goal -> agent generates task-specific UI -> user interacts directly -> agent updates UI/data -> final artifact/action emerges.
 - Avoid overbuilding. We need one impressive loop, not a platform.
+- Preferred first custom widgets: DecisionMatrix, ApprovalDiff, ToolRunPanel, DataLens, SandboxResult, AgentCard.
 
 Useful repo research:
 - google/A2UI: official A2UI repo. Key principle: declarative UI data plus trusted component catalog, "safe like data, expressive like code."
@@ -31,6 +34,7 @@ Useful repo research:
 - CopilotKit/excalidraw-studio and excalidraw/excalidraw-mcp: strong pattern of generated artifact plus editable workspace.
 - CopilotKit/with-agent-spec: useful A2UI starter with calendar/inbox/email/dashboard examples.
 - CopilotKit/CopilotKit examples/showcases/mcp-apps: good multi-step wizard and MCP Apps reference.
+- Official partner stack now available locally: CopilotKit, LangChain/LangGraph, Manufact/mcp-use, MCP Apps, A2A, Google ADK, Daytona.
 
 What I want from you:
 1. Generate 8-12 hackathon product ideas that specifically require runtime-generated UI.

@@ -1,0 +1,1324 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-w623qqq5"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>CLI | Daytona</title><link rel="canonical" href="https://www.daytona.io/docs/en/tools/cli/"/><link rel="alternate" hreflang="en" href="https://www.daytona.io/docs/en/tools/cli/"/><link rel="alternate" hreflang="ja" href="https://www.daytona.io/docs/ja/tools/cli/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v6.1.5"/><meta name="generator" content="Starlight v0.38.3"/><meta property="og:title" content="CLI"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.daytona.io/docs/en/tools/cli/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A reference of supported operations using the Daytona CLI."/><meta property="og:site_name" content="Daytona"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A reference of supported operations using the Daytona CLI."/> <meta name="twitter:image" content="https://www.daytona.io/docs/opengraph/en/tools/cli"> <meta name="image" property="og:image" content="https://www.daytona.io/docs/opengraph/en/tools/cli"> <meta property="og:image:secure_url" content="https://www.daytona.io/docs/opengraph/en/tools/cli"> <meta property="og:image:type" content="image/png"> <meta property="og:image:width" content="1248"> <meta property="og:image:height" content="628"> <meta property="og:image:alt" content="CLI | Daytona"> <meta name="algolia-site-verification" content="2988B4D95ECF88B6"> <script>
+  !(function (t, e) {
+    var o, n, p, r
+    e.__SV ||
+      ((window.posthog = e),
+      (e._i = []),
+      (e.init = function (i, s, a) {
+        function g(t, e) {
+          var o = e.split('.')
+          2 == o.length && ((t = t[o[0]]), (e = o[1])),
+            (t[e] = function () {
+              t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
+            })
+        }
+        ;((p = t.createElement('script')).type = 'text/javascript'),
+          (p.crossOrigin = 'anonymous'),
+          (p.async = !0),
+          (p.src =
+            s.api_host.replace('.i.posthog.com', '-assets.i.posthog.com') +
+            '/static/array.js'),
+          (r = t.getElementsByTagName('script')[0]).parentNode.insertBefore(
+            p,
+            r
+          )
+        var u = e
+        for (
+          void 0 !== a ? (u = e[a] = []) : (a = 'posthog'),
+            u.people = u.people || [],
+            u.toString = function (t) {
+              var e = 'posthog'
+              return 'posthog' !== a && (e += '.' + a), t || (e += ' (stub)'), e
+            },
+            u.people.toString = function () {
+              return u.toString(1) + '.people (stub)'
+            },
+            o =
+              'init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId'.split(
+                ' '
+              ),
+            n = 0;
+          n < o.length;
+          n++
+        )
+          g(u, o[n])
+        e._i.push([i, s, a])
+      }),
+      (e.__SV = 1))
+  })(document, window.posthog || [])
+  posthog.init('phc_bYtEsdMDrNLydXPD4tufkBrHKgfO2zbycM30LOowYNv', {
+    api_host: 'https://d18ag4dodbta3l.cloudfront.net',
+    person_profiles: 'always',
+    autocapture: false,
+    capture_pageview: true,
+    capture_pageleave: true,
+    cookieless_mode: 'always',
+  })
+</script><script>
+  window.ThemeProvider = (() => {
+    const storedTheme =
+      typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+    const theme =
+      storedTheme ||
+      (window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark')
+    document.documentElement.dataset.theme =
+      theme === 'light' ? 'light' : 'dark'
+    return {
+      updatePickers(theme = storedTheme || 'auto') {
+        document.querySelectorAll('theme-select').forEach(picker => {
+          const buttons = picker.querySelectorAll('button')
+          buttons.forEach(button => {
+            if (button.id === theme) {
+              button.classList.add('theme-select-button-active')
+            } else {
+              button.classList.remove('theme-select-button-active')
+            }
+          })
+        })
+      },
+    }
+  })()
+</script><link rel="stylesheet" href="/docs/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.BIJdM9oG.css">
+<style>@layer starlight.components{svg:where(.astro-jqqr3dko){color:var(--sl-icon-color);font-size:var(--sl-icon-size, 1em);width:1em;height:1em}}@layer starlight.components{starlight-tabs:where(.astro-ocj3eyge){display:block}.tablist-wrapper:where(.astro-ocj3eyge){overflow-x:auto}:where(.astro-ocj3eyge)[role=tablist]{display:flex;list-style:none;border-bottom:2px solid var(--sl-color-gray-5);padding:0}.tab:where(.astro-ocj3eyge){display:flex}.tab:where(.astro-ocj3eyge)>:where(.astro-ocj3eyge)[role=tab]{--sl-tab-color-border: var(--sl-color-gray-5);display:flex;align-items:center;gap:.5rem;line-height:var(--sl-line-height-headings);padding:.275rem 1.25rem;text-decoration:none;box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial}.tab:where(.astro-ocj3eyge) :where(.astro-ocj3eyge)[role=tab][aria-selected=true]{--sl-tab-color-border: var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-ocj3eyge)~[role=tabpanel]{margin-top:1rem}}@layer starlight.components{.sl-steps{--bullet-size: calc(var(--sl-line-height) * 1rem);--bullet-margin: .375rem;list-style:none;counter-reset:steps-counter var(--sl-steps-start, 0);padding-inline-start:0}.sl-steps>li{counter-increment:steps-counter;position:relative;padding-inline-start:calc(var(--bullet-size) + 1rem);padding-bottom:1px;min-height:calc(var(--bullet-size) + var(--bullet-margin))}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);position:absolute;top:0;inset-inline-start:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);font-weight:600;text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);border-radius:99rem;box-shadow:inset 0 0 0 1px var(--sl-color-gray-5)}.sl-steps>li:after{--guide-width: 1px;content:"";position:absolute;top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2);width:var(--guide-width);background-color:var(--sl-color-hairline-light)}}@layer starlight.content{.sl-steps>li>:first-child{--lh: calc(1em * var(--sl-line-height));--shift-y: calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh: calc(1em * var(--sl-line-height-headings))}@supports (--prop: 1lh){.sl-steps>li>:first-child{--lh: 1lh}}}
+</style>
+<link rel="stylesheet" href="/docs/_astro/DocSearchSidepanel.fZYs8fpg.css"><script type="module" src="/docs/_astro/page.BIhdncjw.js"></script></head> <body class="astro-w623qqq5"> <a href="#_top" class="astro-5moxf77z">Skip to content</a> <div class="page sl-flex  astro-4toy2ex6"> <div class="header-wrapper astro-4toy2ex6"><header class="navbar astro-3ef6ksr2"> <nav class="desktop-only astro-3ef6ksr2"> <div class="logo-divider astro-3ef6ksr2"> <a href="/docs" aria-label="Daytona" class="daytona-logo astro-3ef6ksr2"> <svg viewBox="0 0 117 26">
+  <path
+    fill="currentColor"
+    d="M1.412 17.375h9.666v3.048H1.412ZM14.39 6.707h11.046v3.048H14.39Zm-5.799.94L16.792.103l2.343 2.156-8.2 7.543Z"
+  />
+  <path
+    fill="currentColor"
+    d="M8.642 15.267 2.343 9.473 0 11.628l6.298 5.794Zm8.285 4.263-6.639 6.107-2.344-2.155 6.64-6.107Zm-.051-7.619 7.42 6.825 2.343-2.156-7.42-6.825Zm-8.285-7.49v7.366H5.277V4.421Z"
+  />
+  <path
+    fill="currentColor"
+    d="M20.19 15.089v9.144h-3.313v-9.144ZM34.859 20.956h3.982c2.252.032 3.945-.084 5.149-.56q1.832-.738 2.579-2.454.774-1.715.774-4.955c0-2.001-.215-3.661-.645-4.789q-.645-1.69-2.192-2.501-1.522-.834-4.334-1.096a27 27 0 0 0-2.501-.119c-.809-.016-1.768 0-2.812 0Zm7.867-2.847q-.929.548-2.579.643-.49.048-1.058.024-.684-.031-1.367-.071V6.865q1.084 0 2.373.119 1.728.191 2.657.763.928.571 1.316 1.762.386 1.167.386 3.288 0 2.24-.412 3.502-.387 1.238-1.316 1.81m7.087 2.644q.98.334 2.76.334 1.573 0 2.399-.357.825-.382 1.521-1.382h.207v1.62h2.527v-8.433q0-1.74-.49-2.668-.49-.953-1.676-1.334-1.16-.405-3.302-.405-2.115 0-3.276.357-1.134.333-1.599 1.167c-.309.54-.517 1.32-.517 2.335h2.864q0-1 .516-1.358.542-.357 2.012-.358 1.11 0 1.728.215.62.214.877.691.258.476.258 1.358v.333H54.43q-2.502 0-3.869.405-1.367.382-1.935 1.358-.567.953-.567 2.692 0 1.477.387 2.287.413.81 1.367 1.143m5.391-2.215q-.723.357-2.09.357-1.34 0-1.831-.381-.49-.38-.49-1.405 0-.834.284-1.263.283-.453.928-.643.672-.19 1.883-.215l2.708-.024q-.051 1.55-.36 2.383-.31.834-1.032 1.191m27.199 1.977q1.316.572 3.74.572 2.398 0 3.714-.572 1.315-.596 1.857-1.953.568-1.383.568-3.931 0-2.572-.568-3.955-.542-1.382-1.857-1.953-1.29-.595-3.714-.595t-3.74.595q-1.315.572-1.857 1.953-.542 1.383-.542 3.955 0 2.548.542 3.931.541 1.381 1.857 1.953m5.778-2.001q-.697.381-2.038.381t-2.063-.381-1.032-1.286-.31-2.597q0-1.715.31-2.62.309-.93 1.032-1.311.722-.405 2.063-.405 1.34 0 2.038.405.722.382 1.031 1.311.31.905.31 2.62 0 1.691-.31 2.597t-1.031 1.286M93.228 8.245h2.76V10.2h.207q.645-1.215 1.444-1.644.826-.429 2.373-.428 1.858 0 2.863.452 1.006.429 1.445 1.453.438 1.025.438 2.93v8.005h-2.76v-8.052q0-.977-.232-1.525a1.35 1.35 0 0 0-.799-.762q-.568-.215-1.625-.215-1.316 0-2.038.358-.697.357-1.006 1.215-.31.857-.31 2.429v6.552h-2.76zM107.585 20.753q.981.334 2.76.334 1.574 0 2.399-.357.826-.382 1.522-1.382h.206v1.62H117v-8.433q0-1.74-.49-2.668-.49-.953-1.677-1.334-1.16-.405-3.301-.405-2.115 0-3.276.357-1.136.333-1.599 1.167c-.31.54-.459 1.224-.459 2.335h2.806q0-1 .516-1.358.542-.357 2.012-.358 1.109 0 1.728.215.62.214.877.691.258.476.258 1.358v.333h-2.193q-2.501 0-3.869.405-1.367.382-1.934 1.358-.568.953-.568 2.692 0 1.477.387 2.287.413.81 1.367 1.143m5.391-2.215q-.722.357-2.089.357-1.341 0-1.831-.381-.49-.38-.49-1.405 0-.834.283-1.263.284-.453.929-.643.67-.19 1.883-.215l2.708-.024q-.052 1.55-.361 2.383-.309.834-1.032 1.191M71.238 8.219h-2.657l-2.609 10.464h-.949L62.518 8.219h-2.61l2.117 9.904c.347 1.625 1.887 2.797 3.676 2.797l-.564 1.628c-.271.647-.377 1.319-1.745 1.319h-1.709v2.064l3.167.03c.955-.015 2.156-.654 3.048-3.413Zm3.901 12.35q.912.431 2.683.431h1.585v-2.18h-.726q-1.041 0-1.563-.216-.52-.215-.703-.622-.156-.432-.156-1.222v-6.42h3.148V8.231h-3.148V5.548h-2.527v2.683h-1.247l-.469 2.109h1.612v6.516q0 1.533.313 2.419.313.862 1.198 1.294"
+  />
+</svg>
+ </a> </div> <div class="navbar-links astro-3ef6ksr2"> <div class="dropdown astro-3ef6ksr2"> <span class="dropdown-trigger active astro-3ef6ksr2"> References <svg class="chevron astro-3ef6ksr2" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="astro-3ef6ksr2"></path> </svg> </span> <div class="dropdown-menu astro-3ef6ksr2"> <a href="/docs/en/typescript-sdk" class="astro-3ef6ksr2"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> TypeScript SDK </a> <a href="/docs/en/python-sdk" class="astro-3ef6ksr2"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> Python SDK </a> <a href="/docs/en/ruby-sdk" class="astro-3ef6ksr2"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> Ruby SDK </a> <a href="/docs/en/go-sdk" class="astro-3ef6ksr2"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> Go SDK </a> <a href="/docs/en/java-sdk" class="astro-3ef6ksr2"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> Java SDK </a> <a href="/docs/en/tools/api/#daytona/" class="astro-3ef6ksr2"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M1.75 1h12.5c.966 0 1.75.784 1.75 1.75v4c0 .372-.116.717-.314 1 .198.283.314.628.314 1v4a1.75 1.75 0 0 1-1.75 1.75H1.75A1.75 1.75 0 0 1 0 12.75v-4c0-.358.109-.707.314-1a1.739 1.739 0 0 1-.314-1v-4C0 1.784.784 1 1.75 1ZM1.5 2.75v4c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-4a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Zm.25 5.75a.25.25 0 0 0-.25.25v4c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-4a.25.25 0 0 0-.25-.25ZM7 4.75A.75.75 0 0 1 7.75 4h4.5a.75.75 0 0 1 0 1.5h-4.5A.75.75 0 0 1 7 4.75ZM7.75 10h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM3 4.75A.75.75 0 0 1 3.75 4h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 4.75ZM3.75 10h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path></svg> API </a> <a href="/docs/en/tools/cli" class="active astro-3ef6ksr2"> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="terminal">
+<path id="Icon" fill-rule="evenodd" clip-rule="evenodd" d="M0 2.75C0 1.7835 0.783502 1 1.75 1H14.25C15.2165 1 16 1.7835 16 2.75V13.25C16 14.2165 15.2165 15 14.25 15H1.75C0.783501 15 0 14.2165 0 13.25V2.75ZM1.75 2.5C1.61193 2.5 1.5 2.61193 1.5 2.75V13.25C1.5 13.3881 1.61193 13.5 1.75 13.5H14.25C14.3881 13.5 14.5 13.3881 14.5 13.25V2.75C14.5 2.61193 14.3881 2.5 14.25 2.5H1.75ZM7.25001 7.99999C7.25001 8.19891 7.17099 8.38968 7.03034 8.53033L4.78034 10.7803C4.48745 11.0732 4.01257 11.0732 3.71968 10.7803C3.42679 10.4874 3.42679 10.0126 3.71968 9.71967L5.43934 8.00001L3.71969 6.2804C3.42679 5.98751 3.42678 5.51263 3.71967 5.21974C4.01256 4.92684 4.48743 4.92683 4.78033 5.21972L7.03033 7.46966C7.17099 7.61031 7.25001 7.80108 7.25001 7.99999ZM8.75 9.5C8.33579 9.5 8 9.83579 8 10.25C8 10.6642 8.33579 11 8.75 11H11.75C12.1642 11 12.5 10.6642 12.5 10.25C12.5 9.83579 12.1642 9.5 11.75 9.5H8.75Z" fill="white"/>
+</g>
+</svg>
+ CLI </a> </div> </div> <a href="/docs/en/guides" class="astro-3ef6ksr2">Guides </a> <a href="https://www.daytona.io/changelog" class="astro-3ef6ksr2">Changelog </a> </div> <div class="nav__items_side_menu astro-3ef6ksr2"> <a href="/docs" class="dotfiles-logo astro-3ef6ksr2">v0.173 </a> <button id="search-icon" class="search-click search-click-desktop astro-3ef6ksr2"> <div class="search-label astro-3ef6ksr2"> <svg width="20" height="20" viewBox="0 0 24 24" fill=""none"" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 4C6.68629 4 4 6.68629 4 10C4 13.3137 6.68629 16 10 16C13.3137 16 16 13.3137 16 10C16 6.68629 13.3137 4 10 4ZM2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10C18 11.8487 17.3729 13.551 16.3199 14.9056L21.7071 20.2929C22.0976 20.6834 22.0976 21.3166 21.7071 21.7071C21.3166 22.0976 20.6834 22.0976 20.2929 21.7071L14.9056 16.3199C13.551 17.3729 11.8487 18 10 18C5.58172 18 2 14.4183 2 10Z" fill="currentColor"/>
+</svg>
+
+Search
+</div> <kbd class="astro-3ef6ksr2">⌘ K</kbd> </button> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="1mqsQx" prefix="r7" component-url="/docs/_astro/SideNavLinks.DvUKw2ti.js" component-export="SideNavLinks" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;SideNavLinks&quot;,&quot;value&quot;:true}" await-children><!--$--><div class="nav-item call"><a href="https://app.daytona.io" target="_blank" class="nav__link" rel="noreferrer">Sign in</a></div><div class="nav-item github"><a href="https://github.com/daytonaio" target="_blank" class="nav__link" rel="noreferrer"><svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.86217 0C4.36603 0 0.724365 3.67055 0.724365 8.20235C0.724365 11.8319 3.05381 14.8975 6.28859 15.9843C6.69548 16.0561 6.84807 15.81 6.84807 15.5947C6.84807 15.3999 6.83789 14.754 6.83789 14.067C4.79327 14.4464 4.26431 13.5646 4.10156 13.1033C4.01001 12.8674 3.61329 12.1395 3.26743 11.9447C2.98261 11.7909 2.57572 11.4115 3.25726 11.4013C3.89811 11.391 4.35586 11.9959 4.50845 12.242C5.24085 13.4826 6.41066 13.134 6.87858 12.9187C6.94979 12.3856 7.16341 12.0267 7.39737 11.8216C5.58671 11.6166 3.69467 10.9091 3.69467 7.77173C3.69467 6.87972 4.01001 6.14151 4.52879 5.56735C4.44741 5.36229 4.16259 4.52155 4.61017 3.39372C4.61017 3.39372 5.29171 3.17841 6.84807 4.23446C7.49909 4.04991 8.19081 3.95763 8.88252 3.95763C9.57423 3.95763 10.2659 4.04991 10.917 4.23446C12.4733 3.16816 13.1549 3.39372 13.1549 3.39372C13.6024 4.52155 13.3176 5.36229 13.2362 5.56735C13.755 6.14151 14.0704 6.86947 14.0704 7.77173C14.0704 10.9194 12.1682 11.6166 10.3575 11.8216C10.6525 12.078 10.9068 12.5701 10.9068 13.3391C10.9068 14.4361 10.8966 15.3179 10.8966 15.5947C10.8966 15.81 11.0492 16.0664 11.4561 15.9843C14.6705 14.8975 17 11.8216 17 8.20235C17 3.67055 13.3583 0 8.86217 0Z"></path></svg></a></div><!--/$--><!--astro:end--></astro-island> </div> </nav> <nav class="mobile-navigation astro-3ef6ksr2"> <div class="blur-section astro-3ef6ksr2"> <a href="/docs" aria-label="Daytona" class="daytona-logo blur-section astro-3ef6ksr2"> <svg viewBox="0 0 117 26">
+  <path
+    fill="currentColor"
+    d="M1.412 17.375h9.666v3.048H1.412ZM14.39 6.707h11.046v3.048H14.39Zm-5.799.94L16.792.103l2.343 2.156-8.2 7.543Z"
+  />
+  <path
+    fill="currentColor"
+    d="M8.642 15.267 2.343 9.473 0 11.628l6.298 5.794Zm8.285 4.263-6.639 6.107-2.344-2.155 6.64-6.107Zm-.051-7.619 7.42 6.825 2.343-2.156-7.42-6.825Zm-8.285-7.49v7.366H5.277V4.421Z"
+  />
+  <path
+    fill="currentColor"
+    d="M20.19 15.089v9.144h-3.313v-9.144ZM34.859 20.956h3.982c2.252.032 3.945-.084 5.149-.56q1.832-.738 2.579-2.454.774-1.715.774-4.955c0-2.001-.215-3.661-.645-4.789q-.645-1.69-2.192-2.501-1.522-.834-4.334-1.096a27 27 0 0 0-2.501-.119c-.809-.016-1.768 0-2.812 0Zm7.867-2.847q-.929.548-2.579.643-.49.048-1.058.024-.684-.031-1.367-.071V6.865q1.084 0 2.373.119 1.728.191 2.657.763.928.571 1.316 1.762.386 1.167.386 3.288 0 2.24-.412 3.502-.387 1.238-1.316 1.81m7.087 2.644q.98.334 2.76.334 1.573 0 2.399-.357.825-.382 1.521-1.382h.207v1.62h2.527v-8.433q0-1.74-.49-2.668-.49-.953-1.676-1.334-1.16-.405-3.302-.405-2.115 0-3.276.357-1.134.333-1.599 1.167c-.309.54-.517 1.32-.517 2.335h2.864q0-1 .516-1.358.542-.357 2.012-.358 1.11 0 1.728.215.62.214.877.691.258.476.258 1.358v.333H54.43q-2.502 0-3.869.405-1.367.382-1.935 1.358-.567.953-.567 2.692 0 1.477.387 2.287.413.81 1.367 1.143m5.391-2.215q-.723.357-2.09.357-1.34 0-1.831-.381-.49-.38-.49-1.405 0-.834.284-1.263.283-.453.928-.643.672-.19 1.883-.215l2.708-.024q-.051 1.55-.36 2.383-.31.834-1.032 1.191m27.199 1.977q1.316.572 3.74.572 2.398 0 3.714-.572 1.315-.596 1.857-1.953.568-1.383.568-3.931 0-2.572-.568-3.955-.542-1.382-1.857-1.953-1.29-.595-3.714-.595t-3.74.595q-1.315.572-1.857 1.953-.542 1.383-.542 3.955 0 2.548.542 3.931.541 1.381 1.857 1.953m5.778-2.001q-.697.381-2.038.381t-2.063-.381-1.032-1.286-.31-2.597q0-1.715.31-2.62.309-.93 1.032-1.311.722-.405 2.063-.405 1.34 0 2.038.405.722.382 1.031 1.311.31.905.31 2.62 0 1.691-.31 2.597t-1.031 1.286M93.228 8.245h2.76V10.2h.207q.645-1.215 1.444-1.644.826-.429 2.373-.428 1.858 0 2.863.452 1.006.429 1.445 1.453.438 1.025.438 2.93v8.005h-2.76v-8.052q0-.977-.232-1.525a1.35 1.35 0 0 0-.799-.762q-.568-.215-1.625-.215-1.316 0-2.038.358-.697.357-1.006 1.215-.31.857-.31 2.429v6.552h-2.76zM107.585 20.753q.981.334 2.76.334 1.574 0 2.399-.357.826-.382 1.522-1.382h.206v1.62H117v-8.433q0-1.74-.49-2.668-.49-.953-1.677-1.334-1.16-.405-3.301-.405-2.115 0-3.276.357-1.136.333-1.599 1.167c-.31.54-.459 1.224-.459 2.335h2.806q0-1 .516-1.358.542-.357 2.012-.358 1.109 0 1.728.215.62.214.877.691.258.476.258 1.358v.333h-2.193q-2.501 0-3.869.405-1.367.382-1.934 1.358-.568.953-.568 2.692 0 1.477.387 2.287.413.81 1.367 1.143m5.391-2.215q-.722.357-2.089.357-1.341 0-1.831-.381-.49-.38-.49-1.405 0-.834.283-1.263.284-.453.929-.643.67-.19 1.883-.215l2.708-.024q-.052 1.55-.361 2.383-.309.834-1.032 1.191M71.238 8.219h-2.657l-2.609 10.464h-.949L62.518 8.219h-2.61l2.117 9.904c.347 1.625 1.887 2.797 3.676 2.797l-.564 1.628c-.271.647-.377 1.319-1.745 1.319h-1.709v2.064l3.167.03c.955-.015 2.156-.654 3.048-3.413Zm3.901 12.35q.912.431 2.683.431h1.585v-2.18h-.726q-1.041 0-1.563-.216-.52-.215-.703-.622-.156-.432-.156-1.222v-6.42h3.148V8.231h-3.148V5.548h-2.527v2.683h-1.247l-.469 2.109h1.612v6.516q0 1.533.313 2.419.313.862 1.198 1.294"
+  />
+</svg>
+ </a> </div> <p id="search-icon-mobile" class="search-click astro-3ef6ksr2"> <svg width="20" height="20" viewBox="0 0 24 24" fill=""none"" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 4C6.68629 4 4 6.68629 4 10C4 13.3137 6.68629 16 10 16C13.3137 16 16 13.3137 16 10C16 6.68629 13.3137 4 10 4ZM2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10C18 11.8487 17.3729 13.551 16.3199 14.9056L21.7071 20.2929C22.0976 20.6834 22.0976 21.3166 21.7071 21.7071C21.3166 22.0976 20.6834 22.0976 20.2929 21.7071L14.9056 16.3199C13.551 17.3729 11.8487 18 10 18C5.58172 18 2 14.4183 2 10Z" fill="currentColor"/>
+</svg>
+ </p> </nav> </header> <astro-island uid="Am5m8" prefix="r8" component-url="/docs/_astro/Search.BLL_l4mj.js" component-export="default" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Search&quot;,&quot;value&quot;:true}" await-children><!--$--><!--/$--><!--astro:end--></astro-island> <script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).only=e;window.dispatchEvent(new Event("astro:only"));})();</script><astro-island uid="Z2Fbm0" component-url="/docs/_astro/DocSearchSidepanel.9mOYdddv.js" component-export="default" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;class&quot;:[0,&quot;astro-3ef6ksr2&quot;]}" ssr client="only" opts="{&quot;name&quot;:&quot;DocSearchSidepanel&quot;,&quot;value&quot;:&quot;react&quot;}"></astro-island></div> <div class="grid-template astro-4toy2ex6"> <nav class="sidebar astro-4toy2ex6" aria-label="Main"> <starlight-menu-button class="astro-wydc5iyk"> <div id="blur-overlay" class="astro-wydc5iyk"></div> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="astro-wydc5iyk"> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="menu">
+<path id="Icon" d="M2.87964 4.79991C2.87964 4.44645 3.16618 4.15991 3.51964 4.15991H12.4796C12.8331 4.15991 13.1196 4.44645 13.1196 4.79991C13.1196 5.15337 12.8331 5.43991 12.4796 5.43991H3.51964C3.16618 5.43991 2.87964 5.15337 2.87964 4.79991ZM2.87964 7.99991C2.87964 7.64645 3.16618 7.35991 3.51964 7.35991H12.4796C12.8331 7.35991 13.1196 7.64645 13.1196 7.99991C13.1196 8.35337 12.8331 8.63991 12.4796 8.63991H3.51964C3.16618 8.63991 2.87964 8.35337 2.87964 7.99991ZM2.87964 11.1999C2.87964 10.8464 3.16618 10.5599 3.51964 10.5599H12.4796C12.8331 10.5599 13.1196 10.8464 13.1196 11.1999C13.1196 11.5534 12.8331 11.8399 12.4796 11.8399H3.51964C3.16618 11.8399 2.87964 11.5534 2.87964 11.1999Z" fill="white"/>
+</g>
+</svg>
+ <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="close">
+<path id="Icon" d="M3.52861 3.52864C3.78896 3.26829 4.21107 3.26829 4.47141 3.52864L8.00001 7.05723L11.5286 3.52864C11.789 3.26829 12.2111 3.26829 12.4714 3.52864C12.7318 3.78899 12.7318 4.2111 12.4714 4.47145L8.94282 8.00004L12.4714 11.5286C12.7318 11.789 12.7318 12.2111 12.4714 12.4714C12.2111 12.7318 11.789 12.7318 11.5286 12.4714L8.00001 8.94285L4.47141 12.4714C4.21107 12.7318 3.78896 12.7318 3.52861 12.4714C3.26826 12.2111 3.26826 11.789 3.52861 11.5286L7.0572 8.00004L3.52861 4.47145C3.26826 4.2111 3.26826 3.78899 3.52861 3.52864Z" fill="white"/>
+</g>
+</svg>
+ </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{btn=this.querySelector("button");constructor(){super(),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-4toy2ex6"> <div class="sidebar-content sl-flex astro-4toy2ex6"> <!-- Pre-render script to set initial states --><script>(function(){const sublist = [];
+
+  // Create a global object to store initial states
+  window.sidebarStates = window.sidebarStates || {}
+  try {
+    // Get all sidebar states from localStorage
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith('sidebar-')) {
+        const groupId = key.replace('sidebar-', '')
+        window.sidebarStates[groupId] = localStorage.getItem(key) === 'true'
+      }
+    })
+  } catch (e) {
+    console.error('Failed to access localStorage:', e)
+  }
+})();</script> <ul class="top-level astro-z2zdus5w">  </ul> <script type="module">const o=()=>{document.querySelectorAll("details.is-collapsible").forEach(e=>{const t=e.getAttribute("data-group-id");t&&e.addEventListener("toggle",()=>{localStorage.setItem(`sidebar-${t}`,e.open.toString()),window.sidebarStates[t]=e.open})})};document.addEventListener("astro:page-load",o);o();</script> <div class="navbar-links astro-ssfzsv2f"> <details class="mobile-dropdown astro-ssfzsv2f" open> <summary class="active astro-ssfzsv2f"> References <svg class="chevron astro-ssfzsv2f" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="astro-ssfzsv2f"></path> </svg> </summary> <div class="mobile-dropdown-menu astro-ssfzsv2f"> <a href="/docs/en/typescript-sdk" class="astro-ssfzsv2f"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> TypeScript SDK </a> <a href="/docs/en/python-sdk" class="astro-ssfzsv2f"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> Python SDK </a> <a href="/docs/en/ruby-sdk" class="astro-ssfzsv2f"> <svg width="16" height="16.5" viewBox="0 0 16.5 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.7" fill="none">
+    <!-- Main Cube Outline (Scaled Up Slightly More) -->
+    <polygon points="1,4 8,0.5 15,4 15,12 8,15.5 1,12"/>
+    <!-- Top Face (Clean) -->
+    <line x1="1" y1="4" x2="8" y2="7.5"/>
+    <line x1="8" y1="7.5" x2="15" y2="4"/>
+    <!-- Side Faces -->
+    <line x1="1" y1="4" x2="1" y2="12"/>
+    <line x1="15" y1="4" x2="15" y2="12"/>
+    <!-- Vertical Edge in the Center -->
+    <line x1="8" y1="7.5" x2="8" y2="15.5"/>
+  </g>
+</svg> Ruby SDK </a> <a href="/docs/en/tools/api" class="astro-ssfzsv2f"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M1.75 1h12.5c.966 0 1.75.784 1.75 1.75v4c0 .372-.116.717-.314 1 .198.283.314.628.314 1v4a1.75 1.75 0 0 1-1.75 1.75H1.75A1.75 1.75 0 0 1 0 12.75v-4c0-.358.109-.707.314-1a1.739 1.739 0 0 1-.314-1v-4C0 1.784.784 1 1.75 1ZM1.5 2.75v4c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-4a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Zm.25 5.75a.25.25 0 0 0-.25.25v4c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-4a.25.25 0 0 0-.25-.25ZM7 4.75A.75.75 0 0 1 7.75 4h4.5a.75.75 0 0 1 0 1.5h-4.5A.75.75 0 0 1 7 4.75ZM7.75 10h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM3 4.75A.75.75 0 0 1 3.75 4h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 4.75ZM3.75 10h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path></svg> API </a> <a href="/docs/en/tools/cli" class="active astro-ssfzsv2f"> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="terminal">
+<path id="Icon" fill-rule="evenodd" clip-rule="evenodd" d="M0 2.75C0 1.7835 0.783502 1 1.75 1H14.25C15.2165 1 16 1.7835 16 2.75V13.25C16 14.2165 15.2165 15 14.25 15H1.75C0.783501 15 0 14.2165 0 13.25V2.75ZM1.75 2.5C1.61193 2.5 1.5 2.61193 1.5 2.75V13.25C1.5 13.3881 1.61193 13.5 1.75 13.5H14.25C14.3881 13.5 14.5 13.3881 14.5 13.25V2.75C14.5 2.61193 14.3881 2.5 14.25 2.5H1.75ZM7.25001 7.99999C7.25001 8.19891 7.17099 8.38968 7.03034 8.53033L4.78034 10.7803C4.48745 11.0732 4.01257 11.0732 3.71968 10.7803C3.42679 10.4874 3.42679 10.0126 3.71968 9.71967L5.43934 8.00001L3.71969 6.2804C3.42679 5.98751 3.42678 5.51263 3.71967 5.21974C4.01256 4.92684 4.48743 4.92683 4.78033 5.21972L7.03033 7.46966C7.17099 7.61031 7.25001 7.80108 7.25001 7.99999ZM8.75 9.5C8.33579 9.5 8 9.83579 8 10.25C8 10.6642 8.33579 11 8.75 11H11.75C12.1642 11 12.5 10.6642 12.5 10.25C12.5 9.83579 12.1642 9.5 11.75 9.5H8.75Z" fill="white"/>
+</g>
+</svg>
+ CLI </a> </div> </details> <a href="/docs/en/guides" class="astro-ssfzsv2f">Guides</a> </div> <div class="mobile-nav-btn nav__items_side_menu astro-ssfzsv2f"> <astro-island uid="1mqsQx" prefix="r9" component-url="/docs/_astro/SideNavLinks.DvUKw2ti.js" component-export="SideNavLinks" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;SideNavLinks&quot;,&quot;value&quot;:true}" await-children><!--$--><div class="nav-item call"><a href="https://app.daytona.io" target="_blank" class="nav__link" rel="noreferrer">Sign in</a></div><div class="nav-item github"><a href="https://github.com/daytonaio" target="_blank" class="nav__link" rel="noreferrer"><svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.86217 0C4.36603 0 0.724365 3.67055 0.724365 8.20235C0.724365 11.8319 3.05381 14.8975 6.28859 15.9843C6.69548 16.0561 6.84807 15.81 6.84807 15.5947C6.84807 15.3999 6.83789 14.754 6.83789 14.067C4.79327 14.4464 4.26431 13.5646 4.10156 13.1033C4.01001 12.8674 3.61329 12.1395 3.26743 11.9447C2.98261 11.7909 2.57572 11.4115 3.25726 11.4013C3.89811 11.391 4.35586 11.9959 4.50845 12.242C5.24085 13.4826 6.41066 13.134 6.87858 12.9187C6.94979 12.3856 7.16341 12.0267 7.39737 11.8216C5.58671 11.6166 3.69467 10.9091 3.69467 7.77173C3.69467 6.87972 4.01001 6.14151 4.52879 5.56735C4.44741 5.36229 4.16259 4.52155 4.61017 3.39372C4.61017 3.39372 5.29171 3.17841 6.84807 4.23446C7.49909 4.04991 8.19081 3.95763 8.88252 3.95763C9.57423 3.95763 10.2659 4.04991 10.917 4.23446C12.4733 3.16816 13.1549 3.39372 13.1549 3.39372C13.6024 4.52155 13.3176 5.36229 13.2362 5.56735C13.755 6.14151 14.0704 6.86947 14.0704 7.77173C14.0704 10.9194 12.1682 11.6166 10.3575 11.8216C10.6525 12.078 10.9068 12.5701 10.9068 13.3391C10.9068 14.4361 10.8966 15.3179 10.8966 15.5947C10.8966 15.81 11.0492 16.0664 11.4561 15.9843C14.6705 14.8975 17 11.8216 17 8.20235C17 3.67055 13.3583 0 8.86217 0Z"></path></svg></a></div><!--/$--><!--astro:end--></astro-island> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="main-pane-wrapper  astro-2hkjwgzv"> <aside class="right-sidebar-container astro-2hkjwgzv"> <div class="right-sidebar astro-2hkjwgzv"> <div class="right-sidebar-panel astro-rl4sue7z"><div class="sl-container astro-rl4sue7z"><starlight-toc data-min-h="2" data-max-h="4"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page" class="table-of-contents-title">
+# Contents</h2><ul class="astro-lbtmlupc" style="--depth: 0;"> <li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#_top" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#installation" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">Installation</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#update" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">Update</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-archive" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona archive</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-autocomplete" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona autocomplete</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-create" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona create</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-delete" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona delete</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-docs" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona docs</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-exec" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona exec</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-info" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona info</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-list" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona list</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-login" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona login</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-logout" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona logout</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-mcp" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona mcp</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-mcp-config" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona mcp config</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-mcp-init" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona mcp init</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-mcp-start" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona mcp start</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-organization" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona organization</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-organization-create" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona organization create</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-organization-delete" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona organization delete</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-organization-list" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona organization list</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-organization-use" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona organization use</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-preview-url" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona preview-url</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-snapshot" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona snapshot</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-snapshot-create" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona snapshot create</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-snapshot-delete" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona snapshot delete</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-snapshot-list" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona snapshot list</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-snapshot-push" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona snapshot push</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-ssh" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona ssh</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-start" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona start</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-stop" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona stop</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-version" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona version</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-volume" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona volume</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-volume-create" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona volume create</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-volume-delete" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona volume delete</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-volume-get" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona volume get</span> </a>  </li><li class="astro-lbtmlupc" style="--depth: 0;"> <a href="#daytona-volume-list" style="padding-left: 0px;; --depth: 0;" class="astro-lbtmlupc"> <span class="astro-lbtmlupc" style="--depth: 0;">daytona volume list</span> </a>  </li> </ul></nav></starlight-toc><script type="module">const f="_top";class H extends HTMLElement{_current=this.querySelector('a[aria-current="true"]');minH=parseInt(this.dataset.minH||"2",10);maxH=parseInt(this.dataset.maxH||"3",10);set current(e){e!==this._current&&(this._current&&this._current.removeAttribute("aria-current"),e.setAttribute("aria-current","true"),this._current=e)}constructor(){super();const e=[...this.querySelectorAll("a")],s=t=>{if(t instanceof HTMLHeadingElement){if(t.id===f)return!0;const o=t.tagName[1];if(o){const n=parseInt(o,10);if(n>=this.minH&&n<=this.maxH)return!0}}return!1},r=t=>{if(!t)return null;const o=t;for(;t;){if(s(t))return t;for(t=t.previousElementSibling;t?.lastElementChild;)t=t.lastElementChild;const n=r(t);if(n)return n}return r(o.parentElement)},c=t=>{for(const{isIntersecting:o,target:n}of t){if(!o)continue;const m=r(n);if(!m)continue;const l=e.find(g=>g.hash==="#"+encodeURIComponent(m.id));if(l){this.current=l;break}}},a=document.querySelectorAll("main [id], main [id] ~ *, main .content > *");let i;const u=()=>{i&&i.disconnect(),i=new IntersectionObserver(c,{rootMargin:this.getRootMargin()}),a.forEach(t=>i.observe(t))};u();const d=window.requestIdleCallback||(t=>setTimeout(t,1));let h;window.addEventListener("resize",()=>{i&&i.disconnect(),clearTimeout(h),h=setTimeout(()=>d(u),200)})}getRootMargin(){const e=document.querySelector("header")?.getBoundingClientRect().height||0,s=this.querySelector("summary")?.getBoundingClientRect().height||0,r=e+s+32,c=r+24,a=document.documentElement.clientHeight;return`-${r}px 0% ${c-a}px`}}customElements.define("starlight-toc",H);</script></div></div> </div> </aside> <div class="main-pane astro-2hkjwgzv">  <main data-pagefind-body class="astro-w623qqq5" lang="en" dir="ltr">    <div class="content-panel astro-zcendh45"> <div class="sl-container astro-zcendh45"> <h1 id="_top" class="astro-guvttfii">CLI</h1><div class="title-actions astro-guvttfii"> <astro-island uid="XabmT" prefix="r12" component-url="/docs/_astro/CopyButton.BqhTrrRa.js" component-export="CopyButton" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;value&quot;:[0,&quot;import { TabItem, Tabs } from \&quot;@astrojs/starlight/components\&quot;;\nimport Aside from \&quot;@components/Aside.astro\&quot;;\nimport Label from \&quot;@components/Label.astro\&quot;;\n\nDaytona provides command-line access to core features for interacting with Daytona Sandboxes, including managing their lifecycle, snapshots, and more.\n\nThe CLI reference lists all commands supported by the `daytona` command-line tool, complete with a description of their behavior, and any supported flags.\nYou can access this documentation on a per-command basis by appending the `--help`/`-h` flag when invoking `daytona`.\n\n## Installation\n\nInstall the Daytona CLI to interact with Daytona sandboxes from the command line.\n\n&lt;Tabs syncKey=\&quot;language\&quot;&gt;\n&lt;TabItem label=\&quot;Mac/Linux\&quot;&gt;\n\n  ```bash\n  brew install daytonaio/cli/daytona\n  ```\n\n&lt;/TabItem&gt;\n&lt;TabItem label=\&quot;Windows\&quot;&gt;\n\n  ```bash\n  powershell -Command \&quot;irm https://get.daytona.io/windows | iex\&quot;\n  ```\n\n&lt;/TabItem&gt;\n&lt;/Tabs&gt;\n\nAfter installing the Daytona CLI, use the `daytona` command to interact with Daytona Sandboxes from the command line.\n\n## Update\n\nTo update the Daytona CLI to the latest version:\n\n&lt;Tabs syncKey=\&quot;language\&quot;&gt;\n&lt;TabItem label=\&quot;Mac/Linux\&quot;&gt;\n\n```bash\nbrew upgrade daytonaio/cli/daytona\n```\n\n&lt;/TabItem&gt;\n&lt;TabItem label=\&quot;Windows\&quot;&gt;\n\n```bash\npowershell -Command \&quot;irm https://get.daytona.io/windows | iex\&quot;\n```\n\n&lt;/TabItem&gt;\n&lt;/Tabs&gt;\n\n## daytona\nDaytona CLI\n\n```shell\ndaytona [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n| `--version` | `-v` | Display the version of Daytona |\n\n\n## daytona archive\nArchive a sandbox\n\n```shell\ndaytona archive [SANDBOX_ID] | [SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona autocomplete\nAdds a completion script for your shell environment\n\n```shell\ndaytona autocomplete [bash|zsh|fish|powershell] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n&lt;Aside type=\&quot;note\&quot;&gt;\nIf using bash shell environment, make sure you have bash-completion installed in order to get full autocompletion functionality.\nLinux Installation: ```sudo apt-get install bash-completion```\nmacOS Installation: ```brew install bash-completion```\n&lt;/Aside&gt;\n\n## daytona create\nCreate a new sandbox\n\n```shell\ndaytona create [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--auto-archive` |  | Auto-archive interval in minutes (0 means the maximum interval will be used) |\n| `--auto-delete` |  | Auto-delete interval in minutes (negative value means disabled, 0 means delete immediately upon stopping) |\n| `--auto-stop` |  | Auto-stop interval in minutes (0 means disabled) |\n| `--class` |  | Sandbox class type (small, medium, large) |\n| `--context` | `-c` | Files or directories to include in the build context (can be specified multiple times) |\n| `--cpu` |  | CPU cores allocated to the sandbox |\n| `--disk` |  | Disk space allocated to the sandbox in GB |\n| `--dockerfile` | `-f` | Path to Dockerfile for Sandbox snapshot |\n| `--env` | `-e` | Environment variables (format: KEY=VALUE) |\n| `--gpu` |  | GPU units allocated to the sandbox |\n| `--label` | `-l` | Labels (format: KEY=VALUE) |\n| `--memory` |  | Memory allocated to the sandbox in MB |\n| `--name` |  | Name of the sandbox |\n| `--network-allow-list` |  | Comma-separated list of allowed CIDR network addresses for the sandbox |\n| `--network-block-all` |  | Whether to block all network access for the sandbox |\n| `--public` |  | Make sandbox publicly accessible |\n| `--snapshot` |  | Snapshot to use for the sandbox |\n| `--target` |  | Target region (eu, us) |\n| `--user` |  | User associated with the sandbox |\n| `--volume` | `-v` | Volumes to mount (format: VOLUME_NAME:MOUNT_PATH) |\n| `--help` |  | help for daytona |\n\n\n## daytona delete\nDelete a sandbox\n\n```shell\ndaytona delete [SANDBOX_ID] | [SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--all` | `-a` | Delete all sandboxes |\n| `--help` |  | help for daytona |\n\n\n## daytona docs\nOpens the Daytona documentation in your default browser.\n\n```shell\ndaytona docs [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona exec\nExecute a command in a sandbox\n\n```shell\ndaytona exec [SANDBOX_ID | SANDBOX_NAME] -- [COMMAND] [ARGS...] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--cwd` |  | Working directory for command execution |\n| `--timeout` |  | Command timeout in seconds (0 for no timeout) |\n| `--help` |  | help for daytona |\n\n\n## daytona info\nGet sandbox info\n\n```shell\ndaytona info [SANDBOX_ID] | [SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--format` | `-f` | Output format. Must be one of (yaml, json) |\n| `--help` |  | help for daytona |\n\n\n## daytona list\nList sandboxes\n\n```shell\ndaytona list [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--format` | `-f` | Output format. Must be one of (yaml, json) |\n| `--limit` | `-l` | Maximum number of items per page |\n| `--page` | `-p` | Page number for pagination (starting from 1) |\n| `--help` |  | help for daytona |\n\n\n## daytona login\nLog in to Daytona\n\n```shell\ndaytona login [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--api-key` |  | API key to use for authentication |\n| `--help` |  | help for daytona |\n\n\n## daytona logout\nLogout from Daytona\n\n```shell\ndaytona logout [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona mcp\nManage Daytona MCP Server\n\n```shell\ndaytona mcp [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona mcp config\nOutputs JSON configuration for Daytona MCP Server\n\n```shell\ndaytona mcp config [AGENT_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona mcp init\nInitialize Daytona MCP Server with an agent (currently supported: claude, windsurf, cursor)\n\n\n```shell\ndaytona mcp init [AGENT_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona mcp start\nStart Daytona MCP Server\n\n```shell\ndaytona mcp start [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona organization\nManage Daytona organizations\n\n```shell\ndaytona organization [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona organization create\nCreate a new organization and set it as active\n\n```shell\ndaytona organization create [ORGANIZATION_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona organization delete\nDelete an organization\n\n```shell\ndaytona organization delete [ORGANIZATION] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona organization list\nList all organizations\n\n```shell\ndaytona organization list [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--format` | `-f` | Output format. Must be one of (yaml, json) |\n| `--help` |  | help for daytona |\n\n\n## daytona organization use\nSet active organization\n\n```shell\ndaytona organization use [ORGANIZATION] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona preview-url\nGet signed preview URL for a sandbox port\n\n```shell\ndaytona preview-url [SANDBOX_ID | SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--expires` |  | URL expiration time in seconds |\n| `--port` | `-p` | Port number to get preview URL for (required) |\n| `--help` |  | help for daytona |\n\n\n## daytona snapshot\nManage Daytona snapshots\n\n```shell\ndaytona snapshot [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona snapshot create\nCreate a snapshot\n\n```shell\ndaytona snapshot create [SNAPSHOT] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--context` | `-c` | Files or directories to include in the build context (can be specified multiple times). If not provided, context will be automatically determined from COPY/ADD commands in the Dockerfile |\n| `--cpu` |  | CPU cores that will be allocated to the underlying sandboxes (default: 1) |\n| `--disk` |  | Disk space that will be allocated to the underlying sandboxes in GB (default: 3) |\n| `--dockerfile` | `-f` | Path to Dockerfile to build |\n| `--entrypoint` | `-e` | The entrypoint command for the snapshot |\n| `--image` | `-i` | The image name for the snapshot |\n| `--memory` |  | Memory that will be allocated to the underlying sandboxes in GB (default: 1) |\n| `--region` |  | ID of the region where the snapshot will be available (defaults to organization default region) |\n| `--help` |  | help for daytona |\n\n\n## daytona snapshot delete\nDelete a snapshot\n\n```shell\ndaytona snapshot delete [SNAPSHOT_ID] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--all` | `-a` | Delete all snapshots |\n| `--help` |  | help for daytona |\n\n\n## daytona snapshot list\nList all snapshots\n\n```shell\ndaytona snapshot list [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--format` | `-f` | Output format. Must be one of (yaml, json) |\n| `--limit` | `-l` | Maximum number of items per page |\n| `--page` | `-p` | Page number for pagination (starting from 1) |\n| `--help` |  | help for daytona |\n\n\n## daytona snapshot push\nPush local snapshot\n\n```shell\ndaytona snapshot push [SNAPSHOT] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--cpu` |  | CPU cores that will be allocated to the underlying sandboxes (default: 1) |\n| `--disk` |  | Disk space that will be allocated to the underlying sandboxes in GB (default: 3) |\n| `--entrypoint` | `-e` | The entrypoint command for the image |\n| `--memory` |  | Memory that will be allocated to the underlying sandboxes in GB (default: 1) |\n| `--name` | `-n` | Specify the Snapshot name |\n| `--region` |  | ID of the region where the snapshot will be available (defaults to organization default region) |\n| `--help` |  | help for daytona |\n\n\n## daytona ssh\nSSH into a sandbox\n\n```shell\ndaytona ssh [SANDBOX_ID] | [SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--expires` |  | SSH access token expiration time in minutes (defaults to 24 hours) |\n| `--help` |  | help for daytona |\n\n\n## daytona start\nStart a sandbox\n\n```shell\ndaytona start [SANDBOX_ID] | [SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona stop\nStop a sandbox\n\n```shell\ndaytona stop [SANDBOX_ID] | [SANDBOX_NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona version\nPrint the version number\n\n```shell\ndaytona version [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona volume\nManage Daytona volumes\n\n```shell\ndaytona volume [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona volume create\nCreate a volume\n\n```shell\ndaytona volume create [NAME] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--size` | `-s` | Size of the volume in GB |\n| `--help` |  | help for daytona |\n\n\n## daytona volume delete\nDelete a volume\n\n```shell\ndaytona volume delete [VOLUME_ID] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--help` |  | help for daytona |\n\n\n## daytona volume get\nGet volume details\n\n```shell\ndaytona volume get [VOLUME_ID] [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--format` | `-f` | Output format. Must be one of (yaml, json) |\n| `--help` |  | help for daytona |\n\n\n## daytona volume list\nList all volumes\n\n```shell\ndaytona volume list [flags]\n```\n\n__Flags__\n| Long | Short | Description |\n| :--- | :---- | :---------- |\n| `--format` | `-f` | Output format. Must be one of (yaml, json) |\n| `--help` |  | help for daytona |&quot;],&quot;variant&quot;:[0,&quot;ghost&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;CopyButton&quot;,&quot;value&quot;:true}" await-children><button class="_button_a75ro_1 _ghost_a75ro_18" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true" style="opacity:1;transform:none"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><astro-slot>Copy for LLM</astro-slot></button><!--astro:end--></astro-island> <astro-island uid="177fIF" prefix="r13" component-url="/docs/_astro/LinkButton.D9lN8QSG.js" component-export="LinkButton" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;href&quot;:[0,&quot;https://www.daytona.io/docs/en/tools/cli.md&quot;],&quot;target&quot;:[0,&quot;_blank&quot;],&quot;variant&quot;:[0,&quot;ghost&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;LinkButton&quot;,&quot;value&quot;:true}" await-children><a class="_button_a75ro_1 _ghost_a75ro_18" href="https://www.daytona.io/docs/en/tools/cli.md" target="_blank"><astro-slot><svg stroke-linejoin="round" viewBox="0 0 22 16" height="16" width="16" class="astro-guvttfii"> <path fill-rule="evenodd" clip-rule="evenodd" d="M19.5 2.25H2.5C1.80964 2.25 1.25 2.80964 1.25 3.5V12.5C1.25 13.1904 1.80964 13.75 2.5 13.75H19.5C20.1904 13.75 20.75 13.1904 20.75 12.5V3.5C20.75 2.80964 20.1904 2.25 19.5 2.25ZM2.5 1C1.11929 1 0 2.11929 0 3.5V12.5C0 13.8807 1.11929 15 2.5 15H19.5C20.8807 15 22 13.8807 22 12.5V3.5C22 2.11929 20.8807 1 19.5 1H2.5ZM3 4.5H4H4.25H4.6899L4.98715 4.82428L7 7.02011L9.01285 4.82428L9.3101 4.5H9.75H10H11V5.5V11.5H9V7.79807L7.73715 9.17572L7 9.97989L6.26285 9.17572L5 7.79807V11.5H3V5.5V4.5ZM15 8V4.5H17V8H19.5L17 10.5L16 11.5L15 10.5L12.5 8H15Z" fill="currentColor" class="astro-guvttfii"></path> </svg>View as Markdown</astro-slot></a><!--astro:end--></astro-island>  <astro-island uid="16xjtM" prefix="r10" component-url="/docs/_astro/OpenPageDropdown.DqsU6p3O.js" component-export="OpenPageDropdown" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;locale&quot;:[0,&quot;en&quot;],&quot;url&quot;:[0,&quot;https://www.daytona.io/docs/en/tools/cli.md&quot;],&quot;className&quot;:[0,&quot;right astro-guvttfii&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;OpenPageDropdown&quot;,&quot;value&quot;:true}" await-children><!--$--><button type="button" id="radix-«r10R0»" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="_dropdownMenuTrigger_17ok3_1 right astro-guvttfii" aria-label="Open Page LLM Actions Menu">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><!--/$--><!--astro:end--></astro-island>  </div> </div> </div> <div class="content-panel astro-zcendh45"> <div class="sl-container astro-zcendh45"> <div class="markdown-content sl-markdown-content"> <p>Daytona provides command-line access to core features for interacting with Daytona Sandboxes, including managing their lifecycle, snapshots, and more.</p>
+<p>The CLI reference lists all commands supported by the <code dir="auto">daytona</code> command-line tool, complete with a description of their behavior, and any supported flags.
+You can access this documentation on a per-command basis by appending the <code dir="auto">--help</code>/<code dir="auto">-h</code> flag when invoking <code dir="auto">daytona</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="installation">Installation</h2><a class="sl-anchor-link" href="#installation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Installation”</span></a></div>
+<p>Install the Daytona CLI to interact with Daytona sandboxes from the command line.</p>
+<script>
+(() => {
+	class StarlightTabsRestore extends HTMLElement {
+		connectedCallback() {
+			const starlightTabs = this.closest('starlight-tabs');
+			if (!(starlightTabs instanceof HTMLElement) || typeof localStorage === 'undefined') return;
+			const syncKey = starlightTabs.dataset.syncKey;
+			if (!syncKey) return;
+			const label = localStorage.getItem(`starlight-synced-tabs__${syncKey}`);
+			if (!label) return;
+			const tabs = [...starlightTabs?.querySelectorAll('[role="tab"]')];
+			const tabIndexToRestore = tabs.findIndex(
+				(tab) => tab instanceof HTMLAnchorElement && tab.textContent?.trim() === label
+			);
+			const panels = starlightTabs?.querySelectorAll(':scope > [role="tabpanel"]');
+			const newTab = tabs[tabIndexToRestore];
+			const newPanel = panels[tabIndexToRestore];
+			if (tabIndexToRestore < 1 || !newTab || !newPanel) return;
+			tabs[0]?.setAttribute('aria-selected', 'false');
+			tabs[0]?.setAttribute('tabindex', '-1');
+			panels?.[0]?.setAttribute('hidden', 'true');
+			newTab.removeAttribute('tabindex');
+			newTab.setAttribute('aria-selected', 'true');
+			newPanel.removeAttribute('hidden');
+		}
+	}
+	customElements.define('starlight-tabs-restore', StarlightTabsRestore);
+})()
+</script><starlight-tabs data-sync-key="language" class="astro-ocj3eyge"> <div class="tablist-wrapper not-content astro-ocj3eyge"> <ul role="tablist" class="astro-ocj3eyge"> <li role="presentation" class="tab astro-ocj3eyge"> <a role="tab" href="#tab-panel-976" id="tab-976" aria-selected="true" tabindex="0" class="astro-ocj3eyge">  Mac/Linux </a> </li><li role="presentation" class="tab astro-ocj3eyge"> <a role="tab" href="#tab-panel-977" id="tab-977" aria-selected="false" tabindex="-1" class="astro-ocj3eyge">  Windows </a> </li> </ul> </div> <div id="tab-panel-976" aria-labelledby="tab-976" role="tabpanel"> <div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.snp28.css"><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">brew</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">install</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">daytonaio/cli/daytona</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="brew install daytonaio/cli/daytona"><div></div></button></div></figure></div> </div><div id="tab-panel-977" aria-labelledby="tab-977" role="tabpanel" hidden> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">powershell</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">-Command</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#FFFFFF;--1:#000000">"</span><span style="--0:#F1C40F;--1:#B3910B">irm https://get.daytona.io/windows | iex</span><span style="--0:#FFFFFF;--1:#000000">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="powershell -Command &#x22;irm https://get.daytona.io/windows | iex&#x22;"><div></div></button></div></figure></div> </div> <starlight-tabs-restore class="astro-ocj3eyge"></starlight-tabs-restore> </starlight-tabs>  <script type="module">class r extends HTMLElement{static#e=new Map;#t;#n="starlight-synced-tabs__";constructor(){super();const t=this.querySelector('[role="tablist"]');if(this.tabs=[...t.querySelectorAll('[role="tab"]')],this.panels=[...this.querySelectorAll(':scope > [role="tabpanel"]')],this.#t=this.dataset.syncKey,this.#t){const i=r.#e.get(this.#t)??[];i.push(this),r.#e.set(this.#t,i)}this.tabs.forEach((i,c)=>{i.addEventListener("click",e=>{e.preventDefault();const n=t.querySelector('[aria-selected="true"]');e.currentTarget!==n&&this.switchTab(e.currentTarget,c)}),i.addEventListener("keydown",e=>{const n=this.tabs.indexOf(e.currentTarget),s=e.key==="ArrowLeft"?n-1:e.key==="ArrowRight"?n+1:e.key==="Home"?0:e.key==="End"?this.tabs.length-1:null;s!==null&&this.tabs[s]&&(e.preventDefault(),this.switchTab(this.tabs[s],s))})})}switchTab(t,i,c=!0){if(!t)return;const e=c?this.getBoundingClientRect().top:0;this.tabs.forEach(s=>{s.setAttribute("aria-selected","false"),s.setAttribute("tabindex","-1")}),this.panels.forEach(s=>{s.hidden=!0});const n=this.panels[i];n&&(n.hidden=!1),t.removeAttribute("tabindex"),t.setAttribute("aria-selected","true"),c&&(t.focus(),r.#r(this,t),window.scrollTo({top:window.scrollY+(this.getBoundingClientRect().top-e),behavior:"instant"}))}#i(t){!this.#t||typeof localStorage>"u"||localStorage.setItem(this.#n+this.#t,t)}static#r(t,i){const c=t.#t,e=r.#s(i);if(!c||!e)return;const n=r.#e.get(c);if(n){for(const s of n){if(s===t)continue;const a=s.tabs.findIndex(o=>r.#s(o)===e);a!==-1&&s.switchTab(s.tabs[a],a,!1)}t.#i(e)}}static#s(t){return t.textContent?.trim()}}customElements.define("starlight-tabs",r);</script>
+<p>After installing the Daytona CLI, use the <code dir="auto">daytona</code> command to interact with Daytona Sandboxes from the command line.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="update">Update</h2><a class="sl-anchor-link" href="#update"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Update”</span></a></div>
+<p>To update the Daytona CLI to the latest version:</p>
+<starlight-tabs data-sync-key="language" class="astro-ocj3eyge"> <div class="tablist-wrapper not-content astro-ocj3eyge"> <ul role="tablist" class="astro-ocj3eyge"> <li role="presentation" class="tab astro-ocj3eyge"> <a role="tab" href="#tab-panel-978" id="tab-978" aria-selected="true" tabindex="0" class="astro-ocj3eyge">  Mac/Linux </a> </li><li role="presentation" class="tab astro-ocj3eyge"> <a role="tab" href="#tab-panel-979" id="tab-979" aria-selected="false" tabindex="-1" class="astro-ocj3eyge">  Windows </a> </li> </ul> </div> <div id="tab-panel-978" aria-labelledby="tab-978" role="tabpanel"> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">brew</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">upgrade</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">daytonaio/cli/daytona</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="brew upgrade daytonaio/cli/daytona"><div></div></button></div></figure></div> </div><div id="tab-panel-979" aria-labelledby="tab-979" role="tabpanel" hidden> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">powershell</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">-Command</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#FFFFFF;--1:#000000">"</span><span style="--0:#F1C40F;--1:#B3910B">irm https://get.daytona.io/windows | iex</span><span style="--0:#FFFFFF;--1:#000000">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="powershell -Command &#x22;irm https://get.daytona.io/windows | iex&#x22;"><div></div></button></div></figure></div> </div> <starlight-tabs-restore class="astro-ocj3eyge"></starlight-tabs-restore> </starlight-tabs>  
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona">daytona</h2><a class="sl-anchor-link" href="#daytona"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona”</span></a></div>
+<p>Daytona CLI</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr><tr><td align="left"><code dir="auto">--version</code></td><td align="left"><code dir="auto">-v</code></td><td align="left">Display the version of Daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-archive">daytona archive</h2><a class="sl-anchor-link" href="#daytona-archive"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona archive”</span></a></div>
+<p>Archive a sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">archive</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID] </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona archive [SANDBOX_ID] | [SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-autocomplete">daytona autocomplete</h2><a class="sl-anchor-link" href="#daytona-autocomplete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona autocomplete”</span></a></div>
+<p>Adds a completion script for your shell environment</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">autocomplete</span><span style="--0:#FFFFFF;--1:#000000"> [bash</span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#3498DB;--1:#3498DB">zsh</span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#3498DB;--1:#3498DB">fish</span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#3498DB;--1:#3498DB">powershell]</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona autocomplete [bash|zsh|fish|powershell] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<aside aria-label="note" class="starlight-aside starlight-aside--note"> <p class="starlight-aside__title" aria-hidden="true"> <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.50004 2.66665C5.55451 2.66665 3.16668 5.05448 3.16668 8.00001C3.16668 10.9455 5.55451 13.3334 8.50004 13.3334C11.4456 13.3334 13.8334 10.9455 13.8334 8.00001C13.8334 5.05448 11.4456 2.66665 8.50004 2.66665ZM1.83334 8.00001C1.83334 4.31809 4.81812 1.33331 8.50004 1.33331C12.1819 1.33331 15.1667 4.31809 15.1667 8.00001C15.1667 11.6819 12.1819 14.6667 8.50004 14.6667C4.81812 14.6667 1.83334 11.6819 1.83334 8.00001Z" fill="#3498DB"/>
+<path d="M8.50004 6.66667C8.86823 6.66667 9.16671 6.96514 9.16671 7.33334V11.3334C9.16671 11.7015 8.86823 12 8.50004 12C8.13184 12 7.83337 11.7015 7.83337 11.3334V7.33334C7.83337 6.96514 8.13184 6.66667 8.50004 6.66667Z" fill="#3498DB"/>
+<path d="M9.50004 4.99999C9.50004 5.55228 9.05232 6 8.50004 6C7.94775 6 7.50003 5.55228 7.50003 4.99999C7.50003 4.44771 7.94775 3.99999 8.50004 3.99999C9.05232 3.99999 9.50004 4.44771 9.50004 4.99999Z" fill="#3498DB"/>
+</svg>
+ note </p> <section class="starlight-aside__content"> <p>If using bash shell environment, make sure you have bash-completion installed in order to get full autocompletion functionality.
+Linux Installation: <code dir="auto">sudo apt-get install bash-completion</code>
+macOS Installation: <code dir="auto">brew install bash-completion</code></p> </section> </aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-create">daytona create</h2><a class="sl-anchor-link" href="#daytona-create"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona create”</span></a></div>
+<p>Create a new sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">create</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona create [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--auto-archive</code></td><td align="left"></td><td align="left">Auto-archive interval in minutes (0 means the maximum interval will be used)</td></tr><tr><td align="left"><code dir="auto">--auto-delete</code></td><td align="left"></td><td align="left">Auto-delete interval in minutes (negative value means disabled, 0 means delete immediately upon stopping)</td></tr><tr><td align="left"><code dir="auto">--auto-stop</code></td><td align="left"></td><td align="left">Auto-stop interval in minutes (0 means disabled)</td></tr><tr><td align="left"><code dir="auto">--class</code></td><td align="left"></td><td align="left">Sandbox class type (small, medium, large)</td></tr><tr><td align="left"><code dir="auto">--context</code></td><td align="left"><code dir="auto">-c</code></td><td align="left">Files or directories to include in the build context (can be specified multiple times)</td></tr><tr><td align="left"><code dir="auto">--cpu</code></td><td align="left"></td><td align="left">CPU cores allocated to the sandbox</td></tr><tr><td align="left"><code dir="auto">--disk</code></td><td align="left"></td><td align="left">Disk space allocated to the sandbox in GB</td></tr><tr><td align="left"><code dir="auto">--dockerfile</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Path to Dockerfile for Sandbox snapshot</td></tr><tr><td align="left"><code dir="auto">--env</code></td><td align="left"><code dir="auto">-e</code></td><td align="left">Environment variables (format: KEY=VALUE)</td></tr><tr><td align="left"><code dir="auto">--gpu</code></td><td align="left"></td><td align="left">GPU units allocated to the sandbox</td></tr><tr><td align="left"><code dir="auto">--label</code></td><td align="left"><code dir="auto">-l</code></td><td align="left">Labels (format: KEY=VALUE)</td></tr><tr><td align="left"><code dir="auto">--memory</code></td><td align="left"></td><td align="left">Memory allocated to the sandbox in MB</td></tr><tr><td align="left"><code dir="auto">--name</code></td><td align="left"></td><td align="left">Name of the sandbox</td></tr><tr><td align="left"><code dir="auto">--network-allow-list</code></td><td align="left"></td><td align="left">Comma-separated list of allowed CIDR network addresses for the sandbox</td></tr><tr><td align="left"><code dir="auto">--network-block-all</code></td><td align="left"></td><td align="left">Whether to block all network access for the sandbox</td></tr><tr><td align="left"><code dir="auto">--public</code></td><td align="left"></td><td align="left">Make sandbox publicly accessible</td></tr><tr><td align="left"><code dir="auto">--snapshot</code></td><td align="left"></td><td align="left">Snapshot to use for the sandbox</td></tr><tr><td align="left"><code dir="auto">--target</code></td><td align="left"></td><td align="left">Target region (eu, us)</td></tr><tr><td align="left"><code dir="auto">--user</code></td><td align="left"></td><td align="left">User associated with the sandbox</td></tr><tr><td align="left"><code dir="auto">--volume</code></td><td align="left"><code dir="auto">-v</code></td><td align="left">Volumes to mount (format: VOLUME_NAME:MOUNT_PATH)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-delete">daytona delete</h2><a class="sl-anchor-link" href="#daytona-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona delete”</span></a></div>
+<p>Delete a sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">delete</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID] </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona delete [SANDBOX_ID] | [SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--all</code></td><td align="left"><code dir="auto">-a</code></td><td align="left">Delete all sandboxes</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-docs">daytona docs</h2><a class="sl-anchor-link" href="#daytona-docs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona docs”</span></a></div>
+<p>Opens the Daytona documentation in your default browser.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">docs</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona docs [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-exec">daytona exec</h2><a class="sl-anchor-link" href="#daytona-exec"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona exec”</span></a></div>
+<p>Execute a command in a sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">exec</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#3498DB;--1:#3498DB">SANDBOX_NAME]</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">--</span><span style="--0:#FFFFFF;--1:#000000"> [COMMAND] [ARGS...] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona exec [SANDBOX_ID | SANDBOX_NAME] -- [COMMAND] [ARGS...] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--cwd</code></td><td align="left"></td><td align="left">Working directory for command execution</td></tr><tr><td align="left"><code dir="auto">--timeout</code></td><td align="left"></td><td align="left">Command timeout in seconds (0 for no timeout)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-info">daytona info</h2><a class="sl-anchor-link" href="#daytona-info"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona info”</span></a></div>
+<p>Get sandbox info</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">info</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID] </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona info [SANDBOX_ID] | [SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--format</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Output format. Must be one of (yaml, json)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-list">daytona list</h2><a class="sl-anchor-link" href="#daytona-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona list”</span></a></div>
+<p>List sandboxes</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">list</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona list [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--format</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Output format. Must be one of (yaml, json)</td></tr><tr><td align="left"><code dir="auto">--limit</code></td><td align="left"><code dir="auto">-l</code></td><td align="left">Maximum number of items per page</td></tr><tr><td align="left"><code dir="auto">--page</code></td><td align="left"><code dir="auto">-p</code></td><td align="left">Page number for pagination (starting from 1)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-login">daytona login</h2><a class="sl-anchor-link" href="#daytona-login"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona login”</span></a></div>
+<p>Log in to Daytona</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">login</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona login [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--api-key</code></td><td align="left"></td><td align="left">API key to use for authentication</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-logout">daytona logout</h2><a class="sl-anchor-link" href="#daytona-logout"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona logout”</span></a></div>
+<p>Logout from Daytona</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">logout</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona logout [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-mcp">daytona mcp</h2><a class="sl-anchor-link" href="#daytona-mcp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona mcp”</span></a></div>
+<p>Manage Daytona MCP Server</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">mcp</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona mcp [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-mcp-config">daytona mcp config</h2><a class="sl-anchor-link" href="#daytona-mcp-config"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona mcp config”</span></a></div>
+<p>Outputs JSON configuration for Daytona MCP Server</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">mcp</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">config</span><span style="--0:#FFFFFF;--1:#000000"> [AGENT_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona mcp config [AGENT_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-mcp-init">daytona mcp init</h2><a class="sl-anchor-link" href="#daytona-mcp-init"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona mcp init”</span></a></div>
+<p>Initialize Daytona MCP Server with an agent (currently supported: claude, windsurf, cursor)</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">mcp</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">init</span><span style="--0:#FFFFFF;--1:#000000"> [AGENT_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona mcp init [AGENT_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-mcp-start">daytona mcp start</h2><a class="sl-anchor-link" href="#daytona-mcp-start"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona mcp start”</span></a></div>
+<p>Start Daytona MCP Server</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">mcp</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">start</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona mcp start [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-organization">daytona organization</h2><a class="sl-anchor-link" href="#daytona-organization"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona organization”</span></a></div>
+<p>Manage Daytona organizations</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">organization</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona organization [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-organization-create">daytona organization create</h2><a class="sl-anchor-link" href="#daytona-organization-create"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona organization create”</span></a></div>
+<p>Create a new organization and set it as active</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">organization</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">create</span><span style="--0:#FFFFFF;--1:#000000"> [ORGANIZATION_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona organization create [ORGANIZATION_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-organization-delete">daytona organization delete</h2><a class="sl-anchor-link" href="#daytona-organization-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona organization delete”</span></a></div>
+<p>Delete an organization</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">organization</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">delete</span><span style="--0:#FFFFFF;--1:#000000"> [ORGANIZATION] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona organization delete [ORGANIZATION] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-organization-list">daytona organization list</h2><a class="sl-anchor-link" href="#daytona-organization-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona organization list”</span></a></div>
+<p>List all organizations</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">organization</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">list</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona organization list [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--format</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Output format. Must be one of (yaml, json)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-organization-use">daytona organization use</h2><a class="sl-anchor-link" href="#daytona-organization-use"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona organization use”</span></a></div>
+<p>Set active organization</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">organization</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">use</span><span style="--0:#FFFFFF;--1:#000000"> [ORGANIZATION] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona organization use [ORGANIZATION] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-preview-url">daytona preview-url</h2><a class="sl-anchor-link" href="#daytona-preview-url"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona preview-url”</span></a></div>
+<p>Get signed preview URL for a sandbox port</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">preview-url</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#3498DB;--1:#3498DB">SANDBOX_NAME]</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona preview-url [SANDBOX_ID | SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--expires</code></td><td align="left"></td><td align="left">URL expiration time in seconds</td></tr><tr><td align="left"><code dir="auto">--port</code></td><td align="left"><code dir="auto">-p</code></td><td align="left">Port number to get preview URL for (required)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-snapshot">daytona snapshot</h2><a class="sl-anchor-link" href="#daytona-snapshot"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona snapshot”</span></a></div>
+<p>Manage Daytona snapshots</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">snapshot</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona snapshot [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-snapshot-create">daytona snapshot create</h2><a class="sl-anchor-link" href="#daytona-snapshot-create"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona snapshot create”</span></a></div>
+<p>Create a snapshot</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">snapshot</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">create</span><span style="--0:#FFFFFF;--1:#000000"> [SNAPSHOT] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona snapshot create [SNAPSHOT] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--context</code></td><td align="left"><code dir="auto">-c</code></td><td align="left">Files or directories to include in the build context (can be specified multiple times). If not provided, context will be automatically determined from COPY/ADD commands in the Dockerfile</td></tr><tr><td align="left"><code dir="auto">--cpu</code></td><td align="left"></td><td align="left">CPU cores that will be allocated to the underlying sandboxes (default: 1)</td></tr><tr><td align="left"><code dir="auto">--disk</code></td><td align="left"></td><td align="left">Disk space that will be allocated to the underlying sandboxes in GB (default: 3)</td></tr><tr><td align="left"><code dir="auto">--dockerfile</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Path to Dockerfile to build</td></tr><tr><td align="left"><code dir="auto">--entrypoint</code></td><td align="left"><code dir="auto">-e</code></td><td align="left">The entrypoint command for the snapshot</td></tr><tr><td align="left"><code dir="auto">--image</code></td><td align="left"><code dir="auto">-i</code></td><td align="left">The image name for the snapshot</td></tr><tr><td align="left"><code dir="auto">--memory</code></td><td align="left"></td><td align="left">Memory that will be allocated to the underlying sandboxes in GB (default: 1)</td></tr><tr><td align="left"><code dir="auto">--region</code></td><td align="left"></td><td align="left">ID of the region where the snapshot will be available (defaults to organization default region)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-snapshot-delete">daytona snapshot delete</h2><a class="sl-anchor-link" href="#daytona-snapshot-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona snapshot delete”</span></a></div>
+<p>Delete a snapshot</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">snapshot</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">delete</span><span style="--0:#FFFFFF;--1:#000000"> [SNAPSHOT_ID] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona snapshot delete [SNAPSHOT_ID] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--all</code></td><td align="left"><code dir="auto">-a</code></td><td align="left">Delete all snapshots</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-snapshot-list">daytona snapshot list</h2><a class="sl-anchor-link" href="#daytona-snapshot-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona snapshot list”</span></a></div>
+<p>List all snapshots</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">snapshot</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">list</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona snapshot list [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--format</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Output format. Must be one of (yaml, json)</td></tr><tr><td align="left"><code dir="auto">--limit</code></td><td align="left"><code dir="auto">-l</code></td><td align="left">Maximum number of items per page</td></tr><tr><td align="left"><code dir="auto">--page</code></td><td align="left"><code dir="auto">-p</code></td><td align="left">Page number for pagination (starting from 1)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-snapshot-push">daytona snapshot push</h2><a class="sl-anchor-link" href="#daytona-snapshot-push"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona snapshot push”</span></a></div>
+<p>Push local snapshot</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">snapshot</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">push</span><span style="--0:#FFFFFF;--1:#000000"> [SNAPSHOT] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona snapshot push [SNAPSHOT] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--cpu</code></td><td align="left"></td><td align="left">CPU cores that will be allocated to the underlying sandboxes (default: 1)</td></tr><tr><td align="left"><code dir="auto">--disk</code></td><td align="left"></td><td align="left">Disk space that will be allocated to the underlying sandboxes in GB (default: 3)</td></tr><tr><td align="left"><code dir="auto">--entrypoint</code></td><td align="left"><code dir="auto">-e</code></td><td align="left">The entrypoint command for the image</td></tr><tr><td align="left"><code dir="auto">--memory</code></td><td align="left"></td><td align="left">Memory that will be allocated to the underlying sandboxes in GB (default: 1)</td></tr><tr><td align="left"><code dir="auto">--name</code></td><td align="left"><code dir="auto">-n</code></td><td align="left">Specify the Snapshot name</td></tr><tr><td align="left"><code dir="auto">--region</code></td><td align="left"></td><td align="left">ID of the region where the snapshot will be available (defaults to organization default region)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-ssh">daytona ssh</h2><a class="sl-anchor-link" href="#daytona-ssh"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona ssh”</span></a></div>
+<p>SSH into a sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">ssh</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID] </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona ssh [SANDBOX_ID] | [SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--expires</code></td><td align="left"></td><td align="left">SSH access token expiration time in minutes (defaults to 24 hours)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-start">daytona start</h2><a class="sl-anchor-link" href="#daytona-start"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona start”</span></a></div>
+<p>Start a sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">start</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID] </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona start [SANDBOX_ID] | [SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-stop">daytona stop</h2><a class="sl-anchor-link" href="#daytona-stop"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona stop”</span></a></div>
+<p>Stop a sandbox</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">stop</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_ID] </span><span style="--0:#E67E22;--1:#DF7A21">|</span><span style="--0:#FFFFFF;--1:#000000"> [SANDBOX_NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona stop [SANDBOX_ID] | [SANDBOX_NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-version">daytona version</h2><a class="sl-anchor-link" href="#daytona-version"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona version”</span></a></div>
+<p>Print the version number</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">version</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona version [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-volume">daytona volume</h2><a class="sl-anchor-link" href="#daytona-volume"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona volume”</span></a></div>
+<p>Manage Daytona volumes</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">volume</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona volume [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-volume-create">daytona volume create</h2><a class="sl-anchor-link" href="#daytona-volume-create"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona volume create”</span></a></div>
+<p>Create a volume</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">volume</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">create</span><span style="--0:#FFFFFF;--1:#000000"> [NAME] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona volume create [NAME] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--size</code></td><td align="left"><code dir="auto">-s</code></td><td align="left">Size of the volume in GB</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-volume-delete">daytona volume delete</h2><a class="sl-anchor-link" href="#daytona-volume-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona volume delete”</span></a></div>
+<p>Delete a volume</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">volume</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">delete</span><span style="--0:#FFFFFF;--1:#000000"> [VOLUME_ID] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona volume delete [VOLUME_ID] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-volume-get">daytona volume get</h2><a class="sl-anchor-link" href="#daytona-volume-get"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona volume get”</span></a></div>
+<p>Get volume details</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">volume</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">get</span><span style="--0:#FFFFFF;--1:#000000"> [VOLUME_ID] [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona volume get [VOLUME_ID] [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--format</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Output format. Must be one of (yaml, json)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="daytona-volume-list">daytona volume list</h2><a class="sl-anchor-link" href="#daytona-volume-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “daytona volume list”</span></a></div>
+<p>List all volumes</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="shell"><code><div class="ec-line"><div class="code"><span style="--0:#3498DB;--1:#3498DB">daytona</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">volume</span><span style="--0:#FFFFFF;--1:#000000"> </span><span style="--0:#F1C40F;--1:#B3910B">list</span><span style="--0:#FFFFFF;--1:#000000"> [flags]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="daytona volume list [flags]"><div></div></button></div></figure></div>
+<p><strong>Flags</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Long</th><th align="left">Short</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left"><code dir="auto">--format</code></td><td align="left"><code dir="auto">-f</code></td><td align="left">Output format. Must be one of (yaml, json)</td></tr><tr><td align="left"><code dir="auto">--help</code></td><td align="left"></td><td align="left">help for daytona</td></tr></tbody></table> </div> <script type="module">document.addEventListener("DOMContentLoaded",function(){let r=document.querySelectorAll("table");r.length>0&&r.forEach(t=>{let e=document.createElement("div");e.classList.add("table-wrapper"),t.parentNode&&(t.parentNode.insertBefore(e,t),e.appendChild(t))});const c=document.querySelectorAll(".markdown-content h2[id], .markdown-content h3[id], .markdown-content h4[id], .markdown-content h5[id]");Array.from(c).filter(t=>!t.closest("#scalar-container")).forEach(t=>{const e=document.createElement("a");e.href=`#${t.id}`,e.className="heading-anchor",e.setAttribute("aria-hidden","true"),e.textContent="#",t.prepend(e),t.addEventListener("click",function(n){n.target!==e&&(document.querySelectorAll(".heading-anchor.visible").forEach(i=>{i!==e&&i.classList.remove("visible")}),e.classList.toggle("visible"))}),e.addEventListener("click",function(){e.classList.remove("visible")})}),document.addEventListener("click",function(t){t.target.closest("h2, h3, h4, h5")||document.querySelectorAll(".heading-anchor.visible").forEach(n=>{n.classList.remove("visible")})})});</script> <footer class="sl-flex astro-pipp2hv2"> <div class="meta sl-flex astro-pipp2hv2">   </div> <div class="pagination-links astro-d776pwuy" dir="ltr">   </div>  </footer> <footer class="docs-footer__container astro-sz7xmlte"> <div class="docs-footer__container__support-links astro-sz7xmlte"> <p class="astro-sz7xmlte"> <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.29403 8.15767L4.52699 7.39915L7.19034 4.7358H0.5V3.62784H7.19034L4.52699 0.96875L5.29403 0.205966L9.26989 4.18182L5.29403 8.15767Z" fill="#2ECC71"/>
+</svg>
+Need help? -
+<a href="mailto:support@daytona.io" class="astro-sz7xmlte">Reach support</a> </p> <p class="astro-sz7xmlte"> <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.29403 8.15767L4.52699 7.39915L7.19034 4.7358H0.5V3.62784H7.19034L4.52699 0.96875L5.29403 0.205966L9.26989 4.18182L5.29403 8.15767Z" fill="#2ECC71"/>
+</svg>
+Latest project updates? - <a href="https://github.com/daytonaio/daytona/commits/main/" class="astro-sz7xmlte">View Changelog</a> </p> <p class="astro-sz7xmlte"> <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.29403 8.15767L4.52699 7.39915L7.19034 4.7358H0.5V3.62784H7.19034L4.52699 0.96875L5.29403 0.205966L9.26989 4.18182L5.29403 8.15767Z" fill="#2ECC71"/>
+</svg>
+Dotfiles Insider - <a href="https://www.daytona.io/dotfiles/" class="astro-sz7xmlte">Read our blog</a> </p> <p class="astro-sz7xmlte"> <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.29403 8.15767L4.52699 7.39915L7.19034 4.7358H0.5V3.62784H7.19034L4.52699 0.96875L5.29403 0.205966L9.26989 4.18182L5.29403 8.15767Z" fill="#2ECC71"/>
+</svg>
+LLMs -
+<a href="https://www.daytona.io/docs/llms.txt" class="astro-sz7xmlte">llms.txt</a> &
+<a href="https://www.daytona.io/docs/llms-full.txt" class="astro-sz7xmlte">llms-full.txt</a> </p> </div> <div class="docs-footer__container__bottom astro-sz7xmlte"> <div class="docs-footer__container__bottom-block astro-sz7xmlte"> <div class="astro-sz7xmlte"><p class="astro-sz7xmlte">© 2026 Daytona Platforms, Inc.</p></div> <div class="divider astro-sz7xmlte"></div> </div> <div class="footer-selects astro-sz7xmlte"> <astro-island uid="Z25L6KG" prefix="r11" component-url="/docs/_astro/LocaleSelector.U2wEAwrS.js" component-export="LocaleSelect" renderer-url="/docs/_astro/client.BVv0ktRD.js" props="{&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;LocaleSelect&quot;,&quot;value&quot;:true}" await-children><!--$--><select class="_localeSelector_1gspv_1"><option value="en" selected="">English</option><option value="ja">日本語</option></select><!--/$--><!--astro:end--></astro-island> <theme-select class="theme-select-container astro-e3sgix4a"> <button type="button" id="dark" aria-label="dark theme" class="astro-e3sgix4a"> <svg
+  width="20"
+  height="20"
+  viewBox="0 0 20 20"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path d="M7.88745 2.63424C8.13155 2.87834 8.19154 3.25148 8.03626 3.55979C7.63137 4.36367 7.403 5.2722 7.403 6.23637C7.403 9.52765 10.0711 12.1958 13.3624 12.1958C14.3266 12.1958 15.2351 11.9674 16.039 11.5625C16.3473 11.4072 16.7204 11.4672 16.9645 11.7113C17.2086 11.9554 17.2686 12.3285 17.1133 12.6369C15.8705 15.1044 13.3131 16.7999 10.3582 16.7999C6.18328 16.7999 2.79883 13.4155 2.79883 9.24054C2.79883 6.28567 4.49435 3.72823 6.9619 2.48543C7.27021 2.33015 7.64335 2.39014 7.88745 2.63424ZM5.85619 5.3356C4.94793 6.38185 4.39883 7.74737 4.39883 9.24054C4.39883 12.5318 7.06694 15.1999 10.3582 15.1999C11.8514 15.1999 13.2169 14.6508 14.2632 13.7426C13.9677 13.7777 13.6671 13.7958 13.3624 13.7958C9.18745 13.7958 5.803 10.4113 5.803 6.23637C5.803 5.93169 5.82106 5.63108 5.85619 5.3356Z" fill="#686868" />
+</svg>
+
+ </button> <button type="button" id="light" aria-label="light theme" class="astro-e3sgix4a"> <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.1991 2.50098C10.6409 2.50098 10.9991 2.85915 10.9991 3.30098V4.10098C10.9991 4.5428 10.6409 4.90098 10.1991 4.90098C9.75727 4.90098 9.3991 4.5428 9.3991 4.10098V3.30098C9.3991 2.85915 9.75727 2.50098 10.1991 2.50098ZM15.856 4.84412C16.1684 5.15654 16.1684 5.66307 15.856 5.97549L15.2903 6.54117C14.9779 6.85359 14.4714 6.85359 14.1589 6.54117C13.8465 6.22875 13.8465 5.72222 14.1589 5.4098L14.7246 4.84412C15.037 4.5317 15.5436 4.5317 15.856 4.84412ZM4.54224 4.84412C4.85466 4.5317 5.36119 4.5317 5.67361 4.84412L6.23929 5.4098C6.55171 5.72222 6.55171 6.22875 6.23929 6.54117C5.92687 6.85359 5.42034 6.85359 5.10792 6.54117L4.54224 5.97549C4.22982 5.66307 4.22982 5.15654 4.54224 4.84412ZM10.1991 7.30098C8.43179 7.30098 6.9991 8.73367 6.9991 10.501C6.9991 12.2683 8.43179 13.701 10.1991 13.701C11.9664 13.701 13.3991 12.2683 13.3991 10.501C13.3991 8.73367 11.9664 7.30098 10.1991 7.30098ZM5.3991 10.501C5.3991 7.85001 7.54813 5.70098 10.1991 5.70098C12.8501 5.70098 14.9991 7.85001 14.9991 10.501C14.9991 13.1519 12.8501 15.301 10.1991 15.301C7.54813 15.301 5.3991 13.1519 5.3991 10.501ZM2.1991 10.501C2.1991 10.0591 2.55727 9.70098 2.9991 9.70098H3.7991C4.24092 9.70098 4.5991 10.0591 4.5991 10.501C4.5991 10.9428 4.24092 11.301 3.7991 11.301H2.9991C2.55727 11.301 2.1991 10.9428 2.1991 10.501ZM15.7991 10.501C15.7991 10.0591 16.1573 9.70098 16.5991 9.70098H17.3991C17.8409 9.70098 18.1991 10.0591 18.1991 10.501C18.1991 10.9428 17.8409 11.301 17.3991 11.301H16.5991C16.1573 11.301 15.7991 10.9428 15.7991 10.501ZM5.10792 14.4608C5.42034 14.1483 5.92687 14.1483 6.23929 14.4608C6.55171 14.7732 6.55171 15.2797 6.23929 15.5921L5.67361 16.1578C5.36119 16.4702 4.85466 16.4702 4.54224 16.1578C4.22982 15.8454 4.22982 15.3389 4.54224 15.0265L5.10792 14.4608ZM14.1589 15.5921C13.8465 15.2797 13.8465 14.7732 14.1589 14.4608C14.4714 14.1483 14.9779 14.1483 15.2903 14.4608L15.856 15.0265C16.1684 15.3389 16.1684 15.8454 15.856 16.1578C15.5436 16.4702 15.037 16.4702 14.7246 16.1578L14.1589 15.5921ZM10.1991 16.101C10.6409 16.101 10.9991 16.4591 10.9991 16.901V17.701C10.9991 18.1428 10.6409 18.501 10.1991 18.501C9.75727 18.501 9.3991 18.1428 9.3991 17.701V16.901C9.3991 16.4591 9.75727 16.101 10.1991 16.101Z" fill="#686868"/>
+</svg>
+ </button> <button type="button" id="auto" aria-label="default theme" class="astro-e3sgix4a"> <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.39917 4.90078C2.39917 4.01713 3.11551 3.30078 3.99917 3.30078H16.7992C17.6828 3.30078 18.3992 4.01713 18.3992 4.90078V13.7008C18.3992 14.5844 17.6828 15.3008 16.7992 15.3008H11.1992V16.9008H13.5992C14.041 16.9008 14.3992 17.259 14.3992 17.7008C14.3992 18.1426 14.041 18.5008 13.5992 18.5008H7.19917C6.75734 18.5008 6.39917 18.1426 6.39917 17.7008C6.39917 17.259 6.75734 16.9008 7.19917 16.9008H9.59917V15.3008H3.99917C3.11552 15.3008 2.39917 14.5844 2.39917 13.7008V4.90078ZM16.7992 13.7008V4.90078H3.99917V13.7008H16.7992Z" fill="#686868"/>
+</svg>
+ </button> </theme-select> <script>
+  ThemeProvider.updatePickers()
+</script> <script type="module">class r extends HTMLElement{#e="theme";constructor(){super(),this.#t(this.#l()),this.querySelectorAll("button").forEach(t=>{t.addEventListener("click",()=>{const o=t.id;this.#t(o)})})}#o(e){return e==="auto"||e==="dark"||e==="light"?e:"auto"}#r(){return matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}#t(e){ThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?this.#r():e,this.#s(e)}#s(e){typeof localStorage<"u"&&(e==="light"||e==="dark"?localStorage.setItem(this.#e,e):localStorage.removeItem(this.#e))}#l(){const e=typeof localStorage<"u"&&localStorage.getItem(this.#e);return this.#o(e)}}customElements.define("theme-select",r);</script> </div> <div class="menu-list astro-sz7xmlte"> <a href="https://www.daytona.io/company/privacy-policy" class="astro-sz7xmlte">Privacy policy</a> <a href="https://www.daytona.io/company/terms-of-service" class="astro-sz7xmlte">Terms of Service</a> </div> </div> </footer> </div> </div>  </main> </div> </div> </div> </div> </div> <script>
+  ;(() => {
+    try {
+      if (!matchMedia('(min-width: 50em)').matches) return
+      const scroller = document.getElementById('starlight__sidebar')
+
+      const state = JSON.parse(
+        sessionStorage.getItem('sl-sidebar-state') || '0'
+      )
+      if (!scroller || !state) return
+
+      scroller.scrollTop = state.scroll
+    } catch {}
+  })()
+</script> </body></html>

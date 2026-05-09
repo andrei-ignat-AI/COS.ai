@@ -4,7 +4,7 @@ Event: Generative UI Global Hackathon: Agentic Interfaces.
 
 Local edition: Eindhoven, Saturday May 9, 2026, 12:00-18:00 CEST.
 
-Sponsor context: Google DeepMind with A2UI as a central protocol; CopilotKit, AG-UI, and MCP Apps are also core ecosystem pieces.
+Sponsor context: Google DeepMind with A2UI as a central protocol; CopilotKit, AG-UI, MCP Apps, Manufact/mcp-use, LangChain, and Daytona are core ecosystem pieces.
 
 ## Mission
 
@@ -56,3 +56,5 @@ Avoid:
 - `docs/protocols/copilotkit-a2ui.html`
 - `docs/protocols/ag-ui-generative-ui-specs.html`
 - `docs/tools/manufact-docs.html`
+- `docs/agent/PARTNER-TOOLS.md`
+- `docs/agent/WIDGET-STRATEGY.md`

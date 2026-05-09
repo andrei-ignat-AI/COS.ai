@@ -21,6 +21,25 @@ Relevant references:
 - `docs/protocols/a2ui-v0.9-spec.html`
 - `docs/protocols/a2ui-v0.9-evolution-guide.html`
 - `reference_cache/A2UI/specification/v0_9/`
+- `docs/agent/WIDGET-STRATEGY.md`
+
+## Custom Widget Addition
+
+Use when adding a small UI primitive the agent can choose/configure.
+
+1. Read `docs/agent/WIDGET-STRATEGY.md`.
+2. Add the trusted React component/renderer in the main app.
+3. Keep props JSON-serializable and schema-constrained.
+4. Add or update the matching A2UI definition/renderer if the widget is model-selectable.
+5. Validate payloads and use Playwright/browser verification for rendered behavior.
+6. Add a short note under `docs/code/`.
+
+Relevant references:
+
+- `app/src/app/declarative-generative-ui/definitions.ts`
+- `app/src/app/declarative-generative-ui/renderers.tsx`
+- `app/src/components/ui/`
+- `docs/agent/PARTNER-TOOLS.md`
 
 ## Playwright UI Audit
 
@@ -101,6 +120,15 @@ Rules:
 - Prefer structured outputs with small Zod schemas.
 - Validate any A2UI payload after model generation.
 - Do not install more Gemini packages unless the current SDKs fail a concrete need.
+
+## Partner Tool Selection
+
+Use before adding another framework or protocol boundary.
+
+1. Read `docs/agent/PARTNER-TOOLS.md`.
+2. Keep the default path as `app/` with CopilotKit + A2UI + LangGraph unless the idea clearly needs another path.
+3. Use MCP Apps/mcp-use for embedded widgets, A2A for remote specialist agents, ADK for Google-native agent experiments, and Daytona for sandboxed execution.
+4. After dependency changes, update `docs/agent/ENVIRONMENT.md`, `docs/agent/STATUS.md`, and run focused checks from `docs/agent/VERIFICATION.md`.
 
 ## Demo Submission Prep
 

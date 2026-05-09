@@ -6,6 +6,8 @@ Primary path: `app/` renders a Next.js/CopilotKit UI, talks to `app/agent/`, and
 
 Optional path: `tools/mcp-app/` is an isolated MCP Apps starter for embedded widget experiments.
 
+Partner paths: A2A is for specialist agent/service boundaries, Google ADK is for Google-native agent experiments, Daytona is for sandboxed execution, and LangGraph remains the main orchestration path.
+
 Verification path: local schemas validate A2UI; Playwright audits rendered UI; builds/audits keep the environment sane.
 
 ## Protocols
@@ -36,6 +38,18 @@ Local source of truth:
 
 Use for the main user-facing prototype.
 
+### A2A
+
+A2A is for agent-to-agent interoperability: discovery, task lifecycle, streaming, structured data, and artifacts. It does not render UI directly.
+
+Local source of truth:
+
+- `docs/protocols/a2a/`
+- `@a2a-js/sdk@0.3.13`
+- `a2a-sdk==1.0.2`
+
+Use only when a specialist agent or separate service boundary helps the demo. Expected pattern: A2A returns structured data/artifacts, then the main app renders them through A2UI/CopilotKit.
+
 ### MCP Apps
 
 MCP Apps are for MCP servers that expose UI resources/widgets inside compatible clients. In this repo they are isolated under `tools/mcp-app/`.
@@ -53,6 +67,18 @@ Local source of truth:
 
 Use only if the idea needs a ChatGPT/Claude/VS Code-style MCP widget or server integration.
 
+### Google ADK
+
+Google ADK is installed on the Python side for optional Google-native experiments with A2UI, AG-UI, A2A, and MCP tools.
+
+Local source of truth:
+
+- `docs/google/README.md`
+- `docs/tools/google-adk/`
+- `google-adk==1.33.0`
+
+Use as a narrow secondary path. Do not rewrite the primary LangGraph/CopilotKit flow into ADK unless the product idea clearly benefits.
+
 ## Directory Roles
 
 - `app/`: primary Next.js + CopilotKit + A2UI demo app.
@@ -62,9 +88,11 @@ Use only if the idea needs a ChatGPT/Claude/VS Code-style MCP widget or server i
 - `schemas/a2ui/`: local A2UI schemas and examples for v0.8, v0.9, v0.10.
 - `tools/mcp-app/`: isolated MCP Apps starter with its own package tree.
 - `docs/agent/`: agent memory, environment, verification, status, and strategy docs.
+- `docs/agent/PARTNER-TOOLS.md`: installed partner stack and selection matrix.
+- `docs/agent/WIDGET-STRATEGY.md`: custom widget design approach.
 - `docs/hackathon/`: saved event pages.
-- `docs/protocols/`: saved protocol docs and PDFs.
-- `docs/tools/`: saved docs for adjacent tools.
+- `docs/protocols/`: saved protocol docs and PDFs, including A2UI, AG-UI, MCP Apps, and A2A.
+- `docs/tools/`: saved docs for adjacent tools, including CopilotKit, LangChain, Daytona, Google ADK, mcp-use, MCP-UI, OpenAI Apps SDK, and Playwright.
 - `reference_cache/`: ignored shallow clones for lookup; do not rely on this being committed.
 
 ## Model And Tool Choices
@@ -73,12 +101,15 @@ Use only if the idea needs a ChatGPT/Claude/VS Code-style MCP widget or server i
 - Use Gemini/Google by default for the product model path when practical; target `gemini-2.5-flash` and read `docs/google/README.md` first.
 - Use Anthropic if the Python agent path benefits from Claude reasoning and `ANTHROPIC_API_KEY` is available.
 - Use LangGraph when the interaction needs multi-step state, branching, or persistent agent flow.
+- Use Google ADK only for Google-native A2UI/A2A/MCP experiments or if the hackathon idea needs ADK specifically.
+- Use A2A when another agent/service should be independently discoverable or callable.
 - Use Daytona only if the demo needs sandboxed code execution or external runtime environments.
 - Use Playwright after UI changes, before demo recording, and whenever layout/interaction claims need verification.
 
 ## Dependency Boundaries
 
 - Main app uses Zod 3. Keep `mcp-use` JS out of `app/` unless the conflict is resolved deliberately.
+- Keep TypeScript `@google/adk` out of `app/` unless we isolate it; it is Zod 4-oriented.
 - MCP app uses Zod 4. Keep it in `tools/mcp-app/`.
 - Prefer `PATH=/opt/homebrew/bin:$PATH` for all Node/npm commands.
 

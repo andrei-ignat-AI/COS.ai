@@ -51,7 +51,7 @@ Import smoke test:
 
 ```bash
 cd app/agent
-uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"
+uv run python -c "import copilotkit, langgraph, langchain, google.genai, google.adk, mcp_use, daytona, daytona_sdk, a2a, jsonschema; print('python agent imports ok')"
 ```
 
 Expected: `python agent imports ok`.
@@ -60,10 +60,42 @@ If the uv home cache is blocked by sandbox permissions, use:
 
 ```bash
 cd app/agent
-UV_CACHE_DIR=/private/tmp/uv-cache uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"
+UV_CACHE_DIR=/private/tmp/uv-cache uv run python -c "import copilotkit, langgraph, langchain, google.genai, google.adk, mcp_use, daytona, daytona_sdk, a2a, jsonschema; print('python agent imports ok')"
 ```
 
 If `mcp-use` telemetry logs, set `MCP_USE_ANONYMIZED_TELEMETRY=false` in the environment or `.env`.
+
+## JavaScript Partner Imports
+
+Use after partner package changes:
+
+```bash
+cd app
+PATH=/opt/homebrew/bin:$PATH node -e "Promise.all([import('@daytona/sdk'), import('@daytonaio/sdk'), import('@langchain/google'), import('@langchain/google-genai'), import('@a2a-js/sdk'), import('@copilotkit/react-core')]).then(()=>console.log('js partner imports ok'))"
+```
+
+Expected: `js partner imports ok`.
+
+## Daytona CLI
+
+Use if the demo may use Daytona:
+
+```bash
+daytona version
+```
+
+Expected: `Daytona CLI version v0.173.0`.
+
+## Google ADK CLI
+
+ADK is installed inside the Python agent `uv` environment, not globally:
+
+```bash
+cd app/agent
+uv run adk --help
+```
+
+Expected: help output with commands such as `api_server`, `create`, `run`, and `web`.
 
 ## MCP App
 

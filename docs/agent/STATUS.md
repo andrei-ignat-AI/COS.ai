@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-05-09 13:34 Europe/Amsterdam.
+Last updated: 2026-05-09 14:35 Europe/Amsterdam.
 
 ## Current Goal
 
@@ -22,6 +22,10 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - ChatGPT Pro brainstorming handoff prompt is saved in `docs/agent/CHATGPT-PRO-PROMPT.md`.
 - MCP Apps / Manufact / mcp-use setup was cross-checked against first-party sources and summarized in `docs/agent/MCP-APPS-MANUFACT.md`.
 - `tools/mcp-app/` now includes first-party MCP Apps/MCP-UI packages: `@modelcontextprotocol/ext-apps@1.7.1` and `@mcp-ui/server@6.1.0`.
+- Partner tool setup is recorded in `docs/agent/PARTNER-TOOLS.md`.
+- Custom widget strategy is recorded in `docs/agent/WIDGET-STRATEGY.md`.
+- A2UI/CopilotKit/LangGraph remains the main build path. MCP Apps, A2A, Google ADK, and Daytona are optional paths, not default complexity.
+- Python Google ADK is installed for Google-native A2UI/A2A/MCP experiments; TypeScript `@google/adk` is intentionally not installed in `app/` to avoid Zod 4 churn in the Zod 3 CopilotKit app.
 
 ## Current Implementation State
 
@@ -43,20 +47,29 @@ Prepare and then build a six-hour hackathon prototype for the Eindhoven Generati
 - Useful external repo links and takeaways are documented in `docs/agent/GITHUB-REPOS.md`.
 - A copy/paste ChatGPT Pro context prompt exists at `docs/agent/CHATGPT-PRO-PROMPT.md`.
 - First-party mcp-use, MCP Apps, MCP-UI, and OpenAI Apps SDK docs are cached under `docs/tools/mcp-use/`, `docs/protocols/mcp-apps/`, `docs/tools/mcp-ui/`, and `docs/tools/openai-apps-sdk/`.
+- First-party Daytona docs are cached under `docs/tools/daytona/`; Daytona CLI `v0.173.0` is installed at `/opt/homebrew/bin/daytona`.
+- First-party LangChain/LangGraph docs are cached under `docs/tools/langchain/`.
+- First-party CopilotKit docs are cached under `docs/tools/copilotkit/`.
+- First-party A2A docs and SDK notes are cached under `docs/protocols/a2a/`.
+- First-party Google ADK docs are cached under `docs/tools/google-adk/`.
+- Main app now includes current partner JS packages for A2A, Daytona, LangChain/LangGraph, CopilotKit `1.57.1`, and Gemini.
+- Python agent now includes `google-adk`, `a2a-sdk`, `daytona`, and `daytona-sdk`.
 
 ## Last Passing Checks
 
-Run at 2026-05-09 11:03 Europe/Amsterdam:
+Run at 2026-05-09 14:35 Europe/Amsterdam:
 
-- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
-- `cd app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities.
-- `cd app && PATH=/opt/homebrew/bin:$PATH npm ls --depth=0` passed with no extraneous packages after prune.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm run build` passed after partner package additions.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities after partner package additions.
+- `cd app && PATH=/opt/homebrew/bin:$PATH npm ls --depth=0` passed after partner package additions.
 - `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm run build` passed.
 - `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities.
 - `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm ls --depth=0` passed.
-- `cd app/agent && uv run python -c "import copilotkit, langgraph, langchain, google.genai, mcp_use, daytona_sdk, jsonschema; print('python agent imports ok')"` passed.
-- `cd app && PATH=/opt/homebrew/bin:$PATH node -e "import('@google/genai').then(() => console.log('google genai js import ok'))"` passed.
+- `cd app/agent && UV_CACHE_DIR=/private/tmp/uv-cache uv run python -c "import copilotkit, langgraph, langchain, google.genai, google.adk, mcp_use, daytona, daytona_sdk, a2a, jsonschema; print('python agent imports ok')"` passed.
+- `cd app && PATH=/opt/homebrew/bin:$PATH node -e "Promise.all([import('@daytona/sdk'), import('@daytonaio/sdk'), import('@langchain/google'), import('@langchain/google-genai'), import('@a2a-js/sdk'), import('@copilotkit/react-core')]).then(()=>console.log('js partner imports ok'))"` passed.
 - `cd app && PATH=/opt/homebrew/bin:$PATH npm run validate:a2ui -- ../reference_cache/A2UI/specification/v0_9/test/cases/contact_form_example.jsonl` passed.
+- `daytona version` passed with `Daytona CLI version v0.173.0`.
+- `cd app/agent && uv run adk --help` passed. ADK is available through `uv run`, not as a global shell command.
 - `/Users/_iggnat_/.codex/skills/playwright/scripts/playwright_cli.sh --help` passed after setting executable permission on the installed wrapper.
 - `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm run build` passed after MCP package additions.
 - `cd tools/mcp-app && PATH=/opt/homebrew/bin:$PATH npm audit --omit=dev` passed with 0 vulnerabilities after MCP package additions.
@@ -65,14 +78,15 @@ Run at 2026-05-09 11:03 Europe/Amsterdam:
 ## Next 3 Actions
 
 1. Choose the hackathon product idea and target user workflow.
-2. Replace scaffold demo behavior with the chosen runtime-generated UI flow.
-3. Start the dev server and use Playwright/browser verification while iterating.
+2. Build the first small widget vocabulary: `DecisionMatrix`, `ApprovalDiff`, and `ToolRunPanel`.
+3. Replace scaffold demo behavior with the chosen runtime-generated UI flow and verify in browser/Playwright.
 
 ## Blockers
 
 - No product idea has been selected yet.
 - API keys must be present in `app/.env` for whichever model/provider is used.
 - For Gemini, set `GEMINI_API_KEY` and/or `GOOGLE_API_KEY`; default model is `gemini-2.5-flash`.
+- For Daytona, set `DAYTONA_API_KEY` or run `daytona login` only if we use sandboxes.
 - Venue details are RSVP-gated and not stored here.
 
 ## Update Triggers

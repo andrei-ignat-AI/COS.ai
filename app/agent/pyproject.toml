@@ -22,5 +22,8 @@ dependencies = [
   "mcp-use>=1.7.0",
   "daytona-sdk>=0.173.0",
   "jsonschema>=4.26.0",
+  "daytona>=0.173.0",
+  "a2a-sdk>=1.0.2",
+  "google-adk>=1.33.0",
 ]
 

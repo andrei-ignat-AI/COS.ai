@@ -20,6 +20,7 @@ These sources informed the memory system and setup decisions.
 - AG-UI generative UI specs: https://docs.ag-ui.com/concepts/generative-ui-specs
 - AG-UI protocol repo: https://github.com/ag-ui-protocol/ag-ui
 - CopilotKit A2UI docs: https://docs.showcase.copilotkit.ai/langgraph-typescript/generative-ui/a2ui
+- CopilotKit framework docs: https://docs.showcase.copilotkit.ai/
 - CopilotKit generative UI repo: https://github.com/CopilotKit/generative-ui
 - CopilotKit generative UI showcase: https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/generative-ui
 - CopilotKit OpenGenerativeUI: https://github.com/CopilotKit/OpenGenerativeUI
@@ -37,6 +38,23 @@ These sources informed the memory system and setup decisions.
 - MCP-UI SDK: https://github.com/MCP-UI-Org/mcp-ui
 - OpenAI Apps SDK quickstart: https://developers.openai.com/apps-sdk/quickstart
 - Playwright MCP docs: https://playwright.dev/mcp/
+- A2A protocol docs: https://a2a-protocol.org/
+- A2A project repo: https://github.com/a2aproject/A2A
+- A2A JavaScript SDK: https://github.com/a2aproject/a2a-js
+- A2A Python SDK: https://github.com/a2aproject/a2a-python
+- Google ADK docs: https://adk.dev/
+- Google ADK Python quickstart: https://adk.dev/get-started/python/
+- Google ADK A2UI integration: https://adk.dev/integrations/a2ui/
+- Google ADK AG-UI integration: https://adk.dev/integrations/ag-ui/
+- Google ADK A2A integration: https://adk.dev/a2a/intro/
+- Google ADK MCP tools: https://adk.dev/tools-custom/mcp-tools/
+- LangChain docs index: https://docs.langchain.com/llms.txt
+- LangChain JS human-in-the-loop: https://docs.langchain.com/oss/javascript/langchain/human-in-the-loop
+- LangChain Python Google GenAI: https://docs.langchain.com/oss/python/integrations/chat/google_generative_ai
+- Daytona docs: https://www.daytona.io/docs/
+- Daytona MCP server: https://www.daytona.io/docs/en/mcp/
+- Daytona TypeScript SDK: https://www.daytona.io/docs/en/typescript-sdk/daytona/
+- Daytona Python SDK: https://www.daytona.io/docs/en/python-sdk/daytona/
 
 ## Gemini API
 
