@@ -23,6 +23,7 @@ test-results/
 # Local reference clones and generated artifacts
 reference_cache/
 artifacts/
+stitch-handoff/
 
 # OS/editor
 .DS_Store
