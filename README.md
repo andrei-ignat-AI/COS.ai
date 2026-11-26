@@ -134,3 +134,10 @@ PATH=/opt/homebrew/bin:$PATH npm run audit:ui -- http://localhost:3000/marta
 - All market, news, household, health, ticket, email, and car data is fake deterministic demo data.
 - The visible product UI avoids exposing planner internals. The safety and allowlist rules live in code and prompts.
 - Raw Stitch handoff files are reference material only and are not required to run the app.
+
+## How this repo was built
+
+COS.ai was built with several AI coding agents working in parallel. The repository is set up for that way of working:
+- [`AGENTS.md`](AGENTS.md) holds the shared agent instructions and reading order.
+- [`docs/agent/`](docs/agent/) holds the project brief, build order, environment, stack map and verification checklist that agents read before acting.
+- [`WORKFLOWS.md`](WORKFLOWS.md) holds the repeatable workflows.
